@@ -45,7 +45,7 @@ end
 - `Global Variable` - They are accessible anywhere
 - `Local Variable` - They are accessible anywhere but only on the block where it’s declared
 
-Example:
+Example of a Local String:
 ```lua
 fish = 'love' -- global
 function onCreate()
@@ -57,6 +57,18 @@ end
 function onCreatePost()
      debugPrint(thingy) -- won't print
      debugPrint(fish) -- will print the global one
+end
+```
+
+Example of a Local Table:
+```lua
+function onCreate()
+     setProperty('health', random[2]) -- wont work cuz it's above
+end
+
+local random = {1, 0.4, 1.9} -- dont put this inside of function 
+function onCreatePost()
+     setProperty('health', random[3]) -- will work cuz it's below
 end
 ```
 
