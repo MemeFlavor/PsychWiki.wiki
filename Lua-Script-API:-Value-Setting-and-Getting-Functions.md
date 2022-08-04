@@ -54,8 +54,7 @@ Sets the new value to a variable from an array/group member on PlayState.
 Example: 
 To change the note texture, you should use 
 ```lua
-function onCreatePost() 
-     -- end of "create"
+function onCreatePost() -- end of "create"
      for i = 0, getProperty('strumLineNotes.length')-1 do -- every note in the chart
           setPropertyFromGroup('strumLineNotes', i, 'texture', 'your_note_name') -- note texture
      end
