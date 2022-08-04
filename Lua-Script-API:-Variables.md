@@ -102,6 +102,7 @@
 ### Preferences Variables
 - `downscroll` - Downscroll is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'downScroll')`
 - `middlescroll` - Middlescroll is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'middleScroll')`
+- `opponentStrums` - Check if the `opponentStrums` are visible. Shortcut to `getPropertyFromClass('ClientPrefs', 'opponentStrums')`
 - `framerate` - Current framerate limit. Shortcut to `getPropertyFromClass('ClientPrefs', 'framerate')`
 - `ghostTapping` - Ghost tapping is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'ghostTapping')`
 - `hideHud` - "Hide HUD" is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'hideHud')`
