@@ -10,6 +10,14 @@ Examples:
 - If you'd want to get Boyfriend's current character, you should use `getProperty('boyfriend.curCharacter')`.
 - If you want to know the current x coordinates of an object, you should use `getProperty('object.x')`.
 
+### getPropertyFromClass(classVar:String, variable:String)
+Works similar to getProperty, but can be used to access a variable inside a Class other than PlayState.
+
+Examples:
+- To get how much time has passed since the last frame (in milliseconds), you should use `getPropertyFromClass('flixel.FlxG', 'elapsed')`
+- If you wan't something to appear only in pixel stages, you should use `getPropertyFromClass('PlayState', 'isPixelStage')`
+- if you wan't to know if it's ghostTapping, you should use `getPropertyFromClass('ClientPrefs', 'ghostTapping')`
+
 ### getPropertyFromGroup(obj:String, index:Int, variable:Dynamic)
 Gets a variable from an array/group member on PlayState.
 
@@ -20,7 +28,7 @@ Gets a variable from an array/group member on PlayState.
 Examples: 
 - To get the next event note's strum Time, you should use `getPropertyFromGroup('eventNotes', 0, 0)`
 - To get the next unspawned note's noteData, you should use `getPropertyFromGroup('unspawnNotes', 0, 'noteData')`
-- If you want to to detect if shift key is pressed, you should use `getPropertyFromClass('flixel.FlxG', 'keys.justPressed.SHIFT')`
+- If you wan't to detect if it's in player section, you should use `getPropertyFromGroup('notes', i, 'mustPress')`
 
 ***
 
@@ -41,7 +49,7 @@ Works similar to setProperty, but can be used to access a variable inside a Clas
 Examples: 
 - To make the mouse visible, you should use `setPropertyFromClass('FlxG', 'mouse.visible', true)`.
 - To make the `opponentStrums` in invisible, you should use `setPropertyFromClass('ClientPrefs', 'opponentStrums', false)`
-- To change the loop song in a game over screen, you should use `    setPropertyFromClass('GameOverSubstate', 'loopSoundName', 'your_song_name')`
+- To change the loop song in a game over screen, you should use `setPropertyFromClass('GameOverSubstate', 'loopSoundName', 'your_song_name')`
 
 ### setPropertyFromGroup(obj:String, index:Int, variable:Dynamic, value:Dynamic)
 Sets the new value to a variable from an array/group member on PlayState.
