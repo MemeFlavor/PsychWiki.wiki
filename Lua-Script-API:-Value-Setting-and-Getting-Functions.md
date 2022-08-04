@@ -1,7 +1,9 @@
 # General Getters
 
 ### getProperty(variable:String)
-Returns a current variable from PlayState's name. It can also be used to get the variable from an object that is inside PlayState or a Lua Sprite.
+Returns a current variable from PlayState's name. 
+
+It can also be used to get the variable from an object that is inside PlayState or a Lua Sprite.
 
 Examples: 
 - If you wanted to get the current health's value, you should use `getProperty('health')`.
@@ -24,7 +26,9 @@ Examples:
 
 # General Setters
 ### setProperty(variable:String, value:Dynamic)
-Works in the same way as getProperty, but it sets a new value for the variable. Also returns the new value of the variable.
+Works in the same way as getProperty, but it sets a new value for the variable. 
+
+Also returns the new value of the variable.
 
 Examples: 
 - To set the player's current health to 100%, you should use `setProperty('health', 2)`
