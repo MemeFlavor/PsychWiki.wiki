@@ -1,4 +1,6 @@
-It's highly recommended that you use this function on the onCreate() callback. These functions are mainly used for avoiding a massive game freeze when an asset first gets used.
+It's highly recommended that you use this function on the onCreate() callback. 
+
+These functions are mainly used for avoiding a massive game freeze when an asset first gets used.
 
 ### addCharacterToList(name:String, type:String)
 Creates a character for the `'Change Character'` event.
