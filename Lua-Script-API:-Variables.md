@@ -1,4 +1,4 @@
-## Lua Script API: Variables
+## Lua/Unique variables
 
 ### Note: Those are the only variables that can be changed by using = true or = false for now, you will have to use [setProperty()](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API:-Value-Setting-and-Getting-Functions#setpropertyvariablestring-valuedynamic) if you want to change the rest of them
 
