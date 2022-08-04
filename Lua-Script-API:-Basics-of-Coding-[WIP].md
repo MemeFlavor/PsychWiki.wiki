@@ -48,9 +48,6 @@ end
 Example:
 ```lua
 fish = 'love' -- global
-
-fish = 'love' -- global
-
 function onCreate()
      local fish = 'hate' -- local
      local thingy = 'lol'
