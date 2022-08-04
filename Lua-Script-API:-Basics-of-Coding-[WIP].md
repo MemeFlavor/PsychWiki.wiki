@@ -15,7 +15,9 @@ end
 # Tables
 A table is used to store multiple values
 
-Example:
+They can also create a dictionary, remember to separate them with `,`
+
+Example of a Table:
 ```lua
 table1 = {'Psych', 'Engine'}
 table2 = {2, 3, 9}
@@ -26,9 +28,7 @@ function onCreate()
 end
 ```
 
-They can also create a dictionary, remember to separate them with `,`
-
-Example:
+Example of a Table Dictionary:
 ```lua
 tableLibrary = {
      red = 'ff0000', -- don't forget ',' <-- this
