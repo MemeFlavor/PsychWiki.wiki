@@ -36,18 +36,13 @@
 ***
 
 ### Gameplay Variables
-#### Cutscene
 - `startedCountdown` - Tells you if the countdown already started
 - `seenCutscene` - Is set to `true` after `onCreate()` function, Shortcut to `getProperty('seenCutscene')`
-
-#### Cur's
 - `curBeat` - Current beat number
 - `curDecBeat` - Current decimal beat number
 - `curStep` - Current step number
 - `curDecStep` - Current decimal beat number
 - `curSection` - Current section number
-
-#### Score text
 - `score` - Current score, Shortcut to `getProperty('songScore')`
 - `misses` - Current total number of notes missed, Shortcut to `getProperty('songMisses')`
 - `ghostMisses` - Current number of Key press misses, Shortcut to `getProperty('ghostMisses')`
@@ -55,20 +50,15 @@
 - `rating` - Current rating percentage, goes from `0` to `1`. Shortcut to `getProperty('ratingPercent')`
 - `ratingName` - Current rating's name. Shortcut to `getProperty('ratingString')`
 - `ratingFC` - Current rating's combo. Shortcut to `getProperty('ratingFC')`
-
-#### Sections
 - `mustHitSection` - Tells if the current section is a `Must Hit Section` (from Chart Editor)
 - `altAnim` - Tells if the current section is a `Alt Animation Section` (from Chart Editor)
 - `gfSection` - Tells if the current section is a `GF Section` (from Chart Editor)
-
-#### Other
 - `inGameOver` - Player is Dead
 - `botPlay` - Tells if Botplay is enabled. Shortcut to `getProperty('cpuControlled')`
 
 ***
 
 ### Strum/Receptor Variables
-#### Player
 - `defaultPlayerStrumX0` - Player's default left arrow X
 - `defaultPlayerStrumY0` - Player's default left arrow Y
 - `defaultPlayerStrumX1` - Player's default down arrow X
@@ -77,8 +67,6 @@
 - `defaultPlayerStrumY2` - Player's default up arrow Y
 - `defaultPlayerStrumX3` - Player's default right arrow X
 - `defaultPlayerStrumY3` - Player's default right arrow Y
-
-#### Opponent
 - `defaultOpponentStrumX0` - Opponent's default left arrow X
 - `defaultOpponentStrumY0` - Opponent's default left arrow Y
 - `defaultOpponentStrumX1` - Opponent's default down arrow X
