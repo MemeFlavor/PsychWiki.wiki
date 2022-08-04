@@ -1,0 +1,61 @@
+# General Getters
+
+### getProperty(variable:String)
+Returns a current variable from PlayState's name. It can also be used to get the variable from an object that is inside PlayState or a Lua Sprite.
+
+Examples: 
+- If you wanted to get the current health's value, you should use `getProperty('health')`.
+- If you'd want to get Boyfriend's current character, you should use `getProperty('boyfriend.curCharacter')`.
+- If you want to know the current x coordinates of an object, you should use `getProperty('object.x')`.
+
+### getPropertyFromGroup(obj:String, index:Int, variable:Dynamic)
+Gets a variable from an array/group member on PlayState.
+
+- `obj` - Group/Array variable
+- `index` - Member ID
+- `variable` - Variable to get the value
+
+Examples: 
+- To get the next event note's strum Time, you should use `getPropertyFromGroup('eventNotes', 0, 0)`
+- To get the next unspawned note's noteData, you should use `getPropertyFromGroup('unspawnNotes', 0, 'noteData')`
+- If you want to to detect if shift key is pressed, you should use `getPropertyFromClass('flixel.FlxG', 'keys.justPressed.SHIFT')`
+
+***
+
+# General Setters
+### setProperty(variable:String, value:Dynamic)
+Works in the same way as getProperty, but it sets a new value for the variable. Also returns the new value of the variable.
+
+Examples: 
+- To set the player's current health to 100%, you should use `setProperty('health', 2)`
+- To set the current object x coordinates, you should use `setProperty('object.x', 100)`
+- If you want to skip the countdown, you should use `setProperty('skipCountdown', true)`
+
+### setPropertyFromClass(classVar:String, variable:String, value:Dynamic)
+Works similar to setProperty, but can be used to access a variable inside a Class other than PlayState.
+
+Examples: 
+- To make the mouse visible, you should use `setPropertyFromClass('FlxG', 'mouse.visible', true)`.
+- To make the `opponentStrums` in invisible, you should use `setPropertyFromClass('ClientPrefs', 'opponentStrums', false)`
+- To change the loop song in a game over screen, you should use `    setPropertyFromClass('GameOverSubstate', 'loopSoundName', 'your_song_name')`
+
+### setPropertyFromGroup(obj:String, index:Int, variable:Dynamic, value:Dynamic)
+Sets the new value to a variable from an array/group member on PlayState.
+
+- `obj` - Group/Array variable
+- `index` - Member ID
+- `variable` - Variable to get the value
+- `value` - New value to set
+
+Example: 
+To change the note texture, you should use 
+```lua
+function onCreatePost() 
+     -- end of "create"
+     for i = 0, getProperty('strumLineNotes.length')-1 do -- every note in the chart
+          setPropertyFromGroup('strumLineNotes', i, 'texture', 'your_note_name') -- note texture
+     end
+end
+```
+
+
