@@ -9,12 +9,18 @@ Creates a character for the `'Change Character'` event.
 `type` - Character type, 'boyfriend' for player, 'dad' for opponent, 'gf' for girlfriend.
 
 ### precacheSound(name:String)
+it precache the sound **(MUST BE .OGG)**
+
 `name` - Asset name, should be located inside `mods/sounds/` or `assets/sounds/`
 
 ### precacheMusic(name:String)
+it precache the music **(MUST BE .OGG)**
+
 `name` - Asset name, should be located inside `mods/music/` or `assets/music/`
 
 ### precacheImage(name:String)
+it precache the image **(MUST BE .PNG)**
+
 `name` - Asset name, should be located inside `mods/images/`
 
 _NOTE: For now precacheImage is only capable of precaching images inside mods/!_
