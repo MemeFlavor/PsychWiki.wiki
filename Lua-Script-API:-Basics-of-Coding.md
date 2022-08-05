@@ -174,7 +174,7 @@ function onCreatePost()
      setPos('boyfriend', {850, 250})
 end
 
-function setPos(obj, pos) -- obj: name of the o the tag pos: position you want to change
+function setPos(obj, pos) -- obj: name of the tag pos: position you want to change
      if pos[1] ~= nil then
          setProperty(obj..'.x', pos[1])
      end
