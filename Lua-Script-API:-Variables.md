@@ -39,10 +39,10 @@
 ### Gameplay Variables
 - `startedCountdown` - Tells you if the countdown already started
 - `seenCutscene` - Is set to `true` after `onCreate()` function, Shortcut to `getProperty('seenCutscene')`
+- `curStep` - Current step number
+- `curDecStep` - Current decimal step number
 - `curBeat` - Current beat number
 - `curDecBeat` - Current decimal beat number
-- `curStep` - Current step number
-- `curDecStep` - Current decimal beat number
 - `curSection` - Current section number
 - `score` - Current score, Shortcut to `getProperty('songScore')`
 - `misses` - Current total number of notes missed, Shortcut to `getProperty('songMisses')`
