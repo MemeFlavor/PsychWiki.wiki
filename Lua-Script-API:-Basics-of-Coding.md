@@ -181,5 +181,5 @@ function setPos(obj, pos) -- obj: name of the o the tag pos: position you want t
      if pos[2] ~= nil then
          setProperty(obj..'.y', pos[2]) 
      end
-end
+end -- this function is made by mayo78
 ```
