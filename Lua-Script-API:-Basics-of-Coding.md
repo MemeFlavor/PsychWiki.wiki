@@ -82,7 +82,7 @@ Comments are used to give context of the line of a code.
 And they won't interact with the code
 
 - `--` - a single comment
-- `--[[]]--` a multi comment
+- `--[[]]--` - a multi comment
 
 # Statements/Keywords/Loops
 - `Statements` - used to perform an action if the specific conditions are met.
