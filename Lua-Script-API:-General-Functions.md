@@ -129,25 +129,6 @@ Buttons: `'left'`, `'right'`, `'middle'`
 
 ***
 
-# Mouse Click functions
-
-### mouseClicked(name:String)
-Get if the mouse button name just got pressed on the current frame. leave 'name' blank for left mouse
-
-Buttons: `'left'`, `'right'`, `'middle'`
-
-### mousePressed(name:String)
-Get if the mouse button name is being held on the current frame.
-
-Buttons: `'left'`, `'right'`, `'middle'`
-
-### mouseReleased(name:String)
-Get if the mouse button name was released on the current frame.
-
-Buttons: `'left'`, `'right'`, `'middle'`
-
-***
-
 # Other Functions
 
 ### triggerEvent(name:String, arg1:String, arg2:String)
