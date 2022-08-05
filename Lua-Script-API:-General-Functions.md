@@ -183,6 +183,8 @@ Example: To get orange, you should use `getColorFromHex('FF7800')` or `getColorF
 ### getSongPosition()
 Returns the current song position. Shortcut to `getPropertyClass('Conductor', 'songPosition')`
 
+***
+
 # Randomizers
 ### getRandomInt(min:Int, max:Int)
 It randomizes
@@ -195,3 +197,47 @@ It randomizes but in decimal
 
 ### getRandomBool(chance:Float = 50)
 It randomizes the chance being true
+
+***
+
+# Camera Functions
+
+### cameraShake(camera:String, intensity:Float, duration:Float)
+
+- `camera` - "game", "hud" or "other"
+- `intensity` - How far away should it shake, recommended value is `0.05`
+- `duration` - Time duration for it to shake
+
+### cameraSetTarget(target:String)
+Makes the camera focus on a specific target
+
+- `target` - Target can be either boyfriend or dad
+### cameraFlash(camera:String, color:String, duration:Float,forced:Bool)
+
+- `camera` - "game", "hud" or "other"
+- `color` - color of flash
+- `duration` - Time duration for it to flash
+- `forced` - restarts flash or not
+
+### cameraFade(camera:String, color:String, duration:Float,forced:Bool)
+- `camera` - "game", "hud" or "other"
+- `color` - color of fade
+- `duration` - Time duration for it to fade
+- `forced - restarts fade or not
+
+***
+
+# Debug Functions
+### debugPrint(text1, text2, text3, text4, text5)
+- Prints a debug message on the top-left corner of the screen
+- All values are optional
+- You can have up to 5 values to be printed.
+
+Example: `debugPrint("Current boyfriend character: ", getProperty("boyfriend.curCharacter"));`
+
+This will print the following message: `Current boyfriend character: bf`
+
+### close(printMessage:Bool)
+Stops your script in the next 100 miliseconds.
+
+`printMessage` - Wether you want a warning to show on the top-left corner of the screen or not
