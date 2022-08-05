@@ -36,7 +36,7 @@ Sets the general Y position of a character from the `type`, this will also move 
 # Song Functions
 
 ### exitSong(skipTransition:Bool)
-is set to `true` will exit the song
+if set to `true` will exit the song
 
 ### restartSong(skipTransition:Bool)
 Restarts the song if set to `true`
@@ -184,16 +184,18 @@ Returns the current song position. Shortcut to `getPropertyClass('Conductor', 's
 
 # Randomizers
 ### getRandomInt(min:Int, max:Int)
-It randomizes
+It randomizes the Int
 
 - `min` - start
 - `max` - end
 
 ### getRandomFloat(min:Int, max:Int)
-It randomizes but in decimal
+It randomizes the Float
 
 ### getRandomBool(chance:Float = 50)
 It randomizes the chance being true
+
+- `chance` - put any number here
 
 ***
 
