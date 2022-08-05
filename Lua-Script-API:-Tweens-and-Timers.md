@@ -3,28 +3,25 @@ _NOTE: [Click here to see the list of Tween Eases.](https://api.haxeflixel.com/f
 # Tween Functions for Strum/Receptors
 
 ### noteTweenX(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-Do a tween on a receptor's X position
+It changes the X position with a tween
 
 - `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-- `note` - Opponent's notes are 0, 1, 2 and 3, respectively. Boyfriend's notes are 4, 5, 6, 7 respectively.
+- `note` - Opponent's notes are `0,1,2,3` respectively. Boyfriend's notes are `4,5,6,7` respectively.
 - `value` - Target value on the tween end
 - `duration` - How much time it will take for the tween to end
 - `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note in the first line of this page
 
 ### noteTweenY(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-Do a tween on a receptor's Y position
+It changes the Y position with a tween
 
 ### noteTweenAngle(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-Do a tween on a receptor's Angle value
+It changes the Angle with a tween
 
 ### noteTweenAlpha(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-Do a tween on a receptor's Alpha value
+It changes the Alpha with a tween
 
 ### noteTweenDirection(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-Do a tween on a receptor's Direction value
-
-All of the noteTween's works exactly like noteTweenX
-
+It changes the Direction with a tween
 
 ***
 
@@ -61,7 +58,7 @@ Works exactly like doTweenX
 ### doTweenZoom(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
 Do a Tween on a Camera's Zoom
 
-Works exactly like doTweenX, but vars should be either: camGame, camHUD or camOther
+Works exactly like doTweenX, but `vars` should be either: `camGame`, `camHUD` or `camOther`
 
 ### doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ease:String)
 Do a Tween on an object's color
@@ -73,6 +70,7 @@ Calling this function will cancel another tween that is using the same tag!
 - `targetColor` - The color the object will have when the tween ends (Must be in hexadecimal!)
 - `duration` - How much time it will take for the tween to end
 - `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
+
 Example: To tween Boyfriend's color to Red, you should use `doTweenColor('bfColorTween', 'boyfriend', 'FF0000', 1, 'linear')`, when the tween ends, it will do a callback for `onTweenCompleted('bfColorTween')`
 
 ### runTimer(tag:String, time:Float = 1, loops:Int = 1)
