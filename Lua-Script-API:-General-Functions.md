@@ -184,7 +184,7 @@ Changes the health colors on the health bar
 ### setTimeBarColors(leftHex:String, rightHex:String)
 Changes the Time bar colors
 
-- `leftHex` - The color that filling up the time bar
+- `leftHex` - The color thats filling up the time bar
 - `rightHex` - The background of the time bar
 
 ### getColorFromHex(color:String)
