@@ -1,5 +1,5 @@
 # Variables
-Variables are storage area that you can manipulate it holds a different types of value
+Variables are storage area that you can manipulate, it can hold a different types of value
 - `String` - A sequence of characters that can contain `''`, `""`, `[[]]`
 - `Int` - A rounded number
 - `Float` - A decimal number
