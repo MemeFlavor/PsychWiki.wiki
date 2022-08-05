@@ -1,5 +1,6 @@
 # Variables
-Variables are storage area that you can manipulate, it can hold a different types of value
+Variables are manipulable storage spaces that can contain a variety of values.
+
 - `String` - A sequence of characters that can contain `''`, `""`, `[[]]`
 - `Int` - A rounded number
 - `Float` - A decimal number
@@ -30,8 +31,8 @@ or if it's a table inside of a table dictionary, you should use debugPrint(table
 ```
 
 # Global and Local variables
-- `Global variables` - are accessible anywhere
-- `local variables` - are only accessible in the function they are made in, you can do this in a `variable`, `table`, and `function`
+- `Global variables` - are available everywhere
+- `local variables` - are only available in the function they are made in, you can do this in a `variable`, `table`, and `function`
 
 ```lua
 fish = 'love' -- global
@@ -99,22 +100,8 @@ function onCreate()
 end
 ```
 
-### else
-It it used to execute an opposite statement
-
-```lua
-b = 15 -- a int
-function onCreate()
-     if 35 < b then -- if above 35
-          debugPrint('Greater than 35!') -- will not print
-     else -- if below 35
-          debugPrint('Lesser than 35!') -- will print 'Lesser than 45!'
-     end
-end
-```
-
 ### elseif-then
-It's function the same `if-then` but is used to check alternative conditions
+It works the same way as `if-then`, but it is used to verify alternate conditions.
 
 ```lua
 b = 55 -- a int
@@ -129,8 +116,22 @@ function onCreate()
 end
 ```
 
+### else
+it is used to execute a an opposite statement.
+
+```lua
+b = 15 -- a int
+function onCreate()
+     if 35 < b then -- if above 35
+          debugPrint('Greater than 35!') -- will not print
+     else -- if below 35
+          debugPrint('Lesser than 35!') -- will print 'Lesser than 45!'
+     end
+end
+```
+
 ### for-do
-Let's you execute a group of commands, it is mostly used for `setPropertyFromGroup()` and `getPropertyFromGroup()`
+It enables you to run a collection of commands, primarily used in `setPropertyFromGroup()` and `getPropertyFromGroup()`
 
 ```lua
 function onCreatePost()
@@ -141,7 +142,7 @@ end
 ```
 
 ### return
-it returns a value mainly use on a function and must be below and inside of a function
+It must appear below and inside a function and return a value that is primarily used on that function.
 
 ```lua
 local allowCountdown = false
@@ -162,12 +163,12 @@ end
 ```
 
 ### nil
-it no means no value that's it
+it has means no value that's it
 
 ### function(parameter)
-function is a group of code that work together to perform a task
+A function is a collection of code that cooperates to complete a task.
 
-- `parameter` - a named variable passed into a function, they are used to import arguments in a function. You can create more using `,`
+- `parameter` - They are a named variable that is passed into a function and used to import arguments. Using `,` you can create more of them.
 
 ```lua
 function onCreatePost()
