@@ -100,6 +100,25 @@ Get the current song's health
 
 ***
 
+# Lua Exists
+
+### luaSpriteExists(tag:String)
+Checks if sprite exists
+
+- `tag` - Lua Sprite tag or Object variable name
+
+### luaTextExists(tag:String)
+Checks if text exists
+
+- `tag` - Lua Sprite tag or Object variable name
+
+### luaSoundExists(tag:String)
+Checks if sound exists
+
+- `tag` - Lua Sprite tag or Object variable name
+
+***
+
 # Key Press Functions
 ### keyJustPressed(name:String)
 Get if the key name just got pressed on the current frame.
