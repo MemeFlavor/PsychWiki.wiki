@@ -19,3 +19,9 @@ An Event Script - it will only run if the said Event is being used on the chart,
 - [Functions for Dialogues and Cutscenes](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API:-Functions-for-Dialogues-and-Cutscenes)
 - [Custom Sprites/Objects](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Custom-Sprites-Functions)
 - [Precaching Stuff](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Precaching-Functions)
+
+# Example Scripts
+### Basic
+- [WIP]
+### Advanced
+- [WIP]
