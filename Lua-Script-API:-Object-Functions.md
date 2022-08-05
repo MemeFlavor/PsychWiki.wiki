@@ -88,6 +88,22 @@ Use this to update the hitbox in case you change the sprite's scale manually or 
 
 - `obj` - Object from PlayState or Lua Sprite
 
+***
+
+# Reseting Tags
+
+### resetSpriteTag(tag:String)
+Resets the sprite tag
+
+- `tag` - The Lua Sprite you want to reset
+
+### resetTextTag(tag:String)
+Resets the Text tag
+
+- `tag` - The Lua Text you want to reset
+
+***
+
 # Other Functions
 ### setScrollFactor(obj:String, scrollX:Float, scrollY:Float)
 Changes how much a Sprite moves along with the camera.
