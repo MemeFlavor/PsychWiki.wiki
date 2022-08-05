@@ -83,6 +83,9 @@ Sets the rating percent in case you want to do your own rating calculation.
 ### setRatingString(value:String)
 Sets the rating name to `value` in case you want to do your own rating calculation.
 
+### setRatingFC(value:String)
+Sets the rating FC
+
 ### getScore()
 Get the current song's score
 
