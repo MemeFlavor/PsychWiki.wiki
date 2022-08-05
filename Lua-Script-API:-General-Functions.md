@@ -33,6 +33,22 @@ Sets the general Y position of a character from the `type`, this will also move 
 
 ***
 
+# Song Functions
+
+### exitSong(skipTransition:Bool)
+is set to `true` will exit the song
+
+### restartSong(skipTransition:Bool)
+Restarts the song if set to `true`
+
+### loadSong(name:String, difficultyNum:Int)
+Loads the song
+
+- `name` - name of the song duh
+- `difficulty` - difficulty of the song duh
+
+***
+
 # Score/Accuracy Functions
 
 ### addScore(value:Int = 0)
