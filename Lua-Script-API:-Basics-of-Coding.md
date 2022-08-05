@@ -152,7 +152,7 @@ function onStartCountdown()
           allowCountdown = true;
           return Function_Stop; -- will stop the game
      end
-	return Function_Continue; -- will continue the game
+     return Function_Continue; -- will continue the game
 end
 
 function onTimerCompleted(tag, loops, loopsLeft)
