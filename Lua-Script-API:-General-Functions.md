@@ -145,3 +145,40 @@ Buttons: `'left'`, `'right'`, `'middle'`
 Get if the mouse button name was released on the current frame.
 
 Buttons: `'left'`, `'right'`, `'middle'`
+
+***
+
+# Other Functions
+
+### triggerEvent(name:String, arg1:String, arg2:String)
+Triggers an event without you having to chart them.
+
+- `name` - Event name on Chart Editor
+- `arg1` - Value 1 on Chart Editor
+- `arg2` - Value 2 on Chart Editor
+
+### addLuaScript(path:String)
+Loads another .lua script.
+
+`path` - Path to LUA relative to the base folder
+
+### removeLuaScript(path:String)
+removes the loaded .lua script.
+
+`path` - Path to LUA relative to the base folder
+
+### addHaxeLibrary(libName:String, ?libPackage:String = '')
+adds a library variable into the interperter
+
+Library: `'FlxG'`, `'FlxSprite'`, `'FlxCamera'`, `'FlxTween'`, `'FlxEase'`, `'PlayState'`, `'game'`, `'Paths'`, `'Conductor'`, `'ClientPrefs'`, `'Character'`, `'Alphabet'`, `'FlxRuntimeShader'`, `'ShaderFilter'`, `'StringTools'`, `'setVar'`, and `'getVar'`
+
+### runHaxeCode(codeToRun:String)
+runs string as a hscript
+
+### getColorFromHex(color:String)
+Get the color decimal ID from an Hexadecimal value (color).
+
+Example: To get orange, you should use `getColorFromHex('FF7800')` or `getColorFromHex('0xFFFF7800')`
+
+### getSongPosition()
+Returns the current song position. Shortcut to `getPropertyClass('Conductor', 'songPosition')`
