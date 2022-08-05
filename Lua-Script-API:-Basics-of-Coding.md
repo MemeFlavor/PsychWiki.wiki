@@ -160,3 +160,23 @@ function onTimerCompleted(tag, loops, loopsLeft)
      end
 end
 ```
+
+### function(parameter)
+function is a group of code that work together to perform a task
+
+- `parameter` - a named variable passed into a function, they are used to import arguments in a function. You can create more using `,`
+
+```lua
+function onCreatePost()
+     setPos('boyfriend', {850, 250})
+end
+
+function setPos(obj, pos) -- obj: name of the o the tag pos: position you want to change
+     if pos[1] ~= nil then
+         setProperty(obj..'.x', pos[1])
+     end
+     if pos[2] ~= nil then
+         setProperty(obj..'.y', pos[2]) 
+     end
+end
+```
