@@ -165,12 +165,12 @@ removes the loaded .lua script.
 `path` - Path to LUA relative to the base folder
 
 ### addHaxeLibrary(libName:String, ?libPackage:String = '')
-adds a library variable into the interperter
+Adds a library variable into the interperter
 
 Library: `'FlxG'`, `'FlxSprite'`, `'FlxCamera'`, `'FlxTween'`, `'FlxEase'`, `'PlayState'`, `'game'`, `'Paths'`, `'Conductor'`, `'ClientPrefs'`, `'Character'`, `'Alphabet'`, `'FlxRuntimeShader'`, `'ShaderFilter'`, `'StringTools'`, `'setVar'`, and `'getVar'`
 
 ### runHaxeCode(codeToRun:String)
-runs string as a hscript
+It runs string as a hscript, you must use `[[]]`
 
 ### getColorFromHex(color:String)
 Get the color decimal ID from an Hexadecimal value (color).
