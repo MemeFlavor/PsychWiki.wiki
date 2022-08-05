@@ -4,8 +4,8 @@ Variables are storage area that you can manipulate, it can hold a different type
 - `Int` - A rounded number
 - `Float` - A decimal number
 - `Boolean` - A type of variable that has two possible values, `true` and `false`
-- `Table` - A type of variable that can store a `String`, `Boolean`, `Int`, `Float`
-- `Table Dictionary` - It's a same as a table but it's structure as a list, it can even store a `table`
+- `Table Array` - A type of variable and table that can store a `String`, `Boolean`, `Int`, `Float`
+- `Table Dictionary` - It's a same as a table array but it's structure as a list, it can even store a `table`
 
 ```lua
 a = 'string' -- a string
