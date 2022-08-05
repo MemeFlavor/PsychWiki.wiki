@@ -113,18 +113,18 @@
 
 Note: if you're using these use it in `setPropertyFromGroup()` or `getPropertyFromGroup()`
 
-- `noAnimation` - if set `true` it will not play an animation when hitting a note
-- `noMissAnimation` - same as `noAnimation` but for misses
-- `hitCausesMiss` - if set `true`, when hit will cause miss
-- `texture` - texture of the note skin
-- `noteSplashTexture` -  texture of the note splash
-- `noteSplashDisabled` - disable the note splash if set to `true`
-- `hitsoundDisabled` -  if `true`, when hit will won't play a hitsound
-- `ratingDisabled` - if `true`, will not change the rating `accuracy`, `score`, `misses`
+- `noAnimation` - If set `true` it will not play an animation when hitting a note
+- `noMissAnimation` - Same as `noAnimation` but for misses
+- `hitCausesMiss` - If set `true`, when hitting it, will cause miss
+- `texture` - The texture of the note skin
+- `noteSplashTexture` -  The texture of the note splash
+- `noteSplashDisabled` - It disable the note splash if set to `true`
+- `hitsoundDisabled` -  If `true`, when hitting a note it won't play a hitsound
+- `ratingDisabled` - If `true`, will not change the rating `accuracy`, `score`, `misses`
 - `noteSplashHue` - HUE of the note splash
 - `noteSplashSat` - Saturation of the note splash
 - `noteSplashBrt` - Brightness of the note splash
-- `hitHealth` - if hit will add the health, you can set to anything
-- `missHealth` - if miss will subtract the health, you can set to anything
-- `ignoreNote` - if botplay `true` will not hit the note
-- `noteType` - custom notes
+- `hitHealth` - If hit will add the health, you can set to anything
+- `missHealth` - Ff miss will subtract the health, you can set to anything
+- `ignoreNote` - It will not hit the note if botplay is `true`
+- `noteType` - It detects the custom notes
