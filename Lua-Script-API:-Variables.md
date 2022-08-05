@@ -17,7 +17,8 @@
 - `songLength` - Song duration in milliseconds
 - `songName` - Shortcut to getProperty('SONG.song')
 - `isStoryMode` - Shortcut to getProperty('isStoryMode')
-- `difficulty` - Returns the difficulty ID (Easy = 0, Normal = 1, Hard = 2), Shortcut to getProperty('storyDifficulty')
+- `difficulty` - Returns the difficulty ID (Easy = 0, Normal = 1, Hard = 2), Shortcut to `getProperty('storyDifficulty')`
+- `difficultyName` - Returns the difficulty Name
 - `weekRaw` - Returns the raw current week number. I doubt you will ever use this, but hey, just in case you do, it's here.
 - `week` - Returns the properly formatted current week file name.
 
