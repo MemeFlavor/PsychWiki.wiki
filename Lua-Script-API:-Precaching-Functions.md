@@ -1,4 +1,4 @@
-It's highly recommended that you use this function on the onCreate() callback. 
+It's highly recommended that you use this `function onCreate()` callback. 
 
 These functions are mainly used for avoiding a massive game freeze when an asset first gets used.
 
