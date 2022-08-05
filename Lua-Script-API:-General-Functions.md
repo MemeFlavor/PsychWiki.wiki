@@ -175,6 +175,18 @@ Library: `'FlxG'`, `'FlxSprite'`, `'FlxCamera'`, `'FlxTween'`, `'FlxEase'`, `'Pl
 ### runHaxeCode(codeToRun:String)
 It runs string as a hscript, you must use `[[]]`
 
+### setHealthBarColors(leftHex:String, rightHex:String)
+Changes the health colors on the health bar
+
+- `leftHex` - The opponent health bar color
+- `rightHex` - The player health bar color
+
+### setTimeBarColors(leftHex:String, rightHex:String)
+Changes the Time bar colors
+
+- `leftHex` - The color that filling up the time bar
+- `rightHex` - The background of the time bar
+
 ### getColorFromHex(color:String)
 Get the color decimal ID from an Hexadecimal value (color).
 
