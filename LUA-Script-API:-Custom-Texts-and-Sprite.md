@@ -9,14 +9,6 @@ If another Lua Sprite that exists is already using the `tag`, it will be removed
 - `x` - the x-coordinate of the sprite object
 - `y` - the y-coordinate of the sprite object
 
-### makeGraphic(tag:String, width:Int, height:Int, color:String)
-Spawns a graphic with no image
-
-- `tag` - the sprite object's tag
-- `width` - the width of the sprite object
-- `height` - the height of the sprite object
-- `color` - the color of the sprite object, must be a hex color!
-
 ### makeAnimatedLuaSprite(tag:String, image:String, x:Float, y:Float)
 Spawns a Lua Sprite that supports Animations, and must have a `xml file` with it.
 
