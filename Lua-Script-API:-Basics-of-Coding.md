@@ -161,6 +161,9 @@ function onTimerCompleted(tag, loops, loopsLeft)
 end
 ```
 
+### nil
+it no means no value that's it
+
 ### function(parameter)
 function is a group of code that work together to perform a task
 
