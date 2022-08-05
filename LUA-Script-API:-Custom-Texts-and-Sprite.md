@@ -4,7 +4,7 @@ Spawns a sprite object with no animation and you must use `.png` format. And you
 
 If another Lua Sprite that exists is already using the `tag`, it will be removed.
 
-- `tag` - the sprite object's tag
+- `tag` - Lua Sprite tag or Object variable name
 - `image` - the image path for the sprite object (relative to `mods/images`, `assets/images`, or `assets/shared/images`)
 - `x` - the x-coordinate of the sprite object
 - `y` - the y-coordinate of the sprite object
@@ -12,7 +12,7 @@ If another Lua Sprite that exists is already using the `tag`, it will be removed
 ### makeAnimatedLuaSprite(tag:String, image:String, x:Float, y:Float)
 Spawns a Lua Sprite that supports Animations, and must have a `xml file` with it.
 
-- `tag` - the sprite object's tag
+- `tag` - Lua Sprite tag or Object variable name
 - `image` - the image path for the sprite object (relative to `mods/images`, `assets/images`, or `assets/shared/images`)
 - `x` - the x-coordinate of the sprite object
 - `y` - the y-coordinate of the sprite object
@@ -20,13 +20,13 @@ Spawns a Lua Sprite that supports Animations, and must have a `xml file` with it
 ### addLuaSprite(tag:String, front:Bool)
 adds a sprite object to the game
 
-- `tag `- the sprite object's tag
+- `tag `- Lua Sprite tag or Object variable name
 - `front` - whether or not the sprite object gets added on top of the characters
 
 ### removeLuaSprite(tag:String, destroy:Bool)
 removes a sprite object from the game
 
-- `tag` - the sprite object's tag
+- `tag` - Lua Sprite tag or Object variable name
 - `destroy` - whether or not the sprite object should be fully removed, disallowing further use
 
 ***
@@ -35,7 +35,7 @@ removes a sprite object from the game
 ### makeLuaText(tag:String, text:String, width:Int, x:Float, y:Float)
 Creates a text object with position x, y, and width width
 
-- `tag` - the text object's tag
+- `tag` - Lua Text tag or Object variable name
 - `text` - the text the object will have
 - `width` - the width of the text; setting it to 0 will automatically determine the width for you
 - `x` - the x-coordinate of the object
@@ -44,12 +44,12 @@ Creates a text object with position x, y, and width width
 ### addLuaText(tag:String)
 adds a text object to the game
 
-- `tag` - the text object's tag
+- `tag` - Lua Text tag or Object variable name
 
 ### removeLuaText(tag:String, destroy:Bool)
 removes a text object off the game
 
-- `tag` - the text object's tag
+- `tag` - Lua Text tag or Object variable name
 - `destroy` - whether or not the object will be fully destroyed, making it unable to be re-added
 
 ***
@@ -58,7 +58,7 @@ removes a text object off the game
 ### setTextString(tag:String, text:String)
 set's the text string
 
-- `tag` - the text object's tag
+- `tag` - Lua Text tag or Object variable name
 - `text` - set the text the object will have
 
 ### setTextSize(tag:String, size:Int)
