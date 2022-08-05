@@ -117,7 +117,7 @@ end
 ```
 
 ### else
-it is used to execute a an opposite statement.
+it is used to execute a opposite statement.
 
 ```lua
 b = 15 -- a int
