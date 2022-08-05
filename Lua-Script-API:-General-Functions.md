@@ -182,3 +182,16 @@ Example: To get orange, you should use `getColorFromHex('FF7800')` or `getColorF
 
 ### getSongPosition()
 Returns the current song position. Shortcut to `getPropertyClass('Conductor', 'songPosition')`
+
+# Randomizers
+### getRandomInt(min:Int, max:Int)
+It randomizes
+
+- `min` - start
+- `max` - end
+
+### getRandomFloat(min:Int, max:Int)
+It randomizes but in decimal
+
+### getRandomBool(chance:Float = 50)
+It randomizes the chance being true
