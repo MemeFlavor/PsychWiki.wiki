@@ -31,7 +31,7 @@ or if it's a table inside of a table dictionary, you should use debugPrint(table
 
 # Global and Local variables
 - `Global variables` - are accessible anywhere
-- `local variables` - are only accessible in the function they are made in
+- `local variables` - are only accessible in the function they are made in, you can do this in a `variable`, `table`, and `function`
 
 ```lua
 fish = 'love' -- global
@@ -82,3 +82,81 @@ And they won't interact with the code
 
 - `--` - a single comment
 - `--[[]]--` a multi comment
+
+# Statements/Keywords/Loops
+- `Statements` - used to perform an action if the specific conditions are met.
+- `Keywords` - used to create statements and are very important to use for coding in lua.
+- `Loops` - used to execute code multiple times
+
+### if-then
+A common statement that used for executing a block of code if a specific condition is true
+```lua
+b = 45 -- a int
+function onCreate()
+     if 35 < b then
+          debugPrint('Greater than 35!') -- will print 'Greater than 45!'
+     end
+end
+```
+
+### else
+It it used to execute an opposite statement
+
+```lua
+b = 15 -- a int
+function onCreate()
+     if 35 < b then -- if above 35
+          debugPrint('Greater than 35!') -- will not print
+     else -- if below 35
+          debugPrint('Lesser than 35!') -- will print 'Lesser than 45!'
+     end
+end
+```
+
+### elseif-then
+It's function the same `if-then` but is used to check alternative conditions
+
+```lua
+b = 55 -- a int
+function onCreate()
+     if 50 <= b then -- if above than 55
+          debugPrint(b..' is Greater than 55!') -- will print '55 is Greater than 55!'
+     elseif 35 <= b then -- if above than 35
+          debugPrint('Greater than 45!') -- won't print
+     else -- lesser than 35
+          debugPrint('Lesser than 45!') -- won't print
+     end
+end
+```
+
+### for-do
+Let's you execute a group of commands, it is mostly used for `setPropertyFromGroup()` and `getPropertyFromGroup()`
+
+```lua
+function onCreatePost()
+	for i = 0, getProperty('unspawnNotes.length')-1 do -- get's every note in the chart
+		setPropertyFromGroup('unspawnNotes', i, 'noAnimation', true); -- when hit it doesn't play an animation
+	end
+end
+```
+
+### return
+it returns a value mainly use on a function and must be below and inside of a function
+
+```lua
+local allowCountdown = false
+function onStartCountdown()
+     if not allowCountdown then -- if allowCountdown == false then
+          runTimer('start', 1) -- starts in 1 second
+          allowCountdown = true;
+          return Function_Stop; -- will stop the game
+     end
+	return Function_Continue; -- will continue the game
+end
+
+function onTimerCompleted(tag, loops, loopsLeft)
+     if tag == 'start' then
+          startCountdown() -- will end the cutscene
+     end
+end
+```
