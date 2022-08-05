@@ -78,3 +78,70 @@ Get the current song's hit total
 
 ### getHealth()
 Get the current song's health
+
+***
+
+# Key Press Functions
+### keyJustPressed(name:String)
+Get if the key name just got pressed on the current frame.
+
+Keys: `'left'`, `'down'`, `'up'`, `'right'`, `'accept'`, `'back'`, `'pause'`, `'reset'`, `'space'`
+
+### keyPressed(name:String)
+Get if the key name is being held on the current frame.
+
+Keys: `'left'`, `'down'`, `'up'`, `'right'`, `'space'`
+
+### keyReleased(name:String)
+Get if the key name was released on the current frame.
+
+Keys: `'left'`, `'down'`, `'up'`, `'right'`, `'space'`
+
+### keyboardJustPressed(name:String)
+Get if the key name just got pressed on the current frame.
+
+`name` - any key you want but must be capitalize Example: `keyboardJustPressed('SHIFT')`
+
+### keyboardPressed(name:String)
+Get if the key name is being held on the current frame.
+
+### keyboardReleased(name:String)
+Get if the key name was released on the current frame.
+
+***
+
+# Mouse Click functions
+
+### mouseClicked(name:String)
+Get if the mouse button name just got pressed on the current frame. leave 'name' blank for left mouse
+
+Buttons: `'left'`, `'right'`, `'middle'`
+
+### mousePressed(name:String)
+Get if the mouse button name is being held on the current frame.
+
+Buttons: `'left'`, `'right'`, `'middle'`
+
+### mouseReleased(name:String)
+Get if the mouse button name was released on the current frame.
+
+Buttons: `'left'`, `'right'`, `'middle'`
+
+***
+
+# Mouse Click functions
+
+### mouseClicked(name:String)
+Get if the mouse button name just got pressed on the current frame. leave 'name' blank for left mouse
+
+Buttons: `'left'`, `'right'`, `'middle'`
+
+### mousePressed(name:String)
+Get if the mouse button name is being held on the current frame.
+
+Buttons: `'left'`, `'right'`, `'middle'`
+
+### mouseReleased(name:String)
+Get if the mouse button name was released on the current frame.
+
+Buttons: `'left'`, `'right'`, `'middle'`
