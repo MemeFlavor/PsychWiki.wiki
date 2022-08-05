@@ -14,16 +14,8 @@ Example: Use makeGraphic('testBlackSquare', 1000, 1000, '000000') to make the Lu
 Changes the blend mode of a Sprite (Works similar to how Photoshop do it)
 
 - `obj` - Lua Sprite tag or Object variable name
-- `blend` - Blend mode to use. Example: add, darken, normal.
+- `blend` - Blend mode to use. Example: `add`, `darken`, `normal`
 [List of blend modes](https://api.haxe.org/flash/display/BlendMode.html)
-
-### setGraphicSize(obj:String, x:Int, y:Int = 0, updateHitbox:Bool = true)
-Changes the size of the graphic
-
-- `obj` - Lua Sprite tag or Object variable name
-- `x` - the x-coordinate of the sprite object
-- `y` - the x-coordinate of the sprite object
-- `updateHitbox` - if `true` will change the sprite's scale manually or via a tween.
 
 ***
 
@@ -54,3 +46,59 @@ Plays animation name on a Lua Sprite/Object with the tag/variable obj.
 - `name` - Animation name to play
 - `forced` - If true, the animation will reset if the current animation is the same as the one you're trying to play. Default value is false
 
+***
+
+# Object Order/Removing
+
+### setObjectOrder(obj:String, position:Int)
+Sets the object's layer position
+
+- `obj` - Object variable/Lua Sprite tag
+- `position` - New position the object will be in
+
+### getObjectOrder(obj:String)
+Gets the object's layer position
+
+- `obj` - Object variable/Lua Sprite tag
+
+(note: when referring to characters, you must refer to their group) `boyfriendGroup`, `gfGroup`, `dadGroup`
+
+### removeFromGroup(obj:String, index:Int, dontDestroy:Bool = false)
+- `obj` - Group/Array variable
+- `index` - Member ID
+- `dontDestroy` - Optional variable. Won't clear member from memory, you will probably never ever use this.
+Example: To remove the first spawned note from the group you should use `removeFromGroup('notes', 0)`
+
+***
+
+# Scale Functions
+
+### setGraphicSize(obj:String, multX:Float, multY:Float = 0)
+Set the Graphic size
+
+- `obj` - Object from PlayState or Lua Sprite
+- `multX` - Horizontal multiplier, default value is 1
+- `multY` - Vertical multiplier, default value is 1
+
+### scaleObject(obj:String, multX:Float, multY:Float = 0)
+Works identically to setGraphicSize
+
+### updateHitbox(obj:String)
+Use this to update the hitbox in case you change the sprite's scale manually or via a tween.
+
+- `obj` - Object from PlayState or Lua Sprite
+
+# Other Functions
+### setScrollFactor(obj:String, scrollX:Float, scrollY:Float)
+Changes how much a Sprite moves along with the camera.
+
+- `obj` - Lua Sprite tag or Object variable name
+- `scrollX` - Horizontal movement multiplier
+- `scrollY` - Vertical movement multiplier
+Note: Boyfriend/Opponent have a scrollX/scrollY value of 1, while Girlfriend have a scrollX/scrollY value of 0.95, if you're gonna do background elements, it's highly suggested that you make the values something under 1.
+
+### setObjectCamera(obj:String, camera:String)
+Changes on which camera should your object be drawn on
+
+- `obj` - Lua Sprite tag or Object variable name
+- `camera` - `camGame`, `camHUD` or `camOther`
