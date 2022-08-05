@@ -58,6 +58,3 @@ Gets text object's color at the specified tag
 
 ### getTextFont(tag:String)
 Gets text object's font at the specified tag
-
-### getTextItalic(tag:String)
-Gets text object's italic at the specified tag
