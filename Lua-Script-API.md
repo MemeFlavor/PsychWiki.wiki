@@ -12,11 +12,12 @@ An Event Script - it will only run if the said Event is being used on the chart,
 - [Mod Template](https://github.com/Meme1079/Psych-Wiki/raw/main/docs/modTemplate.zip)
 
 # API Documentation
+- [Basics of Coding](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Basics-of-Coding)
 - [Variables](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Variables)
 - [General Functions](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-General-Functions)
 - [Tweens and Timers](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Tweens-and-Timers)
 - [Value Setting and Getting Functions](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Value-Setting-and-Getting-Functions)
-- [Functions for Dialogues and Cutscenes](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API:-Functions-for-Dialogues-and-Cutscenes)
+- [Functions for Dialogues and Cutscenes](https://github.com/ShadowMario/Meme1079/Psych-Wiki/Lua-Script-API:-Functions-for-Dialogues-and-Cutscenes)
 - [Custom Sprites/Objects](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Custom-Sprites-Functions)
 - [Precaching Stuff](https://github.com/Meme1079/Psych-Wiki/wiki/Lua-Script-API:-Precaching-Functions)
 
