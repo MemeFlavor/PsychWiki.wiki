@@ -34,4 +34,4 @@ An Event Script - it will only run if the said Event is being used on the chart,
 - [setPropertyFromClass - Changing Game Over Sprites/Sounds](https://github.com/Meme1079/Psych-Wiki/files/9275283/setPropertyFromClass.zip)
 
 ### Advanced
-- [WIP]
+- [Play with your Mouse instead of Arrow Keys](https://github.com/Meme1079/Psych-Wiki/files/9275290/MOUSE.PLAY.SCRIPT.zip)
