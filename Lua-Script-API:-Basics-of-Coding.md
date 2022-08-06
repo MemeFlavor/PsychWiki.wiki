@@ -100,6 +100,20 @@ function onCreate()
 end
 ```
 
+### else
+It is used to execute the opposite statement.
+
+```lua
+b = 15 -- a int
+function onCreate()
+     if 35 < b then -- if above 35
+          debugPrint('Greater than 35!') -- will not print
+     else -- if below 35
+          debugPrint('Lesser than 35!') -- will print 'Lesser than 45!'
+     end
+end
+```
+
 ### elseif-then
 It works the same way as `if-then`, but it is used to verify alternate conditions.
 
@@ -112,20 +126,6 @@ function onCreate()
           debugPrint('Greater than 45!') -- won't print
      else -- lesser than 35
           debugPrint('Lesser than 45!') -- won't print
-     end
-end
-```
-
-### else
-it is used to execute a opposite statement.
-
-```lua
-b = 15 -- a int
-function onCreate()
-     if 35 < b then -- if above 35
-          debugPrint('Greater than 35!') -- will not print
-     else -- if below 35
-          debugPrint('Lesser than 35!') -- will print 'Lesser than 45!'
      end
 end
 ```
