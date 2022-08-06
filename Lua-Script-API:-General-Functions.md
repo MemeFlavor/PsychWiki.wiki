@@ -227,7 +227,7 @@ It randomizes the Int
 It randomizes the Float
 
 ### getRandomBool(chance:Float = 50)
-It randomizes the chance being true
+It randomizes the chance being `true`
 
 - `chance` - put any number here
 
@@ -256,7 +256,7 @@ Makes the camera focus on a specific target
 - `camera` - "game", "hud" or "other"
 - `color` - color of fade
 - `duration` - Time duration for it to fade
-- `forced - restarts fade or not
+- `forced` - restarts fade or not
 
 ***
 
@@ -271,6 +271,8 @@ Example: `debugPrint("Current boyfriend character: ", getProperty("boyfriend.cur
 This will print the following message: `Current boyfriend character: bf`
 
 ### close(printMessage:Bool)
-Stops your script in the next 100 miliseconds.
+Stops your script in the next 100 miliseconds. 
+
+And must be used in a `Stage script` because it won't be used
 
 `printMessage` - Wether you want a warning to show on the top-left corner of the screen or not
