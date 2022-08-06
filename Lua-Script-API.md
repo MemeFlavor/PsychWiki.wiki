@@ -35,3 +35,6 @@ An Event Script - it will only run if the said Event is being used on the chart,
 
 ### Advanced
 - [Play with your Mouse instead of Arrow Keys](https://github.com/Meme1079/Psych-Wiki/files/9275290/MOUSE.PLAY.SCRIPT.zip)
+- [NPS added to `scoreTxt`](https://github.com/Meme1079/Psych-Wiki/files/9275317/NPS.zip)
+
+ 
