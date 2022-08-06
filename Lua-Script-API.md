@@ -23,6 +23,14 @@ An Event Script - it will only run if the said Event is being used on the chart,
 
 # Example Scripts
 ### Basic
-- [WIP]
+- [Example of Triggering an Event via Lua - Change Characters on Key Press/Precaching characters](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/ChangeCharacterScript.lua)
+- [Tween Example - Boyfriend gets bigger on his turn](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/ScaleScript.lua)
+- [Animated Sprite Example - Dad clone behind Dad that bops head on Beat hit](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/AnimatedLuaSpriteScript.lua)
+- [Dialogue Script - Drop this file + your dialogue.json in your Song's chart folder!](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/DialogueExample.zip)
+- [Video Example - Cutscene on Bopeebo (Story Mode)](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/Video%20test.zip)
+- [Example of a Custom Event - Opponent Fade](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/Opponent%20Fade.zip)
+- [Example of a Custom Note Type - Instakill Note](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/CustomNote.zip)
+- [Example of a Custom Stage - Copy of Week 1 Stage made fully in LUA](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/ExampleStage.zip)
+- [setPropertyFromClass - Changing Game Over Sprites/Sounds](https://github.com/Meme1079/Psych-Wiki/blob/main/ExampleScript/Basic/GameOverScript.lua)
 ### Advanced
 - [WIP]
