@@ -6,6 +6,7 @@ end
 
 function onCreatePost()
         -- end of "create"
+        -- also can be used if you put something onCreate() and it doesn't work
 end
 
 function onDestroy()
@@ -33,6 +34,7 @@ end
 
 function onUpdatePost(elapsed)
 	-- end of "update"
+        -- also can be used if you put something onUpdate() and it doesn't work
 end
 
 function onStartCountdown()
@@ -47,7 +49,7 @@ function onCountdownTick(counter)
 	-- counter = 1 -> "Two"
 	-- counter = 2 -> "One"
 	-- counter = 3 -> "Go!"
-	-- counter = 4 -> Nothing happens lol, tho it is triggered at the same time as onSongStart i think
+	-- counter = 4 -> Nothing happens lol, tho it is triggered at the same time as onSongStart() i think
 end
 
 function onSongStart()
