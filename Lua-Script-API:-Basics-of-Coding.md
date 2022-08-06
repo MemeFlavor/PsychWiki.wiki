@@ -32,7 +32,7 @@ or if it's a table inside of a table dictionary, you should use debugPrint(table
 
 # Global and Local variables
 - `Global variables` - are available everywhere
-- `local variables` - are only available in the function they are made in, you can do this in a `variable`, `table`, and `function`
+- `Local variables` - are only available in the function they are made in, you can do this in a `variable`, `table`, and `function`
 
 ```lua
 fish = 'love' -- global
@@ -91,10 +91,11 @@ And they won't interact with the code
 
 ### if-then
 A common statement that used for executing a block of code if a specific condition is true
+
 ```lua
 b = 45 -- a int
 function onCreate()
-     if 35 < b then
+     if 35 < b then -- if below 35
           debugPrint('Greater than 35!') -- will print 'Greater than 45!'
      end
 end
