@@ -19,8 +19,6 @@ Gets the general X position of a character from the `type`
 ### getCharacterY(type:String)
 Gets the general Y position of a character from the `type`
 
-- `type` - Can be `boyfriend`, `dad` or `gf`
-
 ### setCharacterX(type:String)
 Sets the general X position of a character from the `type`, this will also move all precached characters from the same type into the position you want
 
@@ -29,23 +27,23 @@ Sets the general X position of a character from the `type`, this will also move 
 ### setCharacterY(type:String)
 Sets the general Y position of a character from the `type`, this will also move all precached characters from the same type into the position you want
 
-- `type` - Can be `boyfriend`, `dad` or `gf`
-
 ***
 
 # Song Functions
 
 ### exitSong(skipTransition:Bool)
-if set to `true` will exit the song
+Exits the song
+
+- `skipTransition` - The transition if the song exited
 
 ### restartSong(skipTransition:Bool)
-Restarts the song if set to `true`
+Restarts the song
 
 ### loadSong(name:String, difficultyNum:Int)
 Loads the song
 
-- `name` - name of the song duh
-- `difficulty` - difficulty of the song duh
+- `name` - The name of the song you wan't to load
+- `difficulty` - The difficulty ID of song
 
 ***
 
@@ -84,7 +82,7 @@ Sets the rating percent in case you want to do your own rating calculation.
 Sets the rating name to `value` in case you want to do your own rating calculation.
 
 ### setRatingFC(value:String)
-Sets the rating FC
+Sets the rating FC on the `scoreTxt`
 
 ### getScore()
 Get the current song's score
@@ -103,19 +101,19 @@ Get the current song's health
 # Lua Exists
 
 ### luaSpriteExists(tag:String)
-Checks if sprite exists
+Checks if a sprite exists
 
-- `tag` - Lua Sprite tag or Object variable name
+- `tag` - The Sprite tag
 
 ### luaTextExists(tag:String)
-Checks if text exists
+Checks if a text exists
 
-- `tag` - Lua Sprite tag or Object variable name
+- `tag` - The Text tag
 
 ### luaSoundExists(tag:String)
-Checks if sound exists
+Checks if a sound exists
 
-- `tag` - Lua Sprite tag or Object variable name
+- `tag` - The Sound tag
 
 ***
 
@@ -177,19 +175,23 @@ Triggers an event without you having to chart them.
 - `arg2` - Value 2 on Chart Editor
 
 ### addLuaScript(path:String)
-Loads another .lua script.
+Adds a lua script
 
 `path` - Path to LUA relative to the base folder
 
 ### removeLuaScript(path:String)
-removes the loaded .lua script.
+Removes a lua script
 
 `path` - Path to LUA relative to the base folder
 
 ### addHaxeLibrary(libName:String, ?libPackage:String = '')
-Adds a library variable into the interperter
+Adds a library variable into the interpreter
 
-Library: `'FlxG'`, `'FlxSprite'`, `'FlxCamera'`, `'FlxTween'`, `'FlxEase'`, `'PlayState'`, `'game'`, `'Paths'`, `'Conductor'`, `'ClientPrefs'`, `'Character'`, `'Alphabet'`, `'FlxRuntimeShader'`, `'ShaderFilter'`, `'StringTools'`, `'setVar'`, and `'getVar'`
+- `libName` - The name of the library name
+- `libPackage` - The name of the library package
+
+Example:
+`addHaxeLibrary('FlxTween', 'flixel.tweens')`
 
 ### runHaxeCode(codeToRun:String)
 It runs string as a hscript, you must use `[[]]`
@@ -220,16 +222,16 @@ Returns the current song position. Shortcut to `getPropertyClass('Conductor', 's
 ### getRandomInt(min:Int, max:Int)
 It randomizes the Int
 
-- `min` - start
-- `max` - end
+- `min` - Lowest number
+- `max` - highest number
 
 ### getRandomFloat(min:Int, max:Int)
 It randomizes the Float
 
 ### getRandomBool(chance:Float = 50)
-It randomizes the chance being `true`
+It randomizes the Bool
 
-- `chance` - put any number here
+- `chance` - It randomizes the chance being `true`
 
 ***
 
@@ -237,9 +239,9 @@ It randomizes the chance being `true`
 
 ### cameraShake(camera:String, intensity:Float, duration:Float)
 
-- `camera` - "game", "hud" or "other"
+- `camera` - `'camGame'`, `'camHUD'` or `'camOther'`
 - `intensity` - How far away should it shake, recommended value is `0.05`
-- `duration` - Time duration for it to shake
+- `duration` - How much time duration for it to shake
 
 ### cameraSetTarget(target:String)
 Makes the camera focus on a specific target
@@ -247,14 +249,14 @@ Makes the camera focus on a specific target
 - `target` - Target can be either boyfriend or dad
 ### cameraFlash(camera:String, color:String, duration:Float,forced:Bool)
 
-- `camera` - "game", "hud" or "other"
-- `color` - color of flash
-- `duration` - Time duration for it to flash
+- `camera` - `'camGame'`, `'camHUD'` or `'camOther'`
+- `color` - color of flash (Must be hex color!)
+- `duration` - How much time duration for it to shake
 - `forced` - restarts flash or not
 
 ### cameraFade(camera:String, color:String, duration:Float,forced:Bool)
-- `camera` - "game", "hud" or "other"
-- `color` - color of fade
+- `camera` - `'camGame'`, `'camHUD'` or `'camOther'`
+- `color` - color of fade (Must be hex color!)
 - `duration` - Time duration for it to fade
 - `forced` - restarts fade or not
 
