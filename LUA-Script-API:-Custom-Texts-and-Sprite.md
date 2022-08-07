@@ -1,11 +1,11 @@
 # Creating/Adding/Removing Sprite
 ### makeLuaSprite(tag:String, image:String, x:Float, y:Float)
-Creates a sprite object with no animation and you must use `.png` format. And you want a black screen put `nil` on `image` and add `makeGraphic`
+Creates a sprite object with no animation. And you want a black screen put `nil` on `image` and add `makeGraphic` **(Must Be a .PNG Format)**
 
 If another Lua Sprite that exists is already using the `tag`, it will be removed.
 
 - `tag` - The Sprite tag or Object variable name
-- `image` - The image path for the sprite object (relative to `mods/images`, `assets/images`, or `assets/shared/images`)
+- `image` - The image path for the sprite object _(Relative to `mods/images`, `assets/images`, or `assets/shared/images`)_
 - `x` - The x-coordinate of the sprite object
 - `y` - The y-coordinate of the sprite object
 
@@ -13,7 +13,7 @@ If another Lua Sprite that exists is already using the `tag`, it will be removed
 Creates a Lua Sprite that supports Animations, and must have a `xml file` with it.
 
 - `tag` - The Sprite tag or Object variable name
-- `image` - The image path for the sprite object (relative to `mods/images`, `assets/images`, or `assets/shared/images`)
+- `image` - The image path for the sprite object _(Relative to `mods/images`, `assets/images`, or `assets/shared/images`)_
 - `x` - The x-coordinate of the sprite object
 - `y` - The y-coordinate of the sprite object
 
@@ -33,7 +33,7 @@ Removes a sprite object from the game
 
 # Creating/Adding/Removing Text
 ### makeLuaText(tag:String, text:String, width:Int, x:Float, y:Float)
-Creates a text object with position `x`, `y`, and `width`. You must use a `.ttf` format.
+Creates a text object with position `x`, `y`, and `width`. **(Must Be a .TTF Format)**
 
 - `tag` - The Text tag or Object variable name
 - `text` - The Text object will have
