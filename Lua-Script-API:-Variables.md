@@ -91,21 +91,21 @@
 ***
 
 ### Preferences Variables
-- `downscroll` - Downscroll is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'downScroll')`
-- `middlescroll` - Middlescroll is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'middleScroll')`
-- `opponentStrums` - Check if the `opponentStrums` are visible. Shortcut to `getPropertyFromClass('ClientPrefs', 'opponentStrums')`
-- `framerate` - Current framerate limit. Shortcut to `getPropertyFromClass('ClientPrefs', 'framerate')`
+- `downscroll` - Sets the Player notes to down. Shortcut to `getPropertyFromClass('ClientPrefs', 'downScroll')`
+- `middlescroll` - Sets the Player notes to the centerfield. Shortcut to `getPropertyFromClass('ClientPrefs', 'middleScroll')`
+- `opponentStrums` - The `opponentStrums` visibility  Shortcut to `getPropertyFromClass('ClientPrefs', 'opponentStrums')`
+- `framerate` - The current framerate limit. Shortcut to `getPropertyFromClass('ClientPrefs', 'framerate')`
 - `ghostTapping` - Ghost tapping is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'ghostTapping')`
-- `hideHud` - "Hide HUD" is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'hideHud')`
-- `hideTime` - "Hide Song Length" is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'hideTime')`
-- `cameraZoomOnBeat` - Shortcut to `getPropertyFromClass('ClientPrefs', 'camZooms')`
-- `flashingLights` - Shortcut to `getPropertyFromClass('ClientPrefs', 'flashing')`
+- `hideHud` - Hides the `health,score,time`. Shortcut to `getPropertyFromClass('ClientPrefs', 'hideHud')`
+- `hideTime` - Hides the time bar. Shortcut to `getPropertyFromClass('ClientPrefs', 'hideTime')`
+- `cameraZoomOnBeat` - Every Section it does a Zoom, Shortcut to `getPropertyFromClass('ClientPrefs', 'camZooms')`
+- `flashingLights` - Use for people you have epilepsy _(Recommended to disable it, if you have one!)_. Shortcut to `getPropertyFromClass('ClientPrefs', 'flashing')`
 - `noteOffset` - Represents the note delay in milliseconds (Goes from `0` to `500`). Shortcut to `getPropertyFromClass('ClientPrefs', 'noteOffset')`
-- `lowQuality` - Enable's low quality which reduced or remove sprites. Shortcut to `getPropertyFromClass('ClientPrefs', 'lowQuality')`
+- `lowQuality` - Enable's low quality which reduced sprites. Shortcut to `getPropertyFromClass('ClientPrefs', 'lowQuality')`
 - `noResetButton` - Disable the reset button. Shortcut to `getPropertyFromClass('ClientPrefs', 'noResetButton')`
-- `healthBarAlpha` - Opacity of the healthbar. Shortcut to `getPropertyFromClass('ClientPrefs', 'healthBarAlpha')`
-- `scoreZoom` - When you hit a note. Shortcut to `getPropertyFromClass('ClientPrefs', 'scoreZoom')`
-- `shadersEnabled` - Enable's shaders. Shortcut to `getPropertyFromClass('ClientPrefs', 'shadersEnabled')`
+- `healthBarAlpha` - The Opacity of the health bar. Shortcut to `getPropertyFromClass('ClientPrefs', 'healthBarAlpha')`
+- `scoreZoom` - When you hit a note it does a zoom on `scoreTxt`. Shortcut to `getPropertyFromClass('ClientPrefs', 'scoreZoom')`
+- `shadersEnabled` - Enables the shader!. Shortcut to `getPropertyFromClass('ClientPrefs', 'shadersEnabled')`
 
 ***
 
