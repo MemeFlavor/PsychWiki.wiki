@@ -3,73 +3,61 @@ _NOTE: [Click here to see the list of Tween Eases.](https://api.haxeflixel.com/f
 # Tween Functions for Strum/Receptors
 
 ### noteTweenX(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the X position with a tween
+It changes the Note X value with a tween
 
 - `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-- `note` - Opponent's notes are `0,1,2,3` respectively. Boyfriend's notes are `4,5,6,7` respectively.
+- `note` - The note you want to do on a tween, Opponent: `0,1,2,3` and Player: `4,5,6,7`
 - `value` - Target value on the tween end
 - `duration` - How much time it will take for the tween to end
-- `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note in the first line of this page
+- `ease` - The easing of the tween, Example: `'linear', 'cubeOut'` for more examples go to the link on top
 
 ### noteTweenY(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Y position with a tween
+It changes the Note Y value with a tween, basically works the same with `noteTweenX`
 
 ### noteTweenAngle(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Angle with a tween
+It changes the Note Angle value with a tween
 
 ### noteTweenAlpha(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Alpha with a tween
+It changes the Note Alpha value with a tween
 
 ### noteTweenDirection(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Direction with a tween
+It changes the Note Direction value with a tween
 
 ***
 
 # Starting Timer/Tween Functions
 
 ### doTweenX(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-Do a Tween on an object's X value
+It changes the Object's X value with a tween
 
 Calling this function will cancel another tween that is using the same tag!
 
 - `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-- `vars` - Variable to tween, example: `boyfriend` for tweening Boyfriend's X position, `boyfriend.scale` for tweening Boyfriend's Scale X
+- `vars` - The variable you want to do on a tween
 - `value` - Target value on the tween end
 - `duration` - How much time it will take for the tween to end
-- `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
+- `ease` - The easing of the tween, Example: `'linear', 'cubeOut'` for more examples go to the link on top
 
 Example: To do a tween to Boyfriend's Scale X, you should use `doTweenX('bfScaleTweenX', 'boyfriend.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('bfScaleTweenX')`
 
 ### doTweenY(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-Do a Tween on an object's Y value
-
-Works exactly like doTweenX
+It changes the Object's Y value with a tween, Works exactly like doTweenX
 
 ### doTweenAngle(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-Do a Tween on an object's Angle value
-
-Works exactly like doTweenX
+It changes the Object's Angle value with a tween
 
 ### doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-Do a Tween on an object's Alpha value
-
-Works exactly like doTweenX
+It changes the Object's Alpha value with a tween
 
 ### doTweenZoom(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-Do a Tween on a Camera's Zoom
+It changes the Object's Zoom value with a tween
 
-Works exactly like doTweenX, but `vars` should be either: `camGame`, `camHUD` or `camOther`
+- `vars` - Instead with a variable it should be either: `camGame`, `camHUD` or `camOther`
 
 ### doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ease:String)
-Do a Tween on an object's color
+It changes the Object's Color value with a tween
 
-Calling this function will cancel another tween that is using the same tag!
-
-- `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-- `vars` - Variable to tween, example: `boyfriend` for tweening Boyfriend's X position, `boyfriend.scale` for tweening Boyfriend's Scale X
-- `targetColor` - The color the object will have when the tween ends (Must be in hexadecimal!)
-- `duration` - How much time it will take for the tween to end
-- `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
+- `targetColor` - The color the object will have when the tween ends (Must be a hex color!)
 
 Example: To tween Boyfriend's color to Red, you should use `doTweenColor('bfColorTween', 'boyfriend', 'FF0000', 1, 'linear')`, when the tween ends, it will do a callback for `onTweenCompleted('bfColorTween')`
 
