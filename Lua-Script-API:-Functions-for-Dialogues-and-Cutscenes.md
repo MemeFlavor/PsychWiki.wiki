@@ -1,10 +1,10 @@
 ### startDialogue(dialogueFile:String, song:String = null)
-Starts a dialogue loading a file inside mods/data/your-song-name/.
+Starts a dialogue loading a file inside `mods/data/your-song-name/`
 
-- `dialogueFile` - .TXT file to load
-- `song` - Optional value for a Background music during the dialogue
+- `dialogueFile` - The .Json file to load
+- `song` - An Optional value for a Background music during the dialogue
 
-Example: If i want to load a dialogue file `mods/data/bopeebo/dialogue.txt` using the pause menu song (Breakfast), i should use: `startDialogue('bopeebo/dialogue', 'breakfast')`
+Example: If i want to load a dialogue file `mods/data/bopeebo/dialogue.json` using the pause menu song (Breakfast), i should use: `startDialogue('bopeebo/dialogue', 'breakfast')`
 
 NOTES: 
 - When the dialogue is ended, it calls startCountdown()
@@ -13,7 +13,7 @@ NOTES:
 ### startVideo(videoFile:String)
 Starts a Video Cutscene
 
-`videoFile` - File name of your video, it must be inside `mods/videos/`
+- `videoFile` - File name of your video, it must be inside `mods/videos/`
 Example: If you wanted to start the video `mods/videos/ughCutscene.mp4`, you'd have to use `startVideo('ughCutscene')`
 
 ### startCountdown()
