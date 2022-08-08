@@ -31,8 +31,8 @@ or if it's a table inside of a table dictionary, you should use debugPrint(table
 ```
 
 # Global and Local variables
-- `Global variables` - are available everywhere
-- `Local variables` - are only available in the function they are made in, you can do this in a `variable`, `table`, and `function`
+- `Global variables` - A type of variable that is available everywhere
+- `Local variables` - A type of variable that is only available in the function they are made in, you can do this in a `variable`, `table`, and `function`
 
 ```lua
 fish = 'love' -- global
@@ -52,42 +52,44 @@ end
 An operator is a symbol that tells the interpreter to perform specific mathematical or logical statements
 
 ### Arithmetic
-- `+` - addition
-- `-` - subtraction
-- `*` - multiplication
-- `/` - division
-- `^` - to the power to
-- `%` - [modulus](https://www.calculatorsoup.com/calculators/math/modulo-calculator.php)
+- `+` - Addition
+- `-` - Subtraction
+- `*` - Multiplication
+- `/` - Division
+- `^` - To the power to
+- `%` - [Modulus](https://www.calculatorsoup.com/calculators/math/modulo-calculator.php)
 
 ### Relational
-- `==` - checks whether the left is equivalent to the right
-- `~=` - checks whether the left IS NOT equivalent to the right
-- `>` - checks whether the left is greater than the right **(MUST BE DONE WITH NUMBERS)**
-- `>=` - checks whether the left is greater than OR EQUAL TO the right **(MUST BE DONE WITH NUMBERS)**
-- `<` - checks whether the left is smaller than the right **(MUST BE DONE WITH NUMBERS)**
-- `<=` - checks whether the left is smaller than OR EQUAL TO the right **(MUST BE DONE WITH NUMBERS)**
+- `==` - Checks whether the left is equivalent to the right
+- `~=` - Checks whether the left IS NOT equivalent to the right
+- `>` - Checks whether the left is greater than the right **(MUST BE DONE WITH NUMBERS)**
+- `>=` - Checks whether the left is greater than OR EQUAL TO the right **(MUST BE DONE WITH NUMBERS)**
+- `<` - Checks whether the left is smaller than the right **(MUST BE DONE WITH NUMBERS)**
+- `<=` - Checks whether the left is smaller than OR EQUAL TO the right **(MUST BE DONE WITH NUMBERS)**
 
 ### Logical
-- `and` - combines two conditions together; will return true if BOTH sides are true
-- `or` - combines two conditions together; will return true if EITHER left or right are true
-- `not` - reverses the condition; if it is equivalent to false, then the not operator will set it to true, and vice versa
+- `and` - Combines two conditions together; will return true if BOTH sides are true
+- `or` - Combines two conditions together; will return true if EITHER left or right are true
+- `not` - Reverses the condition; if it is equivalent to false, then the not operator will set it to true, and vice versa
 
 ### Miscellaneous
-- `..` - used to concatenate two or more variable's
-- `#` - returns the length of a string or the number of items in a table
+- `..` - Used to concatenate two or more variable's
+- `#` - Returns the length of a string or the number of items in a table
 
 # Comments
 Comments are used to give context of the line of a code.
 
 And they won't interact with the code
 
-- `--` - a single comment
-- `--[[]]--` - a multi comment
+- `--` - A single comment
+- `--[[]]--` - A multi comment
 
 # Statements/Keywords/Loops
-- `Statements` - used to perform an action if the specific conditions are met.
-- `Keywords` - used to create statements and are very important to use for coding in lua.
-- `Loops` - used to execute code multiple times
+Note: We are only using the common ones, there are others `Statements/Keywords/Loops` just go research you're self
+
+- `Statements` - Used to perform an action if the specific conditions are met.
+- `Keywords` - Used to create statements and are very important to use for coding in lua.
+- `Loops` - Used to execute code multiple times
 
 ### if-then
 A common statement that used for executing a block of code if a specific condition is true
@@ -164,7 +166,7 @@ end
 ```
 
 ### nil
-it has means no value that's it
+It has means no value that's it
 
 ### function(parameter)
 A function is a collection of code that cooperates to complete a task.
