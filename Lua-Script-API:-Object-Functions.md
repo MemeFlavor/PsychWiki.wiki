@@ -6,7 +6,7 @@ Spawns an colored screen
 - `tag` - Lua Sprite tag or Object variable name
 - `width` - The width of the sprite object
 - `height` - The height of the sprite object
-- `color` - The color of the sprite object **(Must be Hexadecimal Color)**
+- `color` - The color of the sprite object **(Must be a Hexadecimal Color)**
 
 Example: Use `makeGraphic('testBlackSquare', 1000, 1000, '000000')` to make the Lua Sprite with the tag "testBlackSquare" turn into a 1000x1000 black square.
 
