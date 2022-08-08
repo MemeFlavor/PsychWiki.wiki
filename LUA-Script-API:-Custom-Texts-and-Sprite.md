@@ -88,7 +88,7 @@ Set's the text font you must have font in the `fonts` folder
 - `font` - Set the text font's
 
 ### setTextItalic(tag:String, italic:Bool)
-Set's the text italic
+Set's the text to _italic_
 
 - `italic` - Set the italic text with a bool
 
