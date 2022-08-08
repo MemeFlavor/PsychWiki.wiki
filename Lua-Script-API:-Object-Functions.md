@@ -1,20 +1,21 @@
 # Graphics Functions
 
 ### makeGraphic(tag:String, width:Int, height:Int, color:String)
-Spawns a graphic with no image
+Spawns an colored screen
 
 - `tag` - Lua Sprite tag or Object variable name
-- `width` - the width of the sprite object
-- `height` - the height of the sprite object
-- `color` - the color of the sprite object, must be a hex color!
+- `width` - The width of the sprite object
+- `height` - The height of the sprite object
+- `color` - The color of the sprite object **(Must be Hexadecimal Color)**
 
-Example: Use makeGraphic('testBlackSquare', 1000, 1000, '000000') to make the Lua Sprite with the tag "testBlackSquare" turn into a 1000x1000 black square.
+Example: Use `makeGraphic('testBlackSquare', 1000, 1000, '000000')` to make the Lua Sprite with the tag "testBlackSquare" turn into a 1000x1000 black square.
 
 ### setBlendMode(obj:String, blend:String)
 Changes the blend mode of a Sprite (Works similar to how Photoshop do it)
 
 - `obj` - Lua Sprite tag or Object variable name
 - `blend` - Blend mode to use. Example: `add`, `darken`, `normal`
+
 [List of blend modes](https://api.haxe.org/flash/display/BlendMode.html)
 
 ***
@@ -22,7 +23,7 @@ Changes the blend mode of a Sprite (Works similar to how Photoshop do it)
 # Animations Functions
 
 ### addAnimationByPrefix(tag:String, name:String, prefix:String, framerate:Int = 24, loop:Bool = true)
-Adds an animation nameto the Lua Sprite/Object using the tag/variable tag, it will also overwrite another animation using the same name.
+Adds an animation name to the Lua Sprite/Object using the tag/variable tag, it will also overwrite another animation using the same name.
 
 - `obj` - Lua Sprite tag or Object variable name
 - `name` - Animation to be added's name
@@ -64,17 +65,19 @@ Gets the object's layer position
 (note: when referring to characters, you must refer to their group) `boyfriendGroup`, `gfGroup`, `dadGroup`
 
 ### removeFromGroup(obj:String, index:Int, dontDestroy:Bool = false)
+Removes a note group I think?
+
 - `obj` - Group/Array variable
 - `index` - Member ID
 - `dontDestroy` - Optional variable. Won't clear member from memory, you will probably never ever use this.
-Example: To remove the first spawned note from the group you should use `removeFromGroup('notes', 0)`
 
+Example: To remove the first spawned note from the group you should use `removeFromGroup('notes', 0)`
 ***
 
 # Scale Functions
 
 ### setGraphicSize(obj:String, multX:Float, multY:Float = 0)
-Set the Graphic size
+Sets the Graphic size
 
 - `obj` - Object from PlayState or Lua Sprite
 - `multX` - Horizontal multiplier, default value is 1
@@ -93,7 +96,7 @@ Use this to update the hitbox in case you change the sprite's scale manually or 
 # Reseting Tags
 
 ### resetSpriteTag(tag:String)
-Resets the sprite tag
+Resets the Sprite tag
 
 - `tag` - The Lua Sprite you want to reset
 
@@ -111,6 +114,7 @@ Changes how much a Sprite moves along with the camera.
 - `obj` - Lua Sprite tag or Object variable name
 - `scrollX` - Horizontal movement multiplier
 - `scrollY` - Vertical movement multiplier
+
 Note: Boyfriend/Opponent have a scrollX/scrollY value of 1, while Girlfriend have a scrollX/scrollY value of 0.95, if you're gonna do background elements, it's highly suggested that you make the values something under 1.
 
 ### setObjectCamera(obj:String, camera:String)
