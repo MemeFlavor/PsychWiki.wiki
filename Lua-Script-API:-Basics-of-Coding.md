@@ -2,7 +2,7 @@
 Variables are manipulable storage spaces that can contain a variety of values.
 
 - `String` - A sequence of characters that can contain `''`, `""`, `[[]]`
-- `Int` - A rounded number
+- `Int` - A integer number
 - `Float` - A decimal number
 - `Boolean` - A type of variable that has two possible values, `true` and `false`
 - `Table Array` - A type of variable and table that can store a `String`, `Boolean`, `Int`, `Float`
