@@ -20,8 +20,8 @@ table1 = {'Psych', 'Engine', 'is', 'Amazing'} -- a table
 -- to access a table use debugPrint(table[3]) will print 'Amazing'
 
 table2 = { -- a table dictionary
-     vegetable = 'cabbage'
-     FavNum = 69
+     vegetable = 'cabbage', -- don't forget to add a comma!
+     FavNum = 69,
      table3 = {50, 47, 'Hello'} -- a table inside of table dictionary
 } 
 --[[ 
