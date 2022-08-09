@@ -166,7 +166,19 @@ end
 ```
 
 ### nil
-It has means no value that's it
+It has no value and it is used to destroy a variable if you're not using it anymore
+
+```lua
+a, b = 3, 5 -- a multi varaible that is a Int
+function onCreate()
+     debugPrint(a, b) -- will print '35'
+     a, b = nil, nil -- destroy a and b
+end
+
+function onSongStart()
+     debugPrint(a, b) -- will print nothing cuz we destroy a and b
+end
+```
 
 ### function(parameter)
 A function is a collection of code that cooperates to complete a task.
