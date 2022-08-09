@@ -57,7 +57,7 @@ It changes the Object's Zoom value with a tween
 ### doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ease:String)
 It changes the Object's Color value with a tween
 
-- `targetColor` - The color the object will have when the tween ends (Must be a hex color!)
+- `targetColor` - The color the object will have when the tween ends **(Must be a Hexadecimal Color)**
 
 Example: To tween Boyfriend's color to Red, you should use `doTweenColor('bfColorTween', 'boyfriend', 'FF0000', 1, 'linear')`, when the tween ends, it will do a callback for `onTweenCompleted('bfColorTween')`
 
@@ -66,9 +66,9 @@ Runs a timer with a determined duration and loops count.
 
 Calling this function will cancel another timer that is using the same tag!
 
-`tag` - Once the timer is finished, it will do a callback of `onTimerCompleted(tag, loops, loopsLeft)`
-`time` - Optional value, how much time it takes to finish a loop. Default value is `1`
-`loops` - Optional value, how much loops should it do, if it's set to `0`, it will repeat indefinitely. Default value is `1`
+- `tag` - Once the timer is finished, it will do a callback of `onTimerCompleted(tag, loops, loopsLeft)`
+- `time` - Optional value, how much time it takes to finish a loop. Default value is `1`
+- `loops` - Optional value, how much loops should it do, if it's set to `0`, it will repeat indefinitely. Default value is `1`
 
 ***
 
