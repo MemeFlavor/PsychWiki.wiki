@@ -216,6 +216,12 @@ Example: To get orange, you should use `getColorFromHex('FF7800')` or `getColorF
 ### getSongPosition()
 Returns the current song position. Shortcut to `getPropertyClass('Conductor', 'songPosition')`
 
+### screenCenter(obj:String, pos:String = 'xy')
+Sets the object to center of the screen
+
+- `obj` - The Sprite/Text tag or Object variable name
+- `pos` - The position you want to set in Example: `X`, `Y`, `XY`
+
 ***
 
 # Randomizers
