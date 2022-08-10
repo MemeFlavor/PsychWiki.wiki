@@ -56,7 +56,7 @@ An operator is a symbol that tells the interpreter to perform specific mathemati
 - `-` - Subtraction
 - `*` - Multiplication
 - `/` - Division
-- `^` - To the power to
+- `^` - Exponent / To the power to
 - `%` - [Modulus](https://www.calculatorsoup.com/calculators/math/modulo-calculator.php)
 
 ### Relational
