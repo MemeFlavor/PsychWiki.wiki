@@ -144,42 +144,6 @@ function onCreatePost()
 end
 ```
 
-### return
-It must appear below and inside a function and return a value that is primarily used on that function.
-
-```lua
-local allowCountdown = false
-function onStartCountdown()
-     if not allowCountdown then -- if allowCountdown == false then
-          runTimer('start', 1) -- starts in 1 second
-          allowCountdown = true;
-          return Function_Stop; -- will stop the game
-     end
-     return Function_Continue; -- will continue the game
-end
-
-function onTimerCompleted(tag, loops, loopsLeft)
-     if tag == 'start' then
-          startCountdown() -- will end the cutscene
-     end
-end
-```
-
-### nil
-It has no value and it is used to destroy a variable if you're not using it anymore
-
-```lua
-a, b = 3, 5 -- a multi varaible that is a Int
-function onCreate()
-     debugPrint(a, b) -- will print '35'
-     a, b = nil, nil -- destroy a and b
-end
-
-function onSongStart()
-     debugPrint(a, b) -- will print nothing cuz we destroy a and b
-end
-```
-
 ### function(parameter)
 A function is a collection of code that cooperates to complete a task.
 
@@ -187,15 +151,66 @@ A function is a collection of code that cooperates to complete a task.
 
 ```lua
 function onCreatePost()
-     setPos('boyfriend', {850, 250})
+     ezTimer('tag', 3, function() -- waits for 3 seconds
+          setProperty('health', 0.1) -- sets the health to near death
+     end)
 end
 
-function setPos(obj, pos) -- obj: name of the tag pos: position you want to change
-     if pos[1] ~= nil then
-         setProperty(obj..'.x', pos[1])
+-- mayo78 made this function
+timers = {}
+function ezTimer(tag, timer, callback) -- tag: the tag, timer: seconds, callback: put function()
+     table.insert(timers,{tag, callback})
+     runTimer(tag, timer)
+end
+
+function onTimerCompleted(tag)
+     for k,v in pairs(timers) do
+          if v[1] == tag then
+               v[2]()
+          end
      end
-     if pos[2] ~= nil then
-         setProperty(obj..'.y', pos[2]) 
+end
+```
+
+### return
+It must appear below and inside a function and return a value that is primarily used on that function.
+
+```lua
+function onCreate()
+     debugPrint(onThingy(5, 6, 7)) -- will print 5.83
+end
+
+function onThingy(num1, num2, num3)
+     local divide = num1 / num2 -- divide
+     local answer = divide * num3 -- multply
+     return round(answer, 2) -- returns the answer and rounds it
+end
+
+function round(num, dp) -- round function
+     local mult = 10^(dp or 0);
+     return math.floor(num * mult + 0.5)/mult;
+end
+```
+
+### nil
+It has no value and it is used to destroy a variable if you're not using it anymore
+
+```lua
+function onCreate()
+     local Str1 = 'Dad' -- local variable
+end
+
+Str2 = 'Mom' -- global variable
+function onCreatePost()
+     onDetectNil(Str1) -- will print 'Nil! Nil! Nil!'
+     onDetectNil(Str2) -- will print 'Mom'
+end
+
+function onDetectNil(name)
+     if name == nil then -- if it detects a nil then it will print 'Nil! Nil! Nil!'
+          debugPrint('Nil! Nil! Nil!')
+     else -- if not then nothing happens
+          debugPrint(name)
      end
-end -- this function is made by mayo78
+end
 ```
