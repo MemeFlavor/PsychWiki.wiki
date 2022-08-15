@@ -86,8 +86,8 @@ And they won't interact with the code
 - `--` - A single comment
 - `--[[]]--` - A multi comment
 
-# Statements/Keywords/Loops
-Note: We are only using the common ones, there are others `Statements/Keywords/Loops` just go research you're self
+# Statements/Loops/Keywords
+Note: We are only going to mention `for-do` loop and not `while-do`, `repeat-until`. Because these loops are broken when using it.
 
 - `Statements` - Used to perform an action if the specific conditions are met.
 - `Keywords` - Used to create statements and are very important to use for coding in lua.
@@ -196,5 +196,21 @@ end
 function round(num, dp) -- num: the Int you want to round, dp: how many decimal you want
      local mult = 10^(dp or 0);
      return math.floor(num * mult + 0.5)/mult; 
+end
+```
+
+### break
+Used to forcefully stop a loop
+
+```lua
+function onCreatePost()
+     for i = 0,7 do -- 0 to 7
+          setPropertyFromGroup('strumLineNotes', i, 'y', 500) 
+          -- Sets all the strums to the lower part
+        
+          if i == 3 then 
+               break -- ends the loop
+          end
+     end
 end
 ```
