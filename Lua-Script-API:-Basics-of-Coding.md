@@ -4,6 +4,7 @@ Variables are manipulable storage spaces that can contain a variety of values.
 - `String` - A sequence of characters that can contain `''`, `""`, `[[]]`
 - `Int` - A integer number
 - `Float` - A decimal number
+- `Nil` - A type of variable that has no value and it is used to destroy a variable if you're not using it anymore
 - `Boolean` - A type of variable that has two possible values, `true` and `false`
 - `Table Array` - A type of variable and table that can store a `String`, `Boolean`, `Int`, `Float`
 - `Table Dictionary` - It's a same as a table array but it's structure as a list, it can even store a `table`
@@ -13,8 +14,9 @@ a = 'string' -- a string
 num = 5 -- a int
 decNum = 0.5 -- a float
 bool = true -- a boolean
+nothing = nil -- a nil
 
-multvar1, multvar2 = 'Pop', 'Tart' -- you can even to this to a variable
+multvar1, multvar2 = 'Pop', 'Tart' -- a multi variable
 
 table1 = {'Psych', 'Engine', 'is', 'Amazing'} -- a table
 -- to access a table use debugPrint(table[3]) will print 'Amazing'
@@ -134,7 +136,11 @@ end
 ```
 
 ### for-do
-It enables you to run a collection of commands, primarily used in `setPropertyFromGroup()` and `getPropertyFromGroup()`
+It enables you to run a collection of commands, primarily used in `setPropertyFromGroup()` and `getPropertyFromGroup()` for notes.
+
+- `control` - A variable inside of the `for-do` and the start of the loop
+- `end` - The end of the loop
+- `increment` - It is an optional value and counts up for positive values while counts down for negative values
 
 ```lua
 function onCreatePost()
@@ -182,35 +188,13 @@ end
 
 function onThingy(num1, num2, num3)
      local divide = num1 / num2 -- divide
-     local answer = divide * num3 -- multply
+     local answer = divide * num3 -- multiply
      return round(answer, 2) -- returns the answer and rounds it
 end
 
-function round(num, dp) -- round function
+-- round function
+function round(num, dp) -- num: the Int you want to round, dp: how many decimal you want
      local mult = 10^(dp or 0);
-     return math.floor(num * mult + 0.5)/mult;
-end
-```
-
-### nil
-It has no value and it is used to destroy a variable if you're not using it anymore
-
-```lua
-function onCreate()
-     local Str1 = 'Dad' -- local variable
-end
-
-Str2 = 'Mom' -- global variable
-function onCreatePost()
-     onDetectNil(Str1) -- will print 'Nil! Nil! Nil!'
-     onDetectNil(Str2) -- will print 'Mom'
-end
-
-function onDetectNil(name)
-     if name == nil then -- if it detects a nil then it will print 'Nil! Nil! Nil!'
-          debugPrint('Nil! Nil! Nil!')
-     else -- if not then nothing happens
-          debugPrint(name)
-     end
+     return math.floor(num * mult + 0.5)/mult; 
 end
 ```
