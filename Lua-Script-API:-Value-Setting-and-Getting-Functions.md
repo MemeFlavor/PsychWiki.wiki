@@ -70,4 +70,15 @@ function onCreatePost() -- end of "create"
 end
 ```
 
+# Setters or Getters
 
+- `.x` - The x value of the object **(Int or Float)**
+- `.y` - The y value of the object **(Int or Float)**
+- `.scale.x` - The x scale value of the object **(Int or Float)**
+- `.scale.y` - The y scale value of the object **(Int or Float)**
+- `.flipX` - Will flip the x value of the object **(Boolean)**
+- `.flipY` - Will flip the y value of the object **(Boolean)**
+- `.angle` - The angle value of the object **(Int or Float)**
+- `.alpha` - The opacity value of the object, from `0` to `1` **(Int or Float)**
+- `.visible` - The visibility of the object, `true` is visible and `false` is invisible **(Boolean)**
+- `.antialiasing` - The antialiasing of the object set it to `false` if the image is a pixel **(Boolean)**
