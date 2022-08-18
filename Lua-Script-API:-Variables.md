@@ -91,21 +91,26 @@
 ***
 
 ### Preferences Variables
-- `downscroll` - Sets the Player notes to down. Shortcut to `getPropertyFromClass('ClientPrefs', 'downScroll')`
-- `middlescroll` - Sets the Player notes to the centerfield. Shortcut to `getPropertyFromClass('ClientPrefs', 'middleScroll')`
-- `opponentStrums` - The `opponentStrums` visibility  Shortcut to `getPropertyFromClass('ClientPrefs', 'opponentStrums')`
-- `framerate` - The current framerate limit. Shortcut to `getPropertyFromClass('ClientPrefs', 'framerate')`
-- `ghostTapping` - Ghost tapping is enabled. Shortcut to `getPropertyFromClass('ClientPrefs', 'ghostTapping')`
-- `hideHud` - Hides the `health,score,time`. Shortcut to `getPropertyFromClass('ClientPrefs', 'hideHud')`
-- `hideTime` - Hides the time bar. Shortcut to `getPropertyFromClass('ClientPrefs', 'hideTime')`
-- `cameraZoomOnBeat` - Every Section it does a Zoom, Shortcut to `getPropertyFromClass('ClientPrefs', 'camZooms')`
-- `flashingLights` - Use for people you have epilepsy _(Recommended to disable it, if you have one!)_. Shortcut to `getPropertyFromClass('ClientPrefs', 'flashing')`
-- `noteOffset` - Represents the note delay in milliseconds (Goes from `0` to `500`). Shortcut to `getPropertyFromClass('ClientPrefs', 'noteOffset')`
-- `lowQuality` - Enable's low quality which reduced sprites. Shortcut to `getPropertyFromClass('ClientPrefs', 'lowQuality')`
-- `noResetButton` - Disable the reset button. Shortcut to `getPropertyFromClass('ClientPrefs', 'noResetButton')`
-- `healthBarAlpha` - The Opacity of the health bar. Shortcut to `getPropertyFromClass('ClientPrefs', 'healthBarAlpha')`
-- `scoreZoom` - When you hit a note it does a zoom on `scoreTxt`. Shortcut to `getPropertyFromClass('ClientPrefs', 'scoreZoom')`
-- `shadersEnabled` - Enables the shader!. Shortcut to `getPropertyFromClass('ClientPrefs', 'shadersEnabled')`
+
+Note: All the shortcuts on Preferences Variables are `getPropertyFromGroup('ClientPrefs', 'the Preferences Variables')`
+
+Example: `getPropertyFromGroup('ClientPrefs', 'downscroll')`
+
+- `downscroll` - Sets the Player notes to down 
+- `middlescroll` - Sets the Player notes to the centerfield 
+- `opponentStrums` - The `opponentStrums` visibility  
+- `framerate` - The current framerate limit 
+- `ghostTapping` - Ghost tapping is enabled 
+- `hideHud` - Hides the `health,score,time` 
+- `hideTime` - Hides the time bar 
+- `cameraZoomOnBeat` - Every Section it does a Zoom 
+- `flashingLights` - Use for people you have epilepsy _(Recommended to disable it, if you have one!)_
+- `noteOffset` - Represents the note delay in milliseconds (Goes from `0` to `500`)
+- `lowQuality` - Enable's low quality which reduced sprites
+- `noResetButton` - Disable the reset button
+- `healthBarAlpha` - The Opacity of the health bar
+- `scoreZoom` - When you hit a note it does a zoom on `scoreTxt`
+- `shadersEnabled` - Enables the shader!
 
 ***
 
