@@ -1,4 +1,4 @@
-Welcome to the Psych-Wiki wiki!
+Welcome to the Psych-Wiki the Unofficial Wiki!
 
 # Frequently Asked Questions
 
