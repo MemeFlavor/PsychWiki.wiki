@@ -82,6 +82,11 @@ Set's the text color
 
 - `color` - Set the color of the text, must be a hex color!
 
+### setTextAlignment(tag:String, alignment:String = 'left')
+Set's the text alignment
+
+- `alignment` - Set the alignment of the text's, it can be `left`, `center`, `right` 
+
 ### setTextFont(tag:String, font:String)
 Set's the text font you must have font in the `fonts` folder
 
