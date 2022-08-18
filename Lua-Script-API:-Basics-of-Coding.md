@@ -144,9 +144,9 @@ It enables you to run a collection of commands, primarily used in `setPropertyFr
 
 ```lua
 function onCreatePost()
-	for i = 0, getProperty('unspawnNotes.length')-1 do -- get's every note in the chart
-		setPropertyFromGroup('unspawnNotes', i, 'noAnimation', true); -- when hit it doesn't play an animation
-	end
+     for i = 0, getProperty('unspawnNotes.length')-1 do -- get's every note in the chart
+	   setPropertyFromGroup('unspawnNotes', i, 'noAnimation', true); -- when hit it doesn't play an animation
+     end
 end
 ```
 
