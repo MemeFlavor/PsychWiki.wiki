@@ -113,18 +113,18 @@
 
 Note: if you're using these use it in `setPropertyFromGroup()` or `getPropertyFromGroup()`
 
-- `noAnimation` - If set `true` it will not play an animation when hitting a note
-- `noMissAnimation` - Same as `noAnimation` but for misses
-- `hitCausesMiss` - If set `true`, when hitting it, will cause miss
-- `texture` - The texture of the note skin
-- `noteSplashTexture` -  The texture of the note splash
-- `noteSplashDisabled` - It disable the note splash if set to `true`
-- `hitsoundDisabled` -  If `true`, when hitting a note it won't play a hitsound
-- `ratingDisabled` - If `true`, will not change the rating `accuracy`, `score`, `misses`
-- `noteSplashHue` - HUE of the note splash
-- `noteSplashSat` - Saturation of the note splash
-- `noteSplashBrt` - Brightness of the note splash
-- `hitHealth` - If hit will add the health, you can set to anything
-- `missHealth` - Ff miss will subtract the health, you can set to anything
-- `ignoreNote` - It will not hit the note if botplay is `true`
-- `noteType` - It detects the custom notes
+- `noAnimation` - If you hit a note, will not play an animation **(Boolean)**
+- `noMissAnimation` - If you miss a note, will not play an animation **(Boolean)**
+- `hitCausesMiss` - If you hit a note, will cause to miss **(Boolean)**
+- `texture` - The texture of the note skin **(String)**
+- `noteSplashTexture` -  The texture of the note splash **(String)**
+- `noteSplashDisabled` - Disables the note splashes **(Boolean)**
+- `hitsoundDisabled` -  Disables the hitsounds **(Boolean)**
+- `ratingDisabled` - Disables the ratings **(Boolean)**
+- `noteSplashHue` - HUE of the note splash **(Int or Float)**
+- `noteSplashSat` - Saturation of the note splash **(Int or Float)**
+- `noteSplashBrt` - Brightness of the note splash **(Int or Float)**
+- `hitHealth` - If you hit a note, it will add a health and you can customize it! **(Int or Float)**
+- `missHealth` - If you miss a note, it will add a health and you can customize it! **(Int or Float)**
+- `noteType` - A custom note type **(String)**
+- `ignoreNote` - If botplay is on then it will not hit the note **(Boolean)**
