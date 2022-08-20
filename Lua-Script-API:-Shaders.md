@@ -3,10 +3,21 @@ _Note: am still researching on what shaders does am just putting the template_
 # Creating/Removing Shader
 
 ### initLuaShader(name:String, glslVersion:Int = 120)
+Sets the intensity of the shader
+
+- `name` - The Shader name
+- `glslVersion` - The Intensity of the shader
 
 ### setSpriteShader(obj:String, shader:String)
+Sets the shader of the object
+
+- `object` - The Object variable name
+- `shader` - The Shader name
 
 ### removeSpriteShader(obj:String)
+Removes the shader of the object
+
+- `object` - The Object variable name
 
 # Shader Setting
 
