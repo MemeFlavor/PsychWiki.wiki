@@ -11,14 +11,6 @@ Makes character do the idle dance
 
 - `character` - Can be `boyfriend`, `dad` or `gf`
 
-### getCharacterX(type:String)
-Gets the general X position of a character from the `type`
-
-- `type` - Can be `boyfriend`, `dad` or `gf`
-
-### getCharacterY(type:String)
-Gets the general Y position of a character from the `type`
-
 ### setCharacterX(type:String)
 Sets the general X position of a character from the `type`, this will also move all precached characters from the same type into the position you want
 
@@ -26,6 +18,14 @@ Sets the general X position of a character from the `type`, this will also move 
 
 ### setCharacterY(type:String)
 Sets the general Y position of a character from the `type`, this will also move all precached characters from the same type into the position you want
+
+### getCharacterX(type:String)
+Gets the general X position of a character from the `type`
+
+- `type` - Can be `boyfriend`, `dad` or `gf`
+
+### getCharacterY(type:String)
+Gets the general Y position of a character from the `type`
 
 ***
 
@@ -40,7 +40,7 @@ Exits the song
 Restarts the song
 
 ### loadSong(name:String, difficultyNum:Int)
-Loads the song
+Loads another song
 
 - `name` - The name of the song you wan't to load
 - `difficulty` - The difficulty ID of song
@@ -114,24 +114,17 @@ Buttons: `'left'`, `'right'`, `'middle'`
 
 ***
 
-# Other Functions
-
-### triggerEvent(name:String, arg1:String, arg2:String)
-Triggers an event without you having to chart them.
-
-- `name` - Event name on Chart Editor
-- `arg1` - Value 1 on Chart Editor
-- `arg2` - Value 2 on Chart Editor
+# Scripts Functions
 
 ### addLuaScript(path:String)
 Adds a lua script
 
-`path` - Path to LUA relative to the base folder
+- `path` - Path to LUA relative to the base folder
 
 ### removeLuaScript(path:String)
 Removes a lua script
 
-`path` - Path to LUA relative to the base folder
+- `path` - Path to LUA relative to the base folder
 
 ### addHaxeLibrary(libName:String, ?libPackage:String = '')
 Adds a library variable into the interpreter
@@ -144,6 +137,17 @@ Example:
 
 ### runHaxeCode(codeToRun:String)
 It runs string as a hscript, you must use `[[]]`
+
+***
+
+# Other Functions
+
+### triggerEvent(name:String, arg1:String, arg2:String)
+Triggers an event without you having to chart them.
+
+- `name` - Event name on Chart Editor
+- `arg1` - Value 1 on Chart Editor
+- `arg2` - Value 2 on Chart Editor
 
 ### setHealthBarColors(leftHex:String, rightHex:String)
 Changes the health colors on the health bar
@@ -174,19 +178,20 @@ Sets the object to center of the screen
 ***
 
 # Randomizers
+
 ### getRandomInt(min:Int, max:Int)
 It randomizes the Int
 
 - `min` - Lowest number
-- `max` - highest number
+- `max` - Highest number
 
 ### getRandomFloat(min:Int, max:Int)
-It randomizes the Float
+It randomizes the Float, works tha same as `getRandomInt()`
 
 ### getRandomBool(chance:Float = 50)
 It randomizes the Bool
 
-- `chance` - It randomizes the chance being `true`
+- `chance` - It randomizes the chance of it being `true`
 
 ***
 
@@ -202,6 +207,7 @@ It randomizes the Bool
 Makes the camera focus on a specific target
 
 - `target` - Target can be either boyfriend or dad
+
 ### cameraFlash(camera:String, color:String, duration:Float,forced:Bool)
 
 - `camera` - `'camGame'`, `'camHUD'` or `'camOther'`
@@ -232,4 +238,4 @@ Stops your script in the next 100 miliseconds.
 
 And must be used in a `Stage script` because it won't be used
 
-`printMessage` - Wether you want a warning to show on the top-left corner of the screen or not
+- `printMessage` - Wether you want a warning to show on the top-left corner of the screen or not
