@@ -14,13 +14,18 @@ return end break function     -- Functions
 
 Example:
 ```lua
-Var1 = 'string1' -- a string variable                             (Valid)
-Var_Space = 'string2' -- a variable that has a underscore         (Valid)
-_ = 69.6 -- a variable that is only an underscore, strange right? (Valid)
+-- Valid --
 
-if = true -- a variable named after a keyword                     (Invalid)
-18.1and1*dv/> = 'cool' -- a variable spammed                      (Invalid)
-Val 3 = 45.3 -- a variable with a space                           (Invalid)
+Var1 = 'string1' -- a string variable                             
+Var_Space = 'string2' -- a variable that has a underscore         
+_ = 69.6 -- a variable that is only an underscore, strange right? 
+
+-- Invalid --
+
+if = true -- a variable named after a keyword                     
+18.1and1*dv/> = 'cool' -- a variable spammed                      
+Val 3 = 45.3 -- a variable with a space                           
+13 = 'no' -- a variable that has a Int (Works the same all types of variables) 
 ```
 
 ## Types of Variable
@@ -30,7 +35,7 @@ Val 3 = 45.3 -- a variable with a space                           (Invalid)
 - `Float` - A decimal number
 - `Nil` - A type of variable that has no value and it is used to destroy a variable if you're not using it anymore
 - `Boolean` - A type of variable that has two possible values, `true` and `false`
-- `Table` - A type of variable and table that can store a `String`, `Boolean`, `Int`, `Float`, and even a `Table`. There are 2 types of Table, `Table Array` and `Table Dictionary`; `Table Array` a type of table that is format to an a array; `Table Dictionary` a type of table that is format to a list
+- `Table` - A type of variable and table that can store a `String`, `Boolean`, `Int`, `Float`, and even a `Table`. There are 2 types of Table, `Table Array` and `Table Dictionary`; `Table Array` is a type of table formatted to resemble an array; while `Table Dictionary` is a type of table formatted to resemble a list
 
 Example:
 ```lua
