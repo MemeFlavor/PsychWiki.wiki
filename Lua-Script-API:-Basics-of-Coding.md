@@ -30,8 +30,7 @@ Val 3 = 45.3 -- a variable with a space                           (Invalid)
 - `Float` - A decimal number
 - `Nil` - A type of variable that has no value and it is used to destroy a variable if you're not using it anymore
 - `Boolean` - A type of variable that has two possible values, `true` and `false`
-- `Table Array` - A type of variable and table that can store a `String`, `Boolean`, `Int`, `Float`
-- `Table Dictionary` - It's a same as a table array but it's structure as a list, it can even store a `table`
+- `Table` - A type of variable and table that can store a `String`, `Boolean`, `Int`, `Float`, and even a `Table`. There are 2 types of Table, `Table Array` and `Table Dictionary`; `Table Array` a type of table that is format to an a array; `Table Dictionary` a type of table that is format to a list
 
 Example:
 ```lua
