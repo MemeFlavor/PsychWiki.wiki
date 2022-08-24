@@ -12,8 +12,8 @@ Welcome to the Psych-Wiki the Unofficial Wiki!
 ### Q: "I'm using the Downloaded Build, the Engine can't find the specific file!"
 A: Make sure you've put the file inside mods/, not assets/
 
-### Q: "How can I create a Custom Credits?"
-A: create a credits.txt and put it in the `mods/data/` or `mods/My-Mod/data` folder, each line should look like this
+### Q: "How can I do something in Menu/Freeplay/StoryMode"
+A: You can't, you need to do that in source
 
 ### Q: "How do I make a Custom Events/Notes/Character/Weeks?"
 A: [All of them are here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API#:~:text=Precaching%20Stuff-,Example%20Scripts,-Basic)
