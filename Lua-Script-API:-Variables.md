@@ -126,9 +126,9 @@ Note: if you're using these use it in `setPropertyFromGroup()` or `getPropertyFr
 - `noteSplashDisabled` - Disables the note splashes **(Boolean)**
 - `hitsoundDisabled` -  Disables the hitsounds **(Boolean)**
 - `ratingDisabled` - Disables the ratings **(Boolean)**
-- `noteSplashHue` - HUE of the note splash **(Int or Float)**
-- `noteSplashSat` - Saturation of the note splash **(Int or Float)**
-- `noteSplashBrt` - Brightness of the note splash **(Int or Float)**
+- `noteSplashHue` - HUE of the note splash **(Int)**
+- `noteSplashSat` - Saturation of the note splash **(Int)**
+- `noteSplashBrt` - Brightness of the note splash **(Int)**
 - `hitHealth` - If you hit a note, it will add a health and you can customize it! **(Int or Float)**
 - `missHealth` - If you miss a note, it will add a health and you can customize it! **(Int or Float)**
 - `noteType` - A custom note type **(String)**
