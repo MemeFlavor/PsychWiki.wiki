@@ -33,6 +33,7 @@ Starts on countdown also can be used to trigger dialogues and stuff! You can tri
 
 ### onCountdownTick(counter)
 Activate when the countdown is started
+
 - `counter == 0` - Three
 - `counter == 1` - Two
 - `counter == 2` - One
@@ -79,7 +80,7 @@ Triggered when you press Enter and skip a dialogue line that was still being typ
 ### goodNoteHit(id, direction, noteType, isSustainNote)
 Trigger when you hit a note (after note hit calculations)
 
-- `id` - The note member id, you can get whatever variable you want from this note, example: `getPropertyFromGroup('notes', id, 'strumTime')`
+- `id` - The note member id, you can get whatever variable you want from this note, Example: `getPropertyFromGroup('notes', id, 'strumTime')`
 - `direction` - Direction of the note, 0 = Left, 1 = Down, 2 = Up, 3 = Right
 - `noteType` - The note type string/tag
 - `isSustainNote` - If it's a hold note, can be either true or false
@@ -101,12 +102,12 @@ Triggered when you did a ghost tapping
 key: 0 = Left, 1 = Down, 2 = Up, 3 = Right
 
 ### onKeyPress(key)
-Triggered pressed a key
+Triggered when a key is pressed a key
 
 key: 0 = Left, 1 = Down, 2 = Up, 3 = Right
 
 ### onKeyRelease(key)
-Triggered when you release the key
+Triggered when a key is release the key
 
 key: 0 = Left, 1 = Down, 2 = Up, 3 = Right
 
@@ -120,7 +121,7 @@ This is called before the calculation. Use `setRatingPercent()` to set the numbe
 ### onMoveCamera(focus)
 Detects if the cam moves to `boyfriend` or `dad`
 
-- `focus` - Can be `boyfriend` or `dad`
+- `focus` - Can be either boyfriend or dad
 
 Example:
 ```lua
@@ -139,10 +140,8 @@ end
 Makes an a event! and `triggerEvent()` does not call this function!!
 
 - `name` - Name of the Event
-- `value1` - First Value 
-- `value2` - Second Value
-
-And if want more values use [Split string!](https://www.codegrepper.com/code-examples/lua/lua+string+split)
+- `value1` - First Value of the Event
+- `value2` - Second Value of the Event
 
 ### eventEarlyTrigger(name)
 Makes the event earlier when triggered
