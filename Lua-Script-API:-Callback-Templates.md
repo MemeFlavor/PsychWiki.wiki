@@ -29,6 +29,13 @@ Triggered after `onUpdate()`, works the same as `onCreatePost()`
 ### onStartCountdown()
 Note: Must have `return Function_Continue` when creating this function if you're not adding `return Function_Stop`
 
+Example:
+```lua
+function onStartCountdown()
+     return Function_Continue -- this is important to use
+end
+```
+
 Starts on countdown also can be used to trigger dialogues and stuff! You can trigger the countdown with `startCountdown()`. Add `return Function_Stop` if you want to stop the countdown from happening 
 
 ### onCountdownTick(counter)
