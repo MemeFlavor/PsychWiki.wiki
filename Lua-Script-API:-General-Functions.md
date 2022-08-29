@@ -1,6 +1,7 @@
 # Character Functions
 
 ### characterPlayAnim(character:String, anim:String, forced:Bool = false)
+Plays an character animation
 
 - `character` - Can be `boyfriend`, `dad` or `gf`
 - `anim` - Animation name to be played
@@ -11,13 +12,17 @@ Makes character do the idle dance
 
 - `character` - Can be `boyfriend`, `dad` or `gf`
 
-### setCharacterX(type:String)
+### setCharacterX(type:String, value:Float)
 Sets the general X position of a character from the `type`, this will also move all precached characters from the same type into the position you want
 
 - `type` - Can be `boyfriend`, `dad` or `gf`
+- `value` - The x-coordinate of the character
 
-### setCharacterY(type:String)
+### setCharacterY(type:String, value:Float)
 Sets the general Y position of a character from the `type`, this will also move all precached characters from the same type into the position you want
+
+- `type` - Can be `boyfriend`, `dad` or `gf`
+- `value` - The y-coordinate of the character
 
 ### getCharacterX(type:String)
 Gets the general X position of a character from the `type`
@@ -27,65 +32,29 @@ Gets the general X position of a character from the `type`
 ### getCharacterY(type:String)
 Gets the general Y position of a character from the `type`
 
-***
-
-# Song Functions
-
-### exitSong(skipTransition:Bool)
-Exits the song
-
-- `skipTransition` - The transition if the song exited
-
-### restartSong(skipTransition:Bool)
-Restarts the song
-
-### loadSong(name:String, difficultyNum:Int)
-Loads another song
-
-- `name` - The name of the song you wan't to load
-- `difficulty` - The difficulty ID of song
-
-***
-
-# Lua Exists
-
-### luaSpriteExists(tag:String)
-Checks if a sprite exists
-
-- `tag` - The Sprite tag
-
-### luaTextExists(tag:String)
-Checks if a text exists
-
-- `tag` - The Text tag
-
-### luaSoundExists(tag:String)
-Checks if a sound exists
-
-- `tag` - The Sound tag
+- `type` - Can be `boyfriend`, `dad` or `gf`
 
 ***
 
 # Key Press Functions
+
 ### keyJustPressed(name:String)
 Get if the key name just got pressed on the current frame.
 
-Keys: `'left'`, `'down'`, `'up'`, `'right'`, `'accept'`, `'back'`, `'pause'`, `'reset'`, `'space'`
+Keys: `left`, `down`, `up`, `right`, `accept`, `back`, `pause`, `reset`, `space`
 
 ### keyPressed(name:String)
 Get if the key name is being held on the current frame.
 
-Keys: `'left'`, `'down'`, `'up'`, `'right'`, `'space'`
-
 ### keyReleased(name:String)
 Get if the key name was released on the current frame.
-
-Keys: `'left'`, `'down'`, `'up'`, `'right'`, `'space'`
 
 ### keyboardJustPressed(name:String)
 Get if the key name just got pressed on the current frame.
 
-`name` - any key you want but must be capitalize Example: `keyboardJustPressed('SHIFT')`
+- `name` - Any key you want but must be capitalize 
+
+Example: `keyboardJustPressed('SHIFT')`
 
 ### keyboardPressed(name:String)
 Get if the key name is being held on the current frame.
@@ -114,7 +83,32 @@ Buttons: `'left'`, `'right'`, `'middle'`
 
 ***
 
+# Lua Exists
+
+### luaSpriteExists(tag:String)
+Checks if a sprite exists
+
+- `tag` - The Sprite tag
+
+### luaTextExists(tag:String)
+Checks if a text exists
+
+- `tag` - The Text tag
+
+### luaSoundExists(tag:String)
+Checks if a sound exists
+
+- `tag` - The Sound tag
+
+***
+
 # Scripts Functions
+
+### getTextFromFile(path:String, ?ignoreModFolders:Bool = false)
+Gets the text from file
+
+- `path` - The path of the text file that you are getting
+- `ignoreModFolders` - Ignores the mod folder with a boolean
 
 ### addLuaScript(path:String)
 Adds a lua script
@@ -137,6 +131,9 @@ Example:
 
 ### runHaxeCode(codeToRun:String)
 It runs string as a hscript, you must use `[[]]`
+
+Example:
+`runHaxeCode([[haxe code]])`
 
 ***
 
@@ -177,10 +174,28 @@ Sets the object to center of the screen
 
 ***
 
+# Song Functions
+
+### exitSong(skipTransition:Bool)
+Exits the song
+
+- `skipTransition` - The transition if the song exited
+
+### restartSong(skipTransition:Bool)
+Restarts the song
+
+### loadSong(name:String, difficultyNum:Int)
+Loads another song
+
+- `name` - The name of the song you wan't to load
+- `difficulty` - The difficulty ID of song
+
+***
+
 # Randomizers
 
 ### getRandomInt(min:Int, max:Int)
-It randomizes the Int
+It randomizes the Int better than `math.random(min, max)`
 
 - `min` - Lowest number
 - `max` - Highest number
@@ -224,6 +239,7 @@ Makes the camera focus on a specific target
 ***
 
 # Debug Functions
+
 ### debugPrint(text1, text2, text3, text4, text5)
 - Prints a debug message on the top-left corner of the screen
 - All values are optional
@@ -236,6 +252,6 @@ This will print the following message: `Current boyfriend character: bf`
 ### close(printMessage:Bool)
 Stops your script in the next 100 miliseconds. 
 
-And must be used in a `Stage script` because it won't be used
+And must be used in a `Stage script` because it won't be used anymore
 
 - `printMessage` - Wether you want a warning to show on the top-left corner of the screen or not
