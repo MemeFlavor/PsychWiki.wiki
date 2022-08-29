@@ -29,14 +29,15 @@ Triggered after `onUpdate()`, works the same as `onCreatePost()`
 ### onStartCountdown()
 Note: Must have `return Function_Continue` when creating this function if you're not adding `return Function_Stop`
 
+Starts on countdown also can be used to trigger dialogues and stuff! You can trigger the countdown with `startCountdown()`. Add `return Function_Stop` if you want to stop the countdown from happening 
+
 Example:
+
 ```lua
 function onStartCountdown()
      return Function_Continue -- this is important to use
 end
 ```
-
-Starts on countdown also can be used to trigger dialogues and stuff! You can trigger the countdown with `startCountdown()`. Add `return Function_Stop` if you want to stop the countdown from happening 
 
 ### onCountdownTick(counter)
 Activate when the countdown is started
@@ -147,8 +148,8 @@ end
 Makes an a event! and `triggerEvent()` does not call this function!!
 
 - `name` - Name of the Event
-- `value1` - First Value of the Event
-- `value2` - Second Value of the Event
+- `value1` - Value 1 on Chart Editor
+- `value2` - Value 2 on Chart Editor
 
 ### eventEarlyTrigger(name)
 Makes the event earlier when triggered
