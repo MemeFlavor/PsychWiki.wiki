@@ -167,7 +167,7 @@ end
 Detects if the string end with, works the same with `stringStartsWith()`
 
 ### stringSplit(str:String, split:String)
-Splits a string into mutiple string, just like a table!
+Splits a string into mutiple string
 
 - `str` - The string you want
 - `start` - The speration of the string
