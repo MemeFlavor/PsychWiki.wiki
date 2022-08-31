@@ -137,7 +137,7 @@ Example:
 
 ***
 
-# Strings Functions
+# Strings Functions (Only works in 0.7.0 Version!)
 
 ### stringStartsWith(str:String, start:String)
 Detects if the string starts with
