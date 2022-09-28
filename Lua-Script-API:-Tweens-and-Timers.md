@@ -1,84 +1,91 @@
-[Click here to see the list of Tween Eases.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
+# Start Sound/Music
+### playSound(sound:String, volume:Float = 1, ?tag:String)
+Will play a sound inside the game. **(Must Be a .OGG Format)**
 
-# Tween Functions for Strum/Receptors
-### noteTweenX(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Note X value with a tween
+- `sound` - The file name that will be played. _(Relative to located in `mods/sounds/` or `assets/sounds/`)_
+- `volume` - An optional value, volume percent goes from `0` to `1`, Default value: `1`.
+- `tag` - An optional value, if you don't want to utilize it, then don't include a third value. Should only be used if you wish to halt, resume, adjust the time, volume, or fade in/out your sound.
 
-- `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-- `note` - The note you want to do on a tween, Opponent: `0,1,2,3` and Player: `4,5,6,7`
-- `value` - Target value on the tween end
-- `duration` - How much time it will take for the tween to end
-- `ease` - The easing of the tween, Example: `linear`, `cubeOut` for more examples go to the link on top
+### playMusic(sound:String, volume:Float = 1, loop:Bool = false)
+Will play a music inside the game. **(Must Be a .OGG Format)**
 
-Example: `noteTweenX('noteX4', 4, 250, 1.5, 'linear')` This will tween bf left note to `250`
+- `sound` - The file name that will be played. _(Relative to located in `mods/music/` or `assets/music/`)_
+- `volume` - An optional value, volume percent goes from `0` to `1`, Default value: `1`.
+- `loop` - An optional value, will loop the music indefinitely, Default value: `false`.
 
-### noteTweenY(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Note Y value with a tween, basically works the same with `noteTweenX`
+# Control Sound/Music
+### stopSound(tag:String)
+This will stop playing a sound permanently.
 
-### noteTweenAngle(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Note Angle value with a tween
+- `tag` - The sound tag name.
 
-### noteTweenAlpha(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Note Alpha value with a tween
+### pauseSound(tag:String)
+This will pause the sound that is playing currently.
 
-### noteTweenDirection(tag:String, note:Int, value:Dynamic, duration:Float, ease:String)
-It changes the Note Direction of the `notes` going to the strums value with a tween
+- `tag` - The sound tag name.
 
-Example: `noteTweenDirection('noteDir5', 5, 0, 1.5, 'linear')` This will make the note come to the left
+### resumeSound(tag:String)
+This will resume the sound if the sound is currently pause.
 
-***
+- `tag` - The sound tag name.
 
-# Starting Timer/Tween Functions
-### doTweenX(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-It changes the Object's X value with a tween. Calling this function will cancel another tween that is using the same tag!
+# Fade In/Out
+### soundFadeIn(tag:String, duration:Float, fromValue:Float = 0, toValue:Float = 1)
+This will cause the sound to fade at the start of playing the sound.
 
-If the tween is finish it will do a callback to [onTweenCompleted()](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates#ontweencompletedtag:~:text=many%20are%20remaining-,onTweenCompleted(tag),-A%20tween%20you)
+- `tag` - The sound tag name, if you wish to do a fade in on the background music instead, leave this option blank.
+- `duration` - How long the fade will last on the song from `fromValue` and `toValue`.
+- `fromValue` - The starting value of the sound volume, Default value is `0`.
+- `toValue` - The end value of the sound volume, Defualt value is `1`.
 
-- `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-- `vars` - The variable you want to do on a tween
-- `value` - Target value on the tween end
-- `duration` - How much time it will take for the tween to end
-- `ease` - The easing of the tween, Example: `'linear', 'cubeOut'` for more examples go to the link on top
+### soundFadeOut(tag:String, duration:Float, toValue:Float = 0)
+This will cause the sound to fade at the end of playing the sound.
 
-Example: `doTweenX('bfScaleTweenX', 'boyfriend.scale', 1.5, 1, 'elasticInOut')` This will tween boyfriend scale to `1.5`
+- `tag` - The sound tag name, if you wish to do a fade in on the background music instead, leave this option blank.
+- `duration` - How long the fade will last on the song from `toValue`.
+- `toValue` - The end value of the sound volume, Defualt value is `0`.
 
-### doTweenY(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-It changes the Object's Y value with a tween, Works exactly like doTweenX
+### soundFadeCancel(tag:String)
+This will cancel the fade on the sound.
 
-### doTweenAngle(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-It changes the Object's Angle value with a tween
+- `tag` - The sound tag name, if you wish to do a fade in on the background music instead, leave this option blank.
 
-### doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-It changes the Object's Alpha value with a tween
+### musicFadeIn(tag:String, duration:Float, fromValue:Float = 0, toValue:Float = 1)
+This will cause the music to fade at the start of playing the sound.
 
-### doTweenZoom(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)
-It changes the Object's Zoom value with a tween
+- `tag` - The music tag name, if you wish to do a fade in on the background music instead, leave this option blank.
+- `duration` - How long the fade will last on the song from `fromValue` and `toValue`.
+- `fromValue` - The starting value of the sound volume, Default value is `0`.
+- `toValue` - The end value of the sound volume, Defualt value is `1`.
 
-- `vars` - Instead with a variable it should be either: `camGame`, `camHUD` or `camOther`
+### musicFadeOut(tag:String, duration:Float, toValue:Float = 0)
+This will cause the music to fade at the end of playing the sound.
 
-Example: `doTweenZoom('camTween', 'camGame', 3, 1, 'linear')` This will tween the cam to zoom in after that it will return back to normal
+- `tag` - The music tag name, if you wish to do a fade in on the background music instead, leave this option blank.
+- `duration` - How long the fade will last on the song from `toValue`.
+- `toValue` - The end value of the sound volume, Defualt value is `0`.
 
-### doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ease:String)
-It changes the Object's Color value with a tween
+# Getters/Setters
+### setSoundVolume(tag:String, value:Float)
+Sets the volume of the sound.
 
-- `targetColor` - The color the object will have when the tween ends **(Must be a Hexadecimal Color)**
+- `tag` - The sound tag name, if you wish to do a fade in on the background music instead, leave this option blank.
+- `value` - The volume value, Goes from: `0` to `1`.
 
-Example: `doTweenColor('bfColorTween', 'boyfriend', 'FF0000', 1, 'linear')` This will tween boyfriend color to red
+### setSoundTime(tag:String, value:Float)
+Note: The miliseconds will be converted into seconds, Example: `5000` miliseconds will be converted to `5` seconds.
 
-### runTimer(tag:String, time:Float = 1, loops:Int = 1)
-Runs a timer with a determined duration and loops count.
+Sets the current sound's position in miliseconds.
 
-Calling this function will cancel another timer that is using the same tag!
+- `tag` - The sound tag name, if you wish to do a fade in on the background music instead, leave this option blank.
+- `value` - The new position that will be set.
 
-- `tag` - Once the timer is finished, it will do a callback of `onTimerCompleted(tag, loops, loopsLeft)`
-- `time` - Optional value, how much time it takes to finish a loop. Default value is `1`
-- `loops` - Optional value, how much loops should it do, if it's set to `0`, it will repeat indefinitely. Default value is `1`
+### getSoundVolume(tag:String)
+Gets the current volume of the sound.
 
-***
+- `tag` - The sound tag name, if you wish to do a fade in on the background music instead, leave this option blank.
 
-# Cancelling Timer/Tween Functions
-### cancelTween(tag)
-Cancels a tween using the `tag`, if there even is one.
+### getSoundTime(tag:String)
+Gets the current sound's position in miliseconds.
 
-### cancelTimer(tag)
-Cancels a timer using the `tag`, if there even is one.
+- `tag` - The sound tag name, if you wish to do a fade in on the background music instead, leave this option blank.
