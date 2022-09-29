@@ -1,1 +1,1 @@
-Is the page incorrect in some way? inaccuracy, a typo, or dated information? Use the 'Issue Tab' for reporting it. Help is always appreciated!
+Is the page in some way inaccurate? an error, a typo, or outdated data? To report it, use the "Issue Tab". Or do you wish to include a new function or add new information? use the "Pull Request Tab". Help is always appreciated!
