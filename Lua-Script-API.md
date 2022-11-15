@@ -13,11 +13,18 @@ They're six types of LUA Scripts you can run:
 
 # API Documentation
 - [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Basics-of-Coding)
-- []()
-- []()
-- []()
-- []()
-- []()
+- [Callback Templates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates)
+- [Control Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Control-Functions)
+- [Custom Sprites & Texts Functions](https://github.com/Meme1079/PsychWiki/wiki/LUA-Script-API:-Custom-Sprites-&-Texts-Functions)
+- [Dialogues & Cutscenes Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Dialogues-&-Cutscenes-Functions)
+- [General Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions)
+- [Object Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions)
+- [Precaching Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Precaching-Functions)
+- [Shader Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Shader-Functions)
+- [Sound & Music Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Sound-&-Music-Functions)
+- [Tweens & Timers Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Tweens-&-Timers-Functions)
+- [Value Setting & Getting Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Value-Setting-&-Getting-Functions)
+- [Variables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Variables)
 
 # Example Scripts
 ### Basic
