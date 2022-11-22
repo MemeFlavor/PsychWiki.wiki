@@ -3,7 +3,7 @@ Welcome to the Psych-Wiki the Unofficial Wiki!
 # Frequently Asked Questions
 
 ### Q: "I'm using the Downloaded Build, the Engine can't find the specific file!"
-A: Make sure you've put the file inside mods/, not assets/
+A: Make sure you've put the file inside `mods/`, not `assets/`
 
 ### Q: "How can I do something in Menu/Freeplay/StoryMode in Lua?"
 A: You can't, you need to do that in source (Haxe)
