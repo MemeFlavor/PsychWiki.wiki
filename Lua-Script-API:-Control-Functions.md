@@ -70,7 +70,7 @@ Returns the <ins>current y value</ins> of the mouse on the specific camera.
 ***
 
 # Gamepad Functions
-> **Warning**: _Take this section of this page with a grain of salt because I'm not sure if this is how you use this function. And its barley use in scripts, so please help me._
+> **Warning**: _Take this section of this page with a grain of salt because I'm not sure if this is how you use these function. And its barley use in scripts, so please help me._
 
 [Click here to see the list of ID controls](https://api.haxeflixel.com/flixel/input/gamepad/FlxGamepadInputID.html)
 
@@ -115,10 +115,10 @@ Gets <ins>any gamepad</ins> buttons that were <ins>recently released</ins> on th
 The <ins>x axis value</ins> of the gamepad analog.
 
 - `id` - The ID controls of the gamepad.
-- `leftStick` - Whether if its the left anolog or right anolog with a **Boolean**.
+- `leftStick` - Whether if its the left analog or right analog with a **Boolean**.
 
 ### gamepadAnalogY(id:Int, ?leftStick:Bool = true)
 The <ins>y axis value</ins> of the gamepad analog.
 
 - `id` - The ID controls of the gamepad.
-- `leftStick` - Whether if its the left anolog or right anolog with a **Boolean**.
+- `leftStick` - Whether if its the left analog or right analog with a **Boolean**.
