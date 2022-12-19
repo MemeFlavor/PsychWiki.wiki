@@ -28,15 +28,13 @@ They're six types of LUA Scripts you can run:
 
 # Example Scripts
 ### Basic
-- [Example of Triggering an Event via Lua - Change Characters on Key Press/Precaching characters](https://github.com/Meme1079/Psych-Wiki/files/9275253/ChangeCharacterScript.zip)
-- [Tween Example - Boyfriend gets bigger on his turn](https://github.com/Meme1079/Psych-Wiki/files/9275256/ScaleScript.zip)
-- [Animated Sprite Example - Dad clone behind Dad that bops head on Beat hit](https://github.com/Meme1079/Psych-Wiki/files/9275257/AnimatedLuaSpriteScript.zip)
-- [Dialogue Script - Drop this file + your dialogue.json in your Song's chart folder!](https://github.com/Meme1079/Psych-Wiki/files/9275258/DialogueExample.zip)
-- [Video Example - Cutscene on Bopeebo (Story Mode)](https://github.com/Meme1079/Psych-Wiki/files/9275262/Video.test.zip)
-- [Example of a Custom Event - Opponent Fade](https://github.com/Meme1079/Psych-Wiki/files/9275266/Opponent.Fade.zip)
-- [Example of a Custom Note Type - Instakill Note](https://github.com/Meme1079/Psych-Wiki/files/9275274/CustomNote.zip)
-- [Example of a Custom Stage - Copy of Week 1 Stage made fully in LUA](https://github.com/Meme1079/Psych-Wiki/files/9275278/ExampleStage.zip)
-- [setPropertyFromClass - Changing Game Over Sprites/Sounds](https://github.com/Meme1079/Psych-Wiki/files/9275283/setPropertyFromClass.zip)
+- [Control Function & Text Example - Checks the button being pressed](https://github.com/Meme1079/PsychWiki/files/10255885/Control.Function.Text.Example.zip)
+- [Custom NoteType Example - InstaKill Note](https://github.com/Meme1079/PsychWiki/files/10255886/Custome.NoteType.Example.zip)
+- [Custom Substate Example - Creates a Custome Substate that pause before playing a song (Created By: Shadow Mario)](https://github.com/Meme1079/PsychWiki/files/10255887/Custome.Substate.Example.zip)
+- [Precaching Example - Changes the character when pressing the notes](https://github.com/Meme1079/PsychWiki/files/10255888/Precaching.Example.zip)
+- [Shader Example - Adds a funny shader on the image with Haxe (Created By: Raltyro)](https://github.com/Meme1079/PsychWiki/files/10255890/Shader.Example.zip)
+- [Tween Example - When retrying boyfriend shrinks](https://github.com/Meme1079/PsychWiki/files/10255895/Tween.Example.zip)
+- [Video Example - Morshu](https://github.com/Meme1079/PsychWiki/files/10255897/Video.Example.zip)
 
 ### Advanced
 - [Play with your Mouse instead of Arrow Keys](https://github.com/Meme1079/Psych-Wiki/files/9275290/MOUSE.PLAY.SCRIPT.zip)
