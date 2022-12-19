@@ -1,37 +1,30 @@
 # Character Functions
-### characterPlayAnim(character:String, anim:String, forced:Bool = false)
-Plays a specific character animation.
-
-- `character` - The character name, can be `boyfriend`, `dad` or `gf`.
-- `anim` - The animation name to be played.
-- `forced` - Can be either `true` or `false`, if set to `true`, it will force the animation to reset if the current animation is the same as the animation to play.
-
 ### characterDance(character:String) 
 Makes character do the idle dance.
 
-- `character` - The name of the character, can be `boyfriend`, `dad` or `gf`.
+- `character` - The name of the character to be used, can be `boyfriend`, `dad` or `gf`.
 
 ### setCharacterX(type:String, value:Float)
-Sets the <ins>general x position of a character</ins> from the `type` parameter, this will also move all precached characters from the same type into the position you want.
+Sets the current <ins>x position value</ins> of a character to a new value. This will also move all precached characters from the same type into the position you want.
 
-- `type` - The character name, can be `boyfriend`, `dad` or `gf`.
-- `value` - The x value of the character position.
+- `type` - The character name to be used, can be `boyfriend`, `dad` or `gf`.
+- `value` - The new x value of the character position.
 
 ### setCharacterY(type:String, value:Float)
-Sets the <ins>general y position of a character</ins> from the `type` parameter, this will also move all precached characters from the same type into the position you want.
+Sets the current <ins>y position value</ins> of a character to a new value. This will also move all precached characters from the same type into the position you want.
 
-- `type` - The name of the character, can be `boyfriend`, `dad` or `gf`.
-- `value` - The y value of the character position.
+- `type` - The character name to be used, can be `boyfriend`, `dad` or `gf`.
+- `value` - The new y value of the character position.
 
 ### getCharacterX(type:String)
-Gets the <ins>general x position of a character</ins> from the `type` parameter.
+Gets the current <ins>x position value</ins> of a character.
 
-- `type` - The name of the character name, can be `boyfriend`, `dad` or `gf`.
+- `type` - The character name to be used, can be `boyfriend`, `dad` or `gf`.
 
 ### getCharacterY(type:String)
-Gets the <ins>general y position of a character</ins> from the `type` parameter.
+Gets the current <ins>y position value</ins> of a character.
 
-- `type` - The name of the character name, can be `boyfriend`, `dad` or `gf`.
+- `type` - The character name to be used, can be `boyfriend`, `dad` or `gf`.
 
 ***
 
@@ -51,210 +44,95 @@ Adds the `value` parameter to the current <ins>song health total</ins> and recal
 ***
 
 ### setScore(value:Int = 0)
-Sets the `value` parameter of the current <ins>song score total</ins> into a specified state and recalculates the rating.
+Sets the `value` parameter of the current <ins>song score total</ins> with a new value and recalculates the rating.
 
 ### setMisses(value:Int = 0)
-Sets the `value` parameter of the current <ins>song miss total</ins> into a specified state and recalculates the rating.
+Sets the `value` parameter of the current <ins>song miss total</ins> with a new value and recalculates the rating.
 
 ### setHits(value:Int = 0)
-Sets the `value` parameter of the current <ins>song hit total</ins> into a specified state and recalculates the rating.
+Sets the `value` parameter of the current <ins>song hit total</ins> with a new value and recalculates the rating.
 
 ### setHealth(value:Int = 0)
-Sets the `value` parameter of the current <ins>song health total</ins> into a specified state and recalculates the rating.
+Sets the `value` parameter of the current <ins>song health total</ins> with a new value and recalculates the rating.
 
 ***
 
 ### setRatingPercent(value:Float)
-Sets the rating percent in case you want to do your own rating calculation.
+Sets the current <ins>rating percent</ins> to a new value, in case you want to do your own rating calculation.
 
-- `value` - Should go from `0` to `1` but can actually be whatever value you want, but it's kinda stupid to get out of the base values.
+- `value` - The new accuracy rating percent, Goes from `0` to `1`.
 
 ### setRatingString(value:String)
-Sets the rating name to the `value` parameter in case you want to do your own rating calculation.
+Sets the current <ins>rating name</ins> to a new value, in case you want to do your own rating calculation.
 
-- `value` - The rating string accuracy.
+- `value` - The new rating string name.
 
 ### setRatingFC(value:String)
-Sets the rating combo on the `scoreTxt`.
+Sets the current <ins>rating combo name</ins> to a new value.
 
-- `value` - The rating combo accuracy.
+- `value` - The new rating combo name.
 
 ***
 
 ### getScore()
-Gets the current <ins>songs score total</ins>.
+Gets the current <ins>songs score total</ins> current value.
 
 ### getMisses()
-Gets the current <ins>songs miss total</ins>.
+Gets the current <ins>songs miss total</ins> current value.
 
 ### getHits()
-Gets the current <ins>songs hit total</ins>.
+Gets the current <ins>songs hit total</ins> current value.
 
 ### getHealth()
-Gets the current <ins>songs health total</ins>.
+Gets the current <ins>songs health total</ins> current value.
 
 ***
 
 # Lua Object Exists
 ### luaSpriteExists(tag:String)
-Checks whether the <ins>sprite object</ins> exists in the currently playing song.
+Checks if the current <ins>lua sprite object</ins> exists in the currently playing song.
 
-- `tag` - The tag of the sprite object.
+- `tag` - The tag of the lua sprite object.
 
 ### luaTextExists(tag:String)
-Checks whether the <ins>text object</ins> exists in the currently playing song.
+Checks if the current <ins>lua text object</ins> exists in the currently playing song.
 
-- `tag` - The tag of the text object.
+- `tag` - The tag of the lua text object.
 
 ### luaSoundExists(tag:String)
-Checks whether the <ins>sound object</ins> exists in the currently playing song.
+Checks if the current <ins>lua sound object</ins> exists in the currently playing song.
 
-- `tag` - The tag of the sound.
+- `tag` - The tag of the lua sound object.
 
 ***
 
 # String Functions
 ### stringStartsWith(str:String, start:String)
-Checks the <ins>starting section</ins> of the **String** with the `start` parameter.
+Checks the <ins>starting section</ins> of the **String** variable.
 
-- `str` - The string to be manipulate.
-- `start` - The start of the string.
+- `str` - The string variable to be used.
+- `start` - The starting section.
 
 ### stringEndsWith(str:String, end:String)
-Checks the <ins>ending section</ins> of the **String** with the `end` parameter.
+Checks the <ins>ending section</ins> of the **String** variable.
 
-- `str` - The string to be manipulate.
-- `end` - The end of the string.
+- `str` - The string variable to be used.
+- `end` - The ending section.
 
 ### stringSplit(str:String, split:String)
-This will <ins>split the **String** into multiple values</ins>, just like a **Table** would function.
+> **Note**: _After splitting a **String** it will act like a **Table**; example shown below for reference._
 
-- `str` - The string to split.
-- `start` - The seperation of the string.
+Will split the **String** variable into multiple **Strings**.
+
+- `str` - The string to be split.
+- `start` - The separation of the string.
 
 Example: `stringSplit('Split, This, LOL!', ', ')[1]` This will print 'Split'.  
 
 ### stringTrim(str:String)
-Removes any <ins>unnecessary large spaces</ins> from the **String**.
+Will remove any unnecessary large spaces from the **String** variable.
 
-- `str` - The string to be converted.
-
-***
-
-# File Functions
-### getTextFromFile(path:String, ?ignoreModFolders:Bool = false)
-Gets the text from different files.
-
-- `path` - The path of the text file that you are getting.
-- `ignoreModFolders` - An optional parameter that ignores the mod folder with a **Boolean**.
-
-Example: `getTextFromFile('pathTotheFile/ExampleFile.txt')`
-
-### directoryFileList(folder:String)
-Gets the every files inside of the folder.
-
-- `folder` - The path to the folder
-
-### saveFile(path:String, content:String, absolute:Bool = false)
-Changes the contents of file then <ins>saves it</ins>.
-
-- `path` - The path of the file that you are getting.
-- `content` - The contents of the file to be saved, must be surrounded by double brackets `[[]]`.
-- `absolute` - An optional parameter that ignores the mod folder with a **Boolean**.
-
-### deleteFile(path:String, ignoreModFolders)
-Deletes the file you want.
-
-- `path` - The path of the file that you are getting.
-- `ignoreModFolders` - An optional parameter that ignores the mod folder with a **Boolean**.
-
-### checkFileExists(filename:String, absolute:Bool = false)
-Checks if the file existed, its like lua exists function but its global.
-
-- `filename` The path of the file that you are getting.
-- `absolute` - An optional parameter that ignores the mod folder with a **Boolean**.
-
-Example: `checkFileExists('mods/pathTotheFile/luafile.lua')`
-
-***
-
-# Scripts Functions
-### isRunning(luaFile:String)
-> **Note**: _Put the file format name to get the file you want._
-
-- `luaFile` - The file that you want to detect that is running currently.
-
-Example: `isRunning('mods/pathTotheFile/luafile.lua')`
-
-### getRunningScripts()
-Checks multiple scripts executing currently; <ins>use generic loop to use this</ins>.
-
-### addLuaScript(path:String)
-<ins>Adds a lua script</ins> into the game.
-
-- `path` - The path of the file that you are getting.
-
-### removeLuaScript(path:String)
-<ins>Removes a lua script</ins> into the game.
-
-- `path` - The path of the file that you are getting.
-
-### addHaxeLibrary(libName:String, ?libPackage:String = '')
-Adds a library variable into the interpreter.
-
-- `libName` - The name of the library name.
-- `libPackage` - The name of the library package.
-
-Example: `addHaxeLibrary('FlxTween', 'flixel.tweens')`
-
-### runHaxeCode(codeToRun:String)
-It executes the string as a haxe script.
-
-- `codeToRun` - the haxe code to be executed, use double brackets `[[]]` when making the haxe code.
-
-### openCustomSubstate(name:String, pauseGame:Bool = false)
-Will <ins>open</ins> your custom substate. If you want to know how to open the custom substate of yours. Click on this [hyperlink](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates#custom-substate-functions) for more information.
-
-- `name` - The name of the custom substate.
-- `pauseGame` - An optional value, will pause your game when opening the custom substate.
-
-### closeCustomSubstate(name:String)
-Will <ins>close</ins> your custom substate.
-
-- `name` - The name of the custom substate.
-
-***
-
-> **Warning**: _This is section of the Script Functions has 2 problems. **[1]** The `setGlobalFromScript()` and `getGlobalFromScript()` are broken i don't know why. **[2]** The `callOnLuas()` and `callScript()` have no information on the use of the function and maybe parameters i dunno. And if you asked why put both functions on here even though i don't know what there use it. Shut up it, it's documentation duh._
-
-### setGlobalFromScript(luaFile:String, global:String, val:Dynamic)
-<ins>Sets the global variable with a new value</ins> from another lua script; this will not work with <ins>local variable</ins>.
-
-- `luaFile` - The path of the file that you are getting.
-- `global` - The variable to be chosen.
-- `val` - The new value of the variable.
-
-### getGlobalFromScript(luaFile:String, global:String)
-<ins>Gets the current value of a global variable</ins> from another lua script; this will not work with <ins>local variables</ins>.
-
-- `luaFile` - The path of the file that you are getting.
-- `global` - The variable to be chosen.
-
-### callOnLuas(?funcName:String, ?args:Array<Dynamic>, ignoreStops=false, ignoreSelf=true, ?exclusions:Array<String>)
-_Description of this function is still being research currently._
-
-- `funcName` - The name of the lua function to be used.
-- `args` - The parameters on the lua function with a **Table** inside.
-- `ignoreStops` - An optional parameter, whether or not will it ignore the stop.
-- `ignoreSelf` - An optional parameter, whether or not will it ignore its self.
-- `exclusions` - An optional parameter, the exclusions of the parameters of the lua function with a **Table** inside.
-
-### callScript(?luaFile:String, ?funcName:String, ?args:Array<Dynamic>)
-_Description of this function is still being research currently._
-
-- `luaFile` - The path of the file that you are getting.
-- `funcName` - The name of the lua function to be used.
-- `args` - The parameters on the lua function with a **Table** inside.
+- `str` - The string to be trimmed.
 
 ***
 
@@ -272,89 +150,176 @@ This will randomize a <ins>**Float** number</ins>.
 - `max` - The highest value.
 
 ### getRandomBool(chance:Float = 50)
-It randomizes the chance of it being `true`.
+This will randomize the chance of it being `true`.
 
 - `chance` - The possibility of it being `true`.
 
 ***
 
+# File Functions
+### getTextFromFile(path:String)
+Gets the text contents inside of the `txt` file.
+
+- `path` - The path file to the `txt` file.
+
+### directoryFileList(folder:String)
+Gets the file folders inside of a folder
+
+- `folder` - The path to the file folder.
+
+### checkFileExists(filename:String, ?absolute:Bool = false)
+Checks if the file existed or not.
+
+- `filename` - The path of the file to be checked if it exists.
+- `absolute` - An optional parameter, It will be ignore by the mod folder directory, causing it to be outside the mod folder.
+
+### saveFile(path:String, content:String, ?absolute:Bool = false)
+Changes the current file contents and then saves it.
+
+- `path` - The path of the file to be changed.
+- `content` - The file contents to be changed or modified, use double brackets `[[]]`.
+- `absolute` - An optional parameter, It will be ignore by the mod folder directory, causing it to be outside the mod folder.
+
+### deleteFile(path:String)
+Deletes the current file.
+
+- `path` - The path of the file to be deleted.
+
+### isRunning(luaFile:String)
+Checks if any lua file are currently running in game.
+
+- `luaFile` - The path of the lua file to be used.
+
+Example: `isRunning('mods/pathTotheFile/luafile.lua')`
+
+### getRunningScripts()
+Checks if any multiple lua file are currently running in game.
+
+***
+
+# Scripts Functions
+### addLuaScript(path:String, ?ignoreAlreadyRunning:Bool = false)
+<ins>Adds a lua script</ins> in the game.
+
+- `path` - The path of the lua file that you are getting.
+- `ignoreAlreadyRunning` - An optional parameter, It will run again while ignoring the lua file that is currently running.
+
+### removeLuaScript(path:String)
+<ins>Removes a lua script</ins> in the game.
+
+- `path` - The path of the lua file that you are getting.
+
+### addHaxeLibrary(libName:String, ?libPackage:String = '')
+Adds a haxe library variable into the interpreter.
+
+- `libName` - The haxe library to be used.
+- `libPackage` - An optional parameter, the haxe library package to be used.
+
+Example: `addHaxeLibrary('FlxTween', 'flixel.tweens')`
+
+### runHaxeCode(codeToRun:String)
+Runs haxe script inside of the lua file.
+
+- `codeToRun` - The code to be run, use double brackets `[[]]`.
+
+### openCustomSubstate(name:String, pauseGame:Bool = false)
+<ins>Opens</ins> your custom substate. 
+
+- `name` - The name of the custom substate to be used.
+- `pauseGame` - An optional parameter, will pause your game after the custom substate has been opened.
+
+### closeCustomSubstate()
+<ins>Closes</ins> any custom substate.
+
+***
+
+> **Warning**: _This section of the wiki has broken functions meaning they wont work as intended._
+
+### setGlobalFromScript(luaFile:String, global:String, val:Dynamic)
+<ins>Sets the current **Global** variable</ins> with a new value from another lua script. If you're getting a **Local** variable <ins>it will not work as you intened</ins>.
+
+- `luaFile` - The path of the lua file that you are getting.
+- `global` - The variable to be set.
+- `val` - The new value to be set.
+
+### getGlobalFromScript(luaFile:String, global:String)
+<ins>Gets the current **Global** variable</ins> current value from another lua script. If you're getting a **Local** variable <ins>it will not work as you intened</ins>.
+
+- `luaFile` - The path of the lua file that you are getting.
+- `global` - The variable to be used.
+
+***
+
 # Camera Functions
-### cameraShake(camera:String, intensity:Float, duration:Float)
-Makes the <ins>camera shake</ins>.
-
-- `camera` - The current camera state, can be either `camGame`, `camHUD` or `camOther`.
-- `intensity` - How much intesity will the camera shake, recommended value is `0.05`.
-- `duration` - How long will the shake last.
-
 ### cameraSetTarget(target:String)
 Makes the <ins>camera focus</ins> on the target.
 
 - `target` - The character type to target, can be either `boyfriend` or `dad`.
 
+### cameraShake(camera:String, intensity:Float, duration:Float)
+Makes the <ins>camera shake</ins>.
+
+- `camera` - The camera state to be set in, Can be either `camGame`, `camHUD` or `camOther`.
+- `intensity` - How much intesity will the camera shake, recommended value is `0.05`.
+- `duration` - How long will the camera shake last.
+
 ### cameraFlash(camera:String, color:String, duration:Float, forced:Bool)
 Makes the <ins>camera flash</ins>.
 
-- `camera` - The current camera state, can be either `camGame`, `camHUD` or `camOther`.
-- `color` - The color of the flash. **(Must be a Hexadecimal Color Code)**
-- `duration` - How long will the camera flash.
-- `forced` - Whether or not restart the flash.
+- `camera` - The camera state to be set in, Can be either `camGame`, `camHUD` or `camOther`.
+- `color` - The hexadecimal color of the flash.
+- `duration` - How long will the camera flash last.
+- `forced` - If set to `true`, then the flash will be reset.
 
 ### cameraFade(camera:String, color:String, duration:Float, forced:Bool)
 Makes the <ins>camera fade</ins>.
 
-- `camera` - The current camera state, can be either `camGame`, `camHUD` or `camOther`.
-- `color` - The color of the fade. **(Must be a Hexadecimal Color Code)**
-- `duration` - How long will the camera fade.
-- `forced` - Whether or not restart the fade.
+- `camera` - The camera state to be set in, Can be either `camGame`, `camHUD` or `camOther`.
+- `color` - The hexadecimal color of the fade.
+- `duration` - How long will the camera fade last.
+- `forced` - If set to `true`, then the fade will be reset.
+
+***
+
+# Debuging Functions
+### debugPrint(text1, text2, text3, text4, text5)
+This will display a debug message in the top-left corner of the screen. <ins>All of the parameters are optional</ins> execept `text1` parameter. The purpose of the function is to <ins>check the current value of the object or variable</ins>.
+
+Example: `debugPrint("Current boyfriend character: ", getProperty('boyfriend.curCharacter')` This will get the current bf character with the `getProperty()` function and will print `Current boyfriend character: 'bf'`.
+
+### close()
+> **Warning**: _You must use this inside of a `Stage script`, since it will not be used anywhere._
+
+Stops your script in the next 100 milliseconds.
 
 ***
 
 # Other Functions
 ### triggerEvent(name:String, arg1:String, arg2:String)
-Triggers an event without having to enter it into the chart editor.
+Triggers an event without having to insert the event into the chart editor.
 
 - `name` - The name of the event in the Chart editor.
-- `arg1` - The value on the Value 1.
-- `arg2` - The value on the Value 2.
+- `arg1` - The value on Value 1.
+- `arg2` - The value on Value 2.
 
 ### setHealthBarColors(leftHex:String, rightHex:String)
-Changes the health bar colors. **(Must be a Hexadecimal Color Code)**
+Changes the <ins>health bar</ins> colors.
 
-- `leftHex` - The opponent health bar color.
-- `rightHex` - The player health bar color.
+- `leftHex` - The opponent hexadecimal color of the health bar.
+- `rightHex` - The player hexadecimal color of the health bar.
 
 ### setTimeBarColors(leftHex:String, rightHex:String)
-Changes the time bar colors. **(Must be a Hexadecimal Color Code)**
+Changes the <ins>time bar</ins> colors.
 
-- `leftHex` - The color of the time bar.
-- `rightHex` - The background color of the time bar.
+- `leftHex` - The hexadecimal color of the time bar.
+- `rightHex` - The background hexadecimal color of the time bar.
 
 ### getColorFromHex(color:String)
-Gets the color from the Hexadecimal Color Code.
+Gets the specific color from the Hexadecimal color. Expecially when setting/getting a specific color, really useful to be honest.
 
-Example: To get orange, you should use `getColorFromHex('FF7800')` or `getColorFromHex('0xFFFF7800')`.
+- `color` - The hexadecimal color to be used.
+
+Example: If you want to get the color orange use `getColorFromHex('FF7800')` or `getColorFromHex('0xFFFF7800')`.
 
 ### getSongPosition()
 Returns the current song position, Shortcut to `getPropertyClass('Conductor', 'songPosition')`.
-
-### removeFromGroup(obj:String, index:Int, dontDestroy:Bool = false)
-Removes a specific <ins>note group</ins>.
-
-- `obj` - The strum group name on the note.
-- `index` - The member ID of the note to be tween, Opponent: `0,1,2,3` and Player: `4,5,6,7`.
-- `dontDestroy` - An optional variable. Won't clear the member from memory, you will probably never ever use this.
-
-Example: To remove the first spawned note from the group you should use `removeFromGroup('notes', 0)`.
-
-***
-
-# Debug Functions
-### debugPrint(text1, text2, text3, text4, text5)
-This command displays a debug message in the <ins>top-left corner of the screen</ins>. All of the values are optional, and you can print up to 5 of them. You can use this function for checking the current value of the object or variable.
-
-Example: `debugPrint("Current boyfriend character: ", getProperty('boyfriend.curCharacter')` 
-
-This will print the following message: `Current boyfriend character: bf`.
-
-### close()
-Stops your script in the <ins>next 100 miliseconds</ins>. And must be used in a `Stage script` because it won't be used anymore.
