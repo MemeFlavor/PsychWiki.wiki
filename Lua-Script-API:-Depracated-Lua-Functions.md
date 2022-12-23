@@ -1,4 +1,4 @@
-> **Warning**: _The functions featured here are depracated meaning they are not reccomended by use and outdated. This section of this wiki is to inform people to not use these functions ans use the new ones._
+> **Warning**: _The functions featured here are deprecated meaning they are not recommended by use and outdated. This section of this wiki is to inform people to not use these functions and use the new ones._
 
 # Object Functions
 ### luaSpriteMakeGraphic(tag:String, width:Int, height:Int, color:String)
@@ -44,7 +44,8 @@ Deprecation of `setScrollFactor()`, Changes the lua sprite/object that moves alo
 Deprecation of `scaleObject()`, Sets the lua sprite/object camera state.
 
 - `obj` - The sprite tag or object variable name.
-- `camera` - The camera state to be set in, Can be either `camGame`, `camHUD` or `camOther`.
+- `x` - The width of the object to be set, Default value is `1`.
+- `y` - The heigth of the object to be set, Default value is `1`.
 
 ***
 > **Note**: _All of these functions are a depracation of `playAnim()`_
