@@ -30,7 +30,7 @@ They're six types of LUA Scripts you can run:
 ### Basic
 - [Control Function & Text Example - Checks the button being pressed](https://github.com/Meme1079/PsychWiki/files/10255885/Control.Function.Text.Example.zip)
 - [Custom NoteType Example - InstaKill Note](https://github.com/Meme1079/PsychWiki/files/10255886/Custome.NoteType.Example.zip)
-- [Custom Substate Example - Creates a Custome Substate that pause before playing a song (Created By: Shadow Mario)](https://github.com/Meme1079/PsychWiki/files/10255887/Custome.Substate.Example.zip)
+- [Custom Substate Example - Creates a Custom Substate that pause before playing a song (Created By: Shadow Mario)](https://github.com/Meme1079/PsychWiki/files/10255887/Custome.Substate.Example.zip)
 - [Precaching Example - Changes the character when pressing the notes](https://github.com/Meme1079/PsychWiki/files/10255888/Precaching.Example.zip)
 - [Shader Example - Adds a funny shader on the image with Haxe (Created By: Raltyro)](https://github.com/Meme1079/PsychWiki/files/10255890/Shader.Example.zip)
 - [Tween Example - When retrying boyfriend shrinks](https://github.com/Meme1079/PsychWiki/files/10255895/Tween.Example.zip)
