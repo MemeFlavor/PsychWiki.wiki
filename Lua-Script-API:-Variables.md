@@ -4,7 +4,7 @@
 - `Function_Continue` - Continues the game; Returns `0`.
 - `Function_StopLua` - Stops the game; Returns `1`.
 - `Function_Stop` - Stops the Lua script; Returns `2`.
-- `luaDebugMode` - Enables debug mode; default value: `false`.
+- `luaDebugMode` - Enables debug mode; Default value: `false`.
 - `luaDeprecatedWarnings` - Checks if the function or variable is deprecated or not; Only works in debug mode.
 - `inChartEditor` - Checks if the Lua script is running inside the Chart Editor's chart playtest.
 
@@ -154,8 +154,8 @@
 # Miscellaneous Variables
 - `cameraX` - Returns the current x position of camera.
 - `cameraY` - Returns the current y position of camera.
-- `screenWidth` - Returns the current width of the window screen; default value: `720`.
-- `screenHeight` - Returns the current width of the window screen; default value: `1280`.
+- `screenWidth` - Returns the current width of the window screen; Default value: `720`.
+- `screenHeight` - Returns the current width of the window screen; Default value: `1280`.
 - `boyfriendName` - Checks the current boyfriend character.
 - `dadName` - Checks the current dad character.
 - `gfName` - Checks the current girlfriend character.
