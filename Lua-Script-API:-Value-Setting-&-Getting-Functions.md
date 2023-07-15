@@ -20,7 +20,7 @@ Sets the current <ins>property variable inside a class other than Playstate</ins
 Examples:
 - Making the mouse cursor visible: `setPropertyFromClass('FlxG', 'data.mouse.visible', true)`.
 - Making the Opponent Notes invisible: `setPropertyFromClass('ClientPrefs', 'data.opponentStrums', false)`.
-- Changing the loop game over song: `setPropertyFromClass('GameOverSubstate', 'data.loopSoundName', 'your_song_name')`.
+- Changing the loop game over song: `setPropertyFromClass('GameOverSubstate', 'loopSoundName', 'your_song_name')`.
 
 ### setPropertyFromGroup(obj:String, index:Int, variable:Dynamic, value:Dynamic)
 Sets the current <ins>property variable inside an array/group member inside the PlayState</ins> with a new value.
