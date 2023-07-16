@@ -256,8 +256,8 @@
 - `gfName` - `getProperty('SONG.gfVersion')`
 - `screenWidth` - `getPropertyFromClass('FlxG', 'width')`
 - `screenHeight` - `getPropertyFromClass('FlxG', 'height')`
-- `cameraX` - `getProperty('camGame.scroll.x')`
-- `cameraY` - `getProperty('camGame.scroll.y')`
+- `cameraX` - `getProperty('camFollowPos.x')`
+- `cameraY` - `getProperty('camFollowPos.y')`
 
 </p>
 </details>
