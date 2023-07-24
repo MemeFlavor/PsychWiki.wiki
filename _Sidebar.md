@@ -1,4 +1,4 @@
-<br>
+
 ## Lua Coding Docs
 - [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)
 - [Standard Libraries](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Standard-Libraries)
