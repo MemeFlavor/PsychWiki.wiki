@@ -4,8 +4,6 @@
 - [String Patterns](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-String-Patterns)
 - [Metatables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Metatables)
 
-***
-
 # Lua Script API
 - [Main](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API)
 - [Callback Templates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates)
@@ -21,8 +19,6 @@
 - [Tweens & Timers Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Tweens-&-Timers-Functions)
 - [Reflection Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions)
 - [Variables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Variables)
-
-***
 
 # Psych Engine API
 - [Transitioning to `0.7.0` Version](https://github.com/Meme1079/PsychWiki/wiki/Psych-Engine-API:-Transitioning-to-0.7.0)
