@@ -1,28 +1,28 @@
 # Lua Coding Docs
-- [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)
-- [Standard Libraries](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Standard-Libraries)
-- [String Patterns](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-String-Patterns)
-- [Metatables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Metatables)
+### [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)
+### [Standard Libraries](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Standard-Libraries)
+### [String Patterns](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-String-Patterns)
+### [Metatables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Metatables)
 
 ***
 
 # Lua Script API
-- [Main](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API)
-- [Callback Templates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates)
-- [Custom Sprites & Texts Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Sprites-&-Texts-Functions)
-- [General Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions)
-- [Object Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions)
-- [Scripting & File Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Scripting-&-File-Functions)
-- [HScript Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-HScript-Functions)
-- [Game Control Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Game-Control-Functions)
-- [Deprecated Lua Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Depracated-Lua-Functions)
-- [Shader Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Shader-Functions)
-- [Sound & Music Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Sound-&-Music-Functions)
-- [Tweens & Timers Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Tweens-&-Timers-Functions)
-- [Reflection Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions)
-- [Variables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Variables)
+### [Main](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API)
+### [Callback Templates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates)
+### [Custom Sprites & Texts Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Sprites-&-Texts-Functions)
+### [General Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions)
+### [Object Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions)
+### [Scripting & File Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Scripting-&-File-Functions)
+### [HScript Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-HScript-Functions)
+### [Game Control Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Game-Control-Functions)
+### [Deprecated Lua Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Depracated-Lua-Functions)
+### [Shader Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Shader-Functions)
+### [Sound & Music Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Sound-&-Music-Functions)
+### [Tweens & Timers Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Tweens-&-Timers-Functions)
+### [Reflection Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions)
+### [Variables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Variables)
 
 ***
 
 # Psych Engine API
-- [Transitioning to `0.7.0` Version](https://github.com/Meme1079/PsychWiki/wiki/Psych-Engine-API:-Transitioning-to-0.7.0)
+### [Transitioning to `0.7.0` Version](https://github.com/Meme1079/PsychWiki/wiki/Psych-Engine-API:-Transitioning-to-0.7.0)
