@@ -1,10 +1,10 @@
-# Lua Coding Docs
+## Lua Coding Docs
 - [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)
 - [Standard Libraries](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Standard-Libraries)
 - [String Patterns](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-String-Patterns)
 - [Metatables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Metatables)
 
-# Lua Script API
+## Lua Script API
 - [Main](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API)
 - [Callback Templates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates)
 - [Custom Sprites & Texts Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Sprites-&-Texts-Functions)
@@ -20,5 +20,5 @@
 - [Reflection Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions)
 - [Variables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Variables)
 
-# Psych Engine API
+## Psych Engine API
 - [Transitioning to `0.7.0` Version](https://github.com/Meme1079/PsychWiki/wiki/Psych-Engine-API:-Transitioning-to-0.7.0)
