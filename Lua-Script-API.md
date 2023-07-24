@@ -11,28 +11,12 @@ They're six types of LUA Scripts you can run:
 # MOD FOLDER TEMPLATE
 - [Mod Template](https://github.com/Meme1079/PsychWiki/files/10008997/modTemplate.zip)
 
-# API Documentation
-- [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Basics-of-Coding)
-- [Callback Templates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates)
-- [Control Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Control-Functions)
-- [Custom Sprites & Texts Functions](https://github.com/Meme1079/PsychWiki/wiki/LUA-Script-API:-Custom-Sprites-&-Texts-Functions)
-- [Dialogues & Cutscenes Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Dialogues-&-Cutscenes-Functions)
-- [General Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions)
-- [Object Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions)
-- [Precaching Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Precaching-Functions)
-- [Shader Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Shader-Functions)
-- [Sound & Music Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Sound-&-Music-Functions)
-- [Tweens & Timers Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Tweens-&-Timers-Functions)
-- [Value Setting & Getting Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Value-Setting-&-Getting-Functions)
-- [Variables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Variables)
-
 # Example Scripts
 ### Basic
 - [Control Function & Text Example - Checks the button being pressed](https://github.com/Meme1079/PsychWiki/files/10255885/Control.Function.Text.Example.zip)
 - [Custom NoteType Example - InstaKill Note](https://github.com/Meme1079/PsychWiki/files/10255886/Custome.NoteType.Example.zip)
 - [Custom Substate Example - Creates a Custom Substate that pause before playing a song (Created By: Shadow Mario)](https://github.com/Meme1079/PsychWiki/files/10255887/Custome.Substate.Example.zip)
 - [Precaching Example - Changes the character when pressing the notes](https://github.com/Meme1079/PsychWiki/files/10255888/Precaching.Example.zip)
-- [Shader Example - Adds a funny shader on the image with Haxe (Created By: Raltyro)](https://github.com/Meme1079/PsychWiki/files/10255890/Shader.Example.zip)
 - [Tween Example - When retrying boyfriend shrinks](https://github.com/Meme1079/PsychWiki/files/10255895/Tween.Example.zip)
 - [Video Example - Morshu](https://github.com/Meme1079/PsychWiki/files/10255897/Video.Example.zip)
 
