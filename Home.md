@@ -8,8 +8,17 @@ A: Make sure you've put the file inside `mods/`, not `assets/`
 ### Q: "How can I do something in Menu/Freeplay/StoryMode in Lua?"
 A: You can't, you need to do that in source (Haxe)
 
+### Q: "How can I learn Lua?"
+A: [Here read this](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)
+
 ### Q: "How can I learn Haxe?"
 A: [Here read this](https://haxe.org/manual/introduction-what-is-haxe.html)
+
+### Q: "Where is Dialogue & Cutscene Functions Page?"
+A: [Moved to here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions#:~:text=Dialogues/Cutscene%20Functions)
+
+### Q: "Where is Precaching Functions Page?"
+A: [Moved to here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions#:~:text=Precaching%20Functions)
 
 ### Q: "How do I make a Custom Events/Notes/Character/Weeks?"
 A: [All of them are here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API#:~:text=Precaching%20Stuff-,Example%20Scripts,-Basic)
