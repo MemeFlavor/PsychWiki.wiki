@@ -98,7 +98,7 @@ Makes the <ins>camera focus</ins> on the target.
 Makes the <ins>camera shake</ins>.
 
 - `camera` - The camera state to be set in; Can be either: `camGame`, `camHUD` or `camOther`.
-- `intensity` - How much intensity will the camera shake, recommended value is `0.05`.
+- `intensity` - How much intesity will the camera shake, recommended value is `0.05`.
 - `duration` - The duration length of the camera shake to end.
 
 ### cameraFlash(camera:String, color:String, duration:Float, forced:Bool)
@@ -163,10 +163,11 @@ Ends the song manually.
 ***
 
 # Debuging Functions
-### debugPrint(text1, ?text2, ?text3, ?text4, ?text5)
+### debugPrint(text:Dynamic = '', color:String = 'WHITE')
 This will display a debug message in the <ins>top-left corner of the screen</ins>. 
 
-- `texts` - Every parameter of `debugPrint()`, all of them are optional except the `text1` parameter.
+- `text` - The text to be displayed.
+- `color` - An optional parameter, The specified hex color to display the text.
 
 Example: `debugPrint("Current boyfriend character: ", getProperty('boyfriend.curCharacter')` This will get the current bf character with the `getProperty()` function and will print `Current boyfriend character: 'bf'`.
 
