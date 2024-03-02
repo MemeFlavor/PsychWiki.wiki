@@ -10,17 +10,17 @@ While open, in this state, you can't do anything; even tapping the debug buttons
 ## Creating a Custom Substate
 In this stupid goddamn tutorial, I will make a simple pause screen to give you a sense on how custom substates are created. I promise it won't be that "complicated" to understand it.
 
-Let's start off with `onCustomSubstateCreate()` works exactly the same as `onCreate()` callback. This is where will set up our own custom substate adding sprite, text, and objects. Something important to note that you'll have to add an `if` statement for the `name` parameter to use our custom substate. Because the `openCustomSubstate()` function will choose which substate to open.
+Let's start off with `onCustomSubstateCreate()` works excatly the same as `onCreate()` callback. This is where will set up our own custom substate adding sprite, text, and objects. Also, it's recommended to add an `if` statement for the `name` parameter if you are using multiple substates, it's just so that if you are making sprites or whatever, it will only make those sprites if the substate name is the same as the one you are checking for and it will not overlap between different substates.
 
 Example:
 ```lua
 function onCustomSubstateCreate(name)
-     if name == 'My Substate' then -- this is important
+     if name == 'My Substate' then
           makeLuaSprite('substate_bg', nil, 0, 0)
           makeGraphic('substate_bg', screenWidth, screenHeight, '000000')
           setObjectCamera('substate_bg', 'camOther')
           setProperty('substate_bg.alpha', 0.6)
-          addLuaSprite('substate_bg')
+          insertToCustomSubstate('substate_bg')
 
           doTweenAlpha('substate_bg', 'substate_bg', 0.6, 0.4, 'quartInOut')
      end
@@ -37,9 +37,9 @@ function onPause()
 end
 ```
 
-Now if you wish to close your custom substate, use the `closeCustomSubstate()` function with a key pressing detection configured in an `if` statement; any key button can be used. Now all of this should be inside the `onCustomSubstateUpdate()` callback function because this only check each frame when substate is opened. Cuz `onUpdate()` won't effect properly when the substate is currently opened.
+Now if you wish to close your custom substate, use the `closeCustomSubstate()` function with a key pressing detection configured in an `if` statement; any key button can be used. Now all of this should be inside the `onCustomSubstateUpdate()` callback function becuase this only check each frame when substate is opened. Cuz `onUpdate()` won't effect properly when the substate is currently opened.
 
-Lastly on `onCustomSubstateDestroy()`, works exactly the same as `onDestroy()` callback. Removing sprites, text, and objects should be used here to make sure the substate elements won't distract you when playing the game. And probably reduced lag and improve performance.
+Lastly on `onCustomSubstateDestroy()`, works excatly the same as `onDestroy()` callback. Sprites should already get removed if you added them into the substate correctly when the substate closes, so you don't have to manually remove them; However, `insertToCustomSubstate()` unfortunately does not currently support text objects, so you'll still have to use `addLuaText()` and use `removeLuaText()` on `onCustomSubstateDestroy()`.
 
 Example:
 ```lua
@@ -51,47 +51,13 @@ end
 
 function onCustomSubstateDestroy(name)
      if name == 'My Substate' then
-          removeLuaSprite('substate_bg', false)
+          debugPrint('Closing')
+          -- remove text objects if any exists
      end
 end
 ```
 
 And now you have your very own custom substate yay!!!!!!!! It's not really special it can only pause which is lame but you can just modified the code. Like adding restart, resume, or exit song buttons and even a new design to make a proper pause menu.
-
-<!-- 
-Here will make a simple pause screen, let's start off with `onCustomSubstateCreate()` works excatly the same as `onCreate()` callback. This is where will set up our own custom substate. Before we do that you'll have to add an `if` statement for the `name` parameter to use our custom substate. This is a requirement for all custom substates' callback functions, if you want to manipulate you custom substate.
-
-If you want to replace the existing pause menu to make your own customize pause menu. Add `openCustomSubstate()` function with the given name of your substate; add `true` to that function to manually pause the game. Inside the `onPause()` callback function.
-
-Example:
-```lua
-function onPause()
-     openCustomSubstate('My Substate', true)
-     return Function_Stop;
-end
-```
-
-Now if you want to close your custom substate, configure a key pressing detection with any key button to check. The `closeCustomSubstate()` function should be included inside the statement, it doesn't require the name of your substate because it can only open one substate at a time. This must be all inside the `onCustomSubstateUpdate()` callback function to check each frame while inside the substate.
-
-Example:
-```lua
-function onCustomSubstateUpdate(name, elapsed)
-     if keyboardJustPressed('ENTER') then
-          closeCustomSubstate()
-     end
-end
-```
-
-Lastly on `onCustomSubstateDestroy()`, works excatly the same as `onDestroy()` callback. Removing sprites, text, and objects should be used here to make sure the substate elements won't distract you when playing the game. And probably reduced lag and improve performance.
-
-Example:
-```lua
-function onCustomSubstateDestroy(name)
-     if name == 'My Substate' then
-          removeLuaSprite('substate_bg', false)
-     end
-end
-``` -->
 
 ***
 
@@ -103,10 +69,10 @@ Opens your custom substate.
 - `pauseGame` - An optional parameter, Whether the game will pause after the custom substate has been opened; Defualt value: `false`.
 
 ### insertToCustomSubstate(tag:String, ?pos:Int = -1)
-Inserts a Lua object to your custom substate with the given position.
+Inserts a Lua object to the custom substate instance with the given position; Does not currently support Lua text objects.
 
 - `tag` - The object tag name to insert a custom substate.
-- `pos` - An optional parameter, The specified position in the substate to insert in; Default value: `-1`.
+- `pos` - An optional parameter, The specified position in the substate to insert in; If `pos` is -1, it will be added to the substate normally; Default value: `-1`.
 
 ### closeCustomSubstate()
 Closes the current active custom substate, this will call `onCustomSubstateDestroy()` callback.
@@ -115,28 +81,28 @@ Closes the current active custom substate, this will call `onCustomSubstateDestr
 
 # Custom Substate Callback Functions
 ### onCustomSubstateCreate(name)
-Works exactly the same as <ins>`onCreate()` callback function</ins> but for custom substate; Will only be triggered once.
+Works exactly the same as <ins>`onCreate()` callback function</ins> but for custom substates; Will only be triggered once.
 
-- `name` - The name of your custom substate to use.
+- `name` - The name of a custom substate to check.
 
 ### onCustomSubstateCreatePost(name)
-Works exactly the same as <ins>`onCreatePost()` callback function</ins> but for custom substate; Will only be triggered once.
+Works exactly the same as <ins>`onCreatePost()` callback function</ins> but for custom substates; Will only be triggered once.
 
-- `name` - The name of your custom substate to use.
+- `name` - The name of a custom substate to check.
 
 ### onCustomSubstateUpdate(name, elapsed)
-Works exactly the same as <ins>`onUpdate()` callback function</ins> but for custom substate; Will only be triggered once.
+Works exactly the same as <ins>`onUpdate()` callback function</ins> but for custom substates; Will only be triggered once.
 
-- `name` - The name of your custom substate to use.
+- `name` - The name of a custom substate to check.
 - `elapsed` - Every frame display in milliseconds; Shortcut to `getPropertyFromClass('flixel.FlxG', 'elapsed')`.
 
 ### onCustomSubstateUpdatePost(name, elapsed)
 Works exactly the same as <ins>`onUpdatePost()` callback function</ins> but for custom substate; Will only be triggered once.
 
-- `name` - The name of your custom substate to use.
+- `name` - The name of a custom substate to check.
 - `elapsed` - Every frame display in milliseconds; Shortcut to `getPropertyFromClass('flixel.FlxG', 'elapsed')`.
 
 ### onCustomSubstateDestroy(name)
-Works exactly the same as <ins>`onDestroy()` callback function</ins> but for custom substate; Will only be triggered once.
+Works exactly the same as <ins>`onDestroy()` callback function</ins> but for custom substates; Will only be triggered once.
 
-- `name` - The name of your custom substate to use.
+- `name` - The name of a custom substate to check.
