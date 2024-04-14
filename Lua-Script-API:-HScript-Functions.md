@@ -145,10 +145,11 @@ Adds the object behind Boyfriend; Identical functions: `addBehindGF`, `addBehind
 
 - `obj` - The object to add.
 
-### getLuaObject(tag:String)
+### getLuaObject(tag:String, text:Bool = true)
 Gets the specified tag object outside the `runHaxeCode()` function.
 
 - `tag` - The object tag name to be referenced.
+- `text` - An optional parameter, Gets the Lua text object, if set to `true`; Defualt value: `true`.
 
 Example:
 ```lua
