@@ -1,7 +1,7 @@
 
 ## Lua Coding Docs
 - [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)
-- [Global Functions & Variables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Global-Functions-&-Variables)
+- [Built‐in Functions & Constants](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Built‐in-Functions-&-Constants)
 - [Library Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods)
 - [String Patterns](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-String-Patterns)
 - [Metatables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Metatables)
