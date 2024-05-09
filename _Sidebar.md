@@ -12,6 +12,7 @@
 - [Custom Sprites & Texts Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Sprites-&-Texts-Functions)
 - [General Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions)
 - [Object Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions)
+- [FlxAnimate Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-FlxAnimate-Functions)
 - [Scripting & File Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Scripting-&-File-Functions)
 - [HScript Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-HScript-Functions)
 - [Game Control Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Game-Control-Functions)
