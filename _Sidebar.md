@@ -4,7 +4,10 @@
 - [Built‐in Functions & Constants](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Built‐in-Functions-&-Constants)
 - [Library Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods)
 - [String Patterns](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-String-Patterns)
+
+### Advanced
 - [Metatables](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Metatables)
+- [Object-Oriented-Programming](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Object%E2%80%90Oriented-Programming)
 
 ## Lua Script API
 - [Main](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API)
