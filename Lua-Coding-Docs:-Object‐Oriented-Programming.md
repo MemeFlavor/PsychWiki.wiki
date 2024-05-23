@@ -1,7 +1,7 @@
 # Object-Oriented Programming
-Object-Oriented Programming _(OOP)_ is a style of programming characterized by a system of a collection of objects, which contains both methods and data inside of classes. And it is the most widely used programming languages such as C, Javascript, Pyhton, Haxe, etc. While Lua isn't really a object-oriented language and doesn't have any built-in concept of classes. 
+Object-Oriented Programming _(OOP)_ is a style of programming characterized by a system of a collection of objects, which contains both methods and data inside of classes. And it is the most widely used programming languages such as C, Javascript, Python, Haxe, etc. While Lua isn't really a object-oriented language and doesn't have any built-in concept of classes. 
 
-However you can implement this by the use of tables. In Lua a table is an "object" becuase they have a state and an identity that is independent of their values. For instance, two objects with the same value are differenct to each-other, while an object can have different values but it is always the same object.
+However you can implement this by the use of tables. In Lua a table is an "object" because they have a state and an identity that is independent of their values. For instance, two objects with the same value are different to each-other, while an object can have different values but it is always the same object.
 
 There are some advantages when using OOP, these includes modularity, reusability, code maintenance, simplified problem-solving ability. etc. But there are some disadvantages due to steeper learning curve, increased complexity, and maybe performance issues. 
 
@@ -42,11 +42,11 @@ return Sound
 ```
 
 ## Constructor
-A constructor is a special type of method with a class the is invoked whed a new object is created. It is used to assign the object's attributes to the instance attributes. By getting the specified amount of arguments from an object. So that the class can get the instance attributes to use within its methods to manipulate, to apply, and to calculate it.
+A constructor is a special type of method with a class the is invoked when a new object is created. It is used to assign the object's attributes to the instance attributes. By getting the specified amount of arguments from an object. So that the class can get the instance attributes to use within its methods to manipulate, to apply, and to calculate it.
 
 To define a constructor, create a method within the class called `new` for our method. With the constructor's parameters for the class to utilize it. Before we can assign the object's attributes to the instance attributes, we must create a local variable that contains a metatable. 
 
-The first argument should be an empty table, and the second should be a metacontent with a `__index` metamethod containing the class itself; Example: `setmetatable({}, {__index = self})`. Now we can insert constructor's parameters to the instance attributes for the class to utilize. Lastly return the table that contains a metatable to distribute throughout the class.
+The first argument should be an empty table, and the second should be a meta-content with a `__index` metamethod containing the class itself; Example: `setmetatable({}, {__index = self})`. Now we can insert constructor's parameters to the instance attributes for the class to utilize. Lastly return the table that contains a metatable to distribute throughout the class.
 
 Example:
 ```lua
@@ -82,14 +82,14 @@ return Sound
 </details>
 
 ## Methods
-A method is basically the equivalent of a function in OOP, a sequence of code that are designed to perform a specific task. The difference is that a method can get instance attributes to maniuplate with arguments it recieves. In addition it must be with an associated object when calling a method.
+A method is basically the equivalent of a function in OOP, a sequence of code that are designed to perform a specific task. The difference is that a method can get instance attributes to manipulate with arguments it receives. In addition it must be with an associated object when calling a method.
 
-In this example, we added the `play()` method to play a sound. It also determins if you want to play a sound or music by the `soundType` parameter. Additionally it includes the instance attributes to set the sound/music function to fill in the given arguments.
+In this example, we added the `play()` method to play a sound. It also determines if you want to play a sound or music by the `soundType` parameter. Additionally it includes the instance attributes to set the sound/music function to fill in the given arguments.
 
 Example:
 ```lua
 function Sound:play(soundType) -- method
-     local soundType = soundType == false and true or false -- dafault value: false
+     local soundType = soundType == false and true or false -- default value: false
      if soundType == false then
           playSound(self.sound, self.volume, self.tag)
           return -- stops the code execution at the bottom
@@ -114,7 +114,7 @@ function Sound:new(sound, volume, tag) -- constructor
 end
 
 function Sound:play(soundType) -- method
-     local soundType = soundType == false and true or false -- dafault value: false
+     local soundType = soundType == false and true or false -- default value: false
      if soundType == false then
           playSound(self.sound, self.volume, self.tag)
           return -- stops the code execution at the bottom
@@ -173,11 +173,11 @@ mods
 ***
 
 # Inheritance
-Inheritance, often called a sub-class or child class is one the main concepts of OOP. It's a mechanism where a class is inherites from another class that shares its instance attributes and methods. It useful for code reuse and develops ties between classes, additionally it gives an ability to change the behaviors of a specified methods.
+Inheritance, often called a sub-class or child class is one the main concepts of OOP. It's a mechanism where a class is inherits from another class that shares its instance attributes and methods. It useful for code reuse and develops ties between classes, additionally it gives an ability to change the behaviors of a specified methods.
 
-In other programming languages it is often defined with the `extends` keyword followed by the given class to inherite. In Lua, replace the class's own table with the inherit class. By calling the constructor method without passing the said amount of arguments, for it to work properly; Example: `local SubClass = SuperClass:new()`.
+In other programming languages it is often defined with the `extends` keyword followed by the given class to inherits. In Lua, replace the class's own table with the inherit class. By calling the constructor method without passing the said amount of arguments, for it to work properly; Example: `local SubClass = SuperClass:new()`.
 
-Now it inherits the inherited class, or super-class its instance attributes and methods. Meaning you can use the method from the super-class without declaring it, on a sub-class.
+Now it inherits the inherited class, or super-class its instance attributes and methods. Meaning you can use the method from the super-class without declaring it, on a subclass.
 
 <details><summary>Parallelogram Class (Module):</summary>
 <p>
