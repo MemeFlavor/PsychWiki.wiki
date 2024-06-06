@@ -1,32 +1,57 @@
-Welcome to the Psych-Wiki the Unofficial Wiki!
+Welcome to the PsychWiki section wiki!
 
 # Frequently Asked Questions
-### Q: "I'm using the Downloaded Build, the Engine can't find the specific file!"
-A: Make sure you've put the file inside `mods/`, not `assets/`
+## Coding
+### Q: Where do I place my scripts?
+It should be inside the `mods` folder in a specific folder, each folder will execute the script in different scenario.
+- `scripts` - A global folder, will execute the script(s) globally in any song of the mod.
+- `data` - It should be inside another folder which is the song's name, will execute the script in said song.
+- `stages` - It should be inside another folder which is the stage's name, will execute the script in said stage.
+- `custom_events` - The script should be named after the event, will execute the script in an event.
+- `custom_notes` - The script should be named after the note-type, will execute the script on a note-type.
 
-### Q: "How can I do something in Menu/Freeplay/StoryMode in Lua?"
-A: You can't, you need to do that in source (Haxe)
+### Q: Where can I learn Lua?
+Try reading the lua coding docs in [here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding), essentially explains the basics of it. I'd recommended if you're a newbie!
 
-### Q: "How can I learn Lua or Haxe?"
-A1: [For Lua, Here read this](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)<br/>
-A2: [For Haxe, Here read this](https://haxe.org/manual/introduction-what-is-haxe.html)
+### Q: Where can I learn Haxe?
+Try reading [here](https://haxe.org/documentation/introduction/), it's a bit harder the Lua. Very essential for scripting in source-code or HScripting.
 
-### Q: "Where is Dialogue & Cutscene Functions & Precaching Functions Page?" 
-A1: [For Dialogue & Cutscene Functions, Moved to here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions#:~:text=Dialogues/Cutscene%20Functions)<br/>
-A2: [For Precaching Functions, Moved to here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions#:~:text=Precaching%20Functions)
+## Compiling
+### Q: I'm trying to compile the game, but it keeps failing!
+Try changing the version of your libraries/downloading an older version of Haxe, [click here to see versions that are confirmed to work.](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Libraries-versions).
 
-### Q: "How do I make a Custom Events/Notes/Character/Weeks?"
-A: [All of them are here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API#:~:text=Precaching%20Stuff-,Example%20Scripts,-Basic)
+### Q: I'm using the Downloaded Build, the Engine can't find an specific file!
+Make sure you've put your file(s) inside the `mods` folder, not `assets` folder.
 
-### Q: "How do I make Custom Credits?"
-`name::iconname::description::link::color`
+## Psych API
+### Q: How do i make a Custom Character?
+A: [Read this.](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Creating-a-Character)
 
-for a title, just have the name
+### Q: Where do i save Menu Characters? Where do i save Weeks?
+A: [Read about it here.](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Adding-a-New-Week)
+
+### Q: Where do i save Dialogue Portraits? Where do i save my custom Dialogue? And how do i make the dialogue play on a Song??
+A: [Read about it here.](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Dialogues)
+
+### Q: How can i create a Custom Event?
+A: [Read this.](https://github.com/ShadowMario/FNF-PsychEngine/wiki/Creating-an-Event)
+
+### Q: How can I create a custom credit?
+Firstly create a file which is `credits.txt`, inside the `mods/data` global folder or `mods/MyMod/data` folder. 
+
+- A Title should have the name: `Title`
+- Each line should have the syntax: `name::iconname::description::link::colorHex`
 
 Example:
-
 ```txt
 Main Credits
-Shadow Mario::shadowmario::Main Programmer of Psych Engine::https://twitter.com/Shadow_Mario_::0xFFFFDD33
-BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbsub3::0xFFFFDD33
+Shadow Mario::shadowmario::Main Programmer of Psych Engine::https://ko-fi.com/shadowmario::FFDD33
+BBPanzu::bb-panzu::Assistant Programmer of Psych Engine::https://twitter.com/bbsub3::FFDD33
 ```
+
+### Q: How can I add Custom Achievements/Awards?
+Copy this [text](https://pastebin.com/raw/3pJKDX6v) and paste it in `YourModFolder/data/achievements.json` You can drop your achievement images in `YourModFolder/images/achievements/`, be sure to read the readme file inside it if you extracted the Mod Template zip.
+
+### Q: How can I add Settings to my Mod?
+[Copy this text and paste it in YourModFolder/data/settings.json](https://pastebin.com/raw/EMu20Fyx)
+ 
