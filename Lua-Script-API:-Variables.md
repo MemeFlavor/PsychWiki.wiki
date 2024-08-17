@@ -22,11 +22,15 @@
 - `songLength` - Returns the maximum song length displayed in milliseconds.
 - `songName` - Returns the current song name.
 - `songPath` - Returns the song's path.
+- `loadedSongName` - Returns the loaded song's name.
+- `loadedSongPath` - Returns the loaded song's path file folder.
+- `charPath` - Returns the song's chart path to the file.
 - `startedCountdown` - Checks if the countdown has already begun.
 - `curStage` - Returns the current stage of the song.
 - `isStoryMode` - Checks if the song is in story mode or not.
 - `difficulty` - Returns the current difficulty ID number.
-- `difficultyName` - Returns the current difficulty name.
+- `difficultyName` - Returns the current difficulty name, value will be affected by language selected.
+- `difficultyNameTranslation` - Returns the translated the difficulty name.
 - `difficultyPath` - Returns the current difficulties path.
 - `weekRaw` - Returns the current week number.
 - `week` - Returns the current week name from the JSON file name.
@@ -46,9 +50,12 @@
 - `songPath` - `callMethodFromClass('backend.Paths', 'formatToSongPath', {songName})`
 - `startedCountdown` - `getProperty('startedCountdown')`
 - `curStage` - `getPropertyFromClass('states.PlayState', 'curStage')`
+- `loadedSongName` - `getPropertyFromClass('backend.Song', 'loadedSongName')`
+- `loadedSongPath` - `callMethodFromClass('backend.Paths', 'formatToSongPath', {loadedSongPath})`
 - `isStoryMode` - `getPropertyFromClass('states.PlayState', 'isStoryMode')`
 - `difficulty` - `getPropertyFromClass('states.PlayState', 'storyDifficulty')`
-- `difficultyName` - `callMethodFromClass('backend.Difficulty', 'getString', {difficulty})`
+- `difficultyName` - `callMethodFromClass('backend.Difficulty', 'getString', {difficulty, false})`
+- `difficultyNameTranslation` - `callMethodFromClass('backend.Difficulty', 'getString', {difficulty, true})`
 - `difficultyPath` - `callMethodFromClass('backend.Paths', 'formatToSongPath', {difficultyName})`
 - `weekRaw` - `getPropertyFromClass('states.PlayState', 'storyWeek')`
 - `week` - `getPropertyFromClass('backend.WeekData', 'weeksList['..weekRaw..']')`
