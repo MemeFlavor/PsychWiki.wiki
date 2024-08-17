@@ -20,7 +20,7 @@ Initializes the <ins>creation of an animated Lua sprite object</ins>. It will no
 - `spriteType` - An optional parameter, The sprite's atlas format to use when playing animations. Atlas formats are a bunch of data for each of the sprites corresponding animation to play. The most common one is `sparrow` for `xml` files; Default value: `sparrow`.
      - `sparrow` - If the atlas format is `xml`.
      - `packer`, `packeratlas`, or `pac` - If the atlas format is `txt`.
-     - `aseprite` or `jsoni8` - If the atlas format is `json`. _(Only available at version `1.0`)_
+     - `aseprite` or `jsoni8` - If the atlas format is `json`.
 
 ### addLuaSprite(tag:String, front:Bool = false)
 <ins>Adds the Lua sprite object</ins> into the game. Each call to this function will <ins>overlap the previous one</ins>, causing the last sprite, usually the bottom one, to be placed in front of every sprite in the game.
