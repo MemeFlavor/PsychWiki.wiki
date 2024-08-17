@@ -16,7 +16,9 @@ LOLCAT (US)
 
 Lastly the content below the title should contain every key elements to translate. Basically they are elements on which text to translate, for instance: Pause Menus, Ratings, Achievements, and etc. There is already pre-existing list containing every key elements it can translate already at the `pt-BR.lang` file. 
 
-So simply copy and paste it, remove the key elements' text content, and replace it with the language you'll translate in. If you'd notice a number index surrounded by curly-braces <kbd>{}</kbd>. This where the missing value that will be inserted from the `values` argument derived at the `getPhrase()` in source-code or the `getTranslationPhrase()` function. You can also add custom key elements, if you want.
+So simply copy and paste it, remove the key elements' text content, and replace it with the language you'll translate in. If you'd notice a number index surrounded by curly-braces <kbd>{}</kbd>. This is were missing values will be inserted in each index from the `values` argument derived at the `getPhrase()` in source-code or the `getTranslationPhrase()` function.
+
+You can also add your own custom key elements to translate texts locally in a mod. You can also use indexes for inserting values if you're feeling a bit spicy on it.
 
 Example:
 ```lang
