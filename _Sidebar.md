@@ -20,6 +20,7 @@
 - [HScript Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-HScript-Functions)
 - [Game Control Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Game-Control-Functions)
 - [Deprecated Lua Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Depracated-Lua-Functions)
+- [Language Translation](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Language-Translation)
 - [Shader Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Shader-Functions)
 - [Custom Substates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Substates)
 - [Sound & Music Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Sound-&-Music-Functions)
