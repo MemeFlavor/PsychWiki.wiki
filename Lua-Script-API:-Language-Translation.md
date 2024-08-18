@@ -14,7 +14,7 @@ Example:
 LOLCAT (US)
 ```
 
-Lastly the content below the title should contain every key elements to translate. Basically they are elements on which text to translate, for instance: Pause Menus, Ratings, Achievements, and etc. There is already pre-existing list containing every key elements it can translate already at the `pt-BR.lang` file. 
+Lastly the content below the title should contain every key elements to translate. Basically they are elements on which text to translate, for instance: Pause Menus, Ratings, Achievements, and etc. There is already pre-existing list containing every key elements it can translate, just download this [`lang` file](https://cdn.discordapp.com/attachments/929801502829215745/1265069886632099972/en-US.lang?ex=66c272a4&is=66c12124&hm=fa2e9507bcc0bbb721fa0cf71aebe0cf93ff5b87200a852731795b479ba4f036&).
 
 So simply copy and paste it, remove the key elements' text content, and replace it with the language you'll translate in. If you'd notice a number index surrounded by curly-braces <kbd>{}</kbd>. This is were missing values will be inserted in each index from the `values` argument derived at the `getPhrase()` in source-code or the `getTranslationPhrase()` function.
 
