@@ -1,7 +1,7 @@
 # Property Functions
 ## Property Setters
 ### setProperty(variable:String, value:Dynamic, ?allowMaps:Bool = false)
-Sets the Playstates' instance variables to a new value. It can also sets the Lua object's properties such as `x`, `y`, `alpha`, and so on. You can check for more properties it can set to, just [click here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#object-attributes).
+Sets the <ins>Playstates' instance variables</ins> to a new value. It can also sets the Lua object's properties such as `x`, `y`, `alpha`, and so on. You can check for more properties it can set to, just [click here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#object-attributes).
 
 - `variable` - The Playstates' instance variable to set the value to.
 - `value` - The said new value to set to.
@@ -24,7 +24,7 @@ end
 ```
 
 ### setPropertyFromClass(classVar:String, variable:String, value:Dynamic, ?allowMaps:Bool = false)
-Sets one of the classes' instance variables to a new value.
+Sets one of the <ins>classes' instance variables</ins> to a new value.
 
 It can also uses haxe libraries to set its own instance variables to set a new value to; Examples: `FlxG`, `FlxMath`, `FlxBasic`. Keep in mind that it should contain the library package; Example: `flixel.FlxG`. You can check each haxe libraries package by [clicking here](https://api.haxeflixel.com/flixel/FlxBasic.html).
 
@@ -49,7 +49,7 @@ end
 ```
 
 ### setPropertyFromGroup(obj:String, index:Int, variable:Dynamic, value:Dynamic, ?allowMaps:Bool = false)
-Sets one of the special group instance variables to a new value. These group instance variables should contain another instance variable taken from another class to set the `variable` parameter's values to set to. You can check for more of them by [clicking here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#group-instances).
+Sets one of the <ins>special group instance variables</ins> to a new value. These group instance variables should contain another instance variable taken from another class to set the `variable` parameter's values to set to. You can check for more of them by [clicking here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#group-instances).
 
 Group Instance Variables (Reference):
 ```haxe
@@ -76,7 +76,7 @@ end
 
 ## Property Getters
 ### getProperty(variable:String, ?allowMaps:Bool = false)
-Gets the Playstates' instance variables current value. It can also get the Lua object's properties such as `x`, `y`, `alpha`, and so on. You can check for more properties it can get, just [click here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#object-attributes).
+Gets the <ins>Playstates' instance variables</ins> current value. It can also get the Lua object's properties such as `x`, `y`, `alpha`, and so on. You can check for more properties it can get, just [click here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#object-attributes).
 
 - `variable` - The Playstates' instance variable to get the current value.
 - `allowMaps` - An optional parameter, allows you to use haxe maps or dictionaries to set the key-value pairs' value. If the instance variable holds a map type; Default value: `false`.
@@ -91,7 +91,7 @@ end
 ```
 
 ### getPropertyFromClass(classVar:String, variable:String, ?allowMaps:Bool = false)
-Gets one of the classes' instance variables current value.
+Gets one of the <ins>classes' instance variables</ins> current value.
 
 It can also uses haxe libraries to set its own instance variables to get the current value; Examples: `FlxG`, `FlxMath`, `FlxBasic`. Keep in mind that it should contain the library package; Example: `flixel.FlxG`. You can check each haxe libraries package by [clicking here](https://api.haxeflixel.com/flixel/FlxBasic.html).
 
@@ -115,7 +115,7 @@ end
 ```
 
 ### getPropertyFromGroup(obj:String, index:Int, variable:Dynamic, ?allowMaps:Bool = false)
-Gets one of the special group instance variables to a new value. These group instance variables should contain another instance variable taken from another class to get the `variable` parameter's current values. You can check for more of them by [clicking here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#group-instances).
+Gets one of the <ins>special group instance variables</ins> to a new value. These group instance variables should contain another instance variable taken from another class to get the `variable` parameter's current values. You can check for more of them by [clicking here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#group-instances).
 
 Group Instance Variables (Reference):
 ```haxe
@@ -133,7 +133,7 @@ public var strumLineNotes:FlxTypedGroup<StrumNote>;
 
 # Property Methods & Instances
 ### callMethod(funcToRun:String, ?args:Array\<Dynamic\> = null)
-Calls the Playstates' instance methods.
+Calls the <ins>Playstates' instance methods</ins>.
 
 - `funcToRun` - The Playstates' instance method to call to.
 - `args` - An optional parameter, the instance method arguments to place, if it has any arguments.
@@ -146,7 +146,7 @@ end
 ```
 
 ### callMethodFromClass(className:String, funcToRun:String, ?args:Array\<Dynamic\> = null)
-Calls one of the classes' instance methods.
+Calls one of the <ins>classes' instance methods</ins>.
 
 It can also uses haxe libraries to call its own instance methods; Examples: `FlxG`, `FlxMath`, `FlxBasic`. Keep in mind that it should contain the library package; Example: `flixel.FlxG`. You can check each haxe libraries package by [clicking here](https://api.haxeflixel.com/flixel/FlxBasic.html).
 
