@@ -152,9 +152,9 @@ Restarts the song.
 - `skipTransition` - An optional parameter, Whether a fade transition plays when reseting the song; Default value: `false`.
 
 ### exitSong(?skipTransition:Bool = false)
-Exits the song to story mode or freeplay; Not to be confused with the `endSong()` function.
+Exits the song to story mode or freeplay; Not to be confised with the `endSong()` function.
 
-- `skipTransition` - An optional parameter, Whether a fade transition plays when exiting the song; Default value: `false`.
+- `skipTransition` - An optional parameter, Whether a fade transition plays when exitting the song; Default value: `false`.
 
 ### endSong()
 Ends the song.
@@ -163,7 +163,7 @@ Ends the song.
 
 # Color Functions
 ### getPixelColor(obj:String, x:Int, y:Int)
-Gets the hexadecimal color value of an object by pixel size. And returns it into a 32-bit decimal integer, if converted into a hexadecimal number it will formatted as: `FFFFFFFFAARRGGBB`.
+Gets the hexadecimal color value of an object by pixel size. And returns it into a 32-bit decimal interger, if converted into a hexadecimal number it will formated as: `FFFFFFFFAARRGGBB`.
 
 - `obj` - The object tag to get the color.
 - `x` - The x position value on the object tag's pixel.
@@ -190,12 +190,12 @@ Sets the <ins>health bar background-colors</ins> with a new color on each sides.
 ### setTimeBarColors(left:String, right:String)
 Sets the <ins>time bar background-colors</ins> with a new color on each sections.
 
-- `left` - The percentage bar to set the hexadecimal color.
+- `left` - The precentage bar to set the hexadecimal color.
 - `right` - The background-color to set the hexadecimal color.
 
 ***
 
-# Debugging Functions
+# Debuging Functions
 ### debugPrint(text:Dynamic = '', color:String = 'WHITE')
 Displays a debug text at the top-left corner of the screen, and disappears in a few seconds.
 
@@ -240,14 +240,19 @@ Gets the mod settings' element from a `json` file current values.
 - `saveTag` - The settings' `json` element tag to get the current value.
 - `modName` - An optional parameter, The local mod file that it will only get the `json` file; Default: `nil`. 
 
-### changePresence(details:String, state:Null\<String\>, ?smallImageKey:String, ?hasStartTimestamp:Bool, ?endTimestamp:Float)
+### changeDiscordPresence(details:String, state:Null\<String\>, ?smallImageKey:String, ?hasStartTimestamp:Bool, ?endTimestamp:Float)
 Changes your current [Discord RPC](https://raw.githubusercontent.com/Jxyme/simple-discord-rpc/main/screenshots/8zptsNqx.png) status.
 
-- `details` - The current details on what you're doing inside the game.
+- `details` - The current details on what your doing inside the game.
 - `state` - The description of the said detail.
 - `smallImageKey` - An optional parameter, The image key to display at the bottom-left corner.
 - `hasStartTimestamp` - An optional parameter, Whether your Discord RPC should have a time stamp or not.
 - `endTimestamp` - An optional parameter, How many decimal numbers to be shown.
+
+### changeDiscordClientID(?newID:String = null)
+Changes your current Discord Client ID.
+
+- `newID` - The new id for the discord client to inherit.
 
 ### getSongPosition()
 Returns the current song position in milliseconds; Shortcut to: `getPropertyFromClass('backend.Conductor', 'songPosition')`.
