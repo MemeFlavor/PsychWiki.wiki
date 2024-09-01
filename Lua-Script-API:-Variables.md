@@ -22,8 +22,6 @@
 - `songLength` - Returns the maximum song length displayed in milliseconds.
 - `songName` - Returns the current song name.
 - `songPath` - Returns the song's path.
-- `loadedSongName` - Returns the loaded song's name.
-- `loadedSongPath` - Returns the loaded song's path file folder.
 - `charPath` - Returns the song's chart path to the file.
 - `startedCountdown` - Checks if the countdown has already begun.
 - `curStage` - Returns the current stage of the song.
