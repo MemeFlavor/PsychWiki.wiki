@@ -347,9 +347,9 @@
 | `defaultPlayerStrumX2` 	| The default x-position of the player's up arrow. 	| `956` 	|
 | `defaultPlayerStrumX3` 	| The default x-position of the player's right arrow. 	| `1068` 	|
 | `defaultPlayerStrumY0` 	| The default y-position of the player's left arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultPlayerStrumY1` 	| The default y-position of the player's down arrow. 	| `50` (Upscroll); `570` Downscroll) 	|
+| `defaultPlayerStrumY1` 	| The default y-position of the player's down arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
 | `defaultPlayerStrumY2` 	| The default y-position of the player's up arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultPlayerStrumY3` 	| The default y-position of the player's right arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
+| `defaultPlayerStrumY3` 	| The default y-position of the opponent's right arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
@@ -371,13 +371,13 @@
 ## Opponent Strum Receptors
 | Variables 	| Description 	| Default Value 	|
 |---	|---	|---	|
-| `defaultOpponentStrumX0` 	| The default x-position of the opponent's left arrow. 	| `92` 	|
-| `defaultOpponentStrumX1` 	| The default x-position of the opponent's down arrow. 	| `204` 	|
-| `defaultOpponentStrumX2` 	| The default x-position of the opponent's up arrow. 	| `316` 	|
-| `defaultOpponentStrumX3` 	| The default x-position of the opponent's right arrow. 	| `428` 	|
-| `defaultOpponentStrumY0` 	| The default y-position of the opponent's left arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultOpponentStrumY1` 	| The default y-position of the opponent's down arrow. 	| `50` (Upscroll); `570` Downscroll) 	|
-| `defaultOpponentStrumY2` 	| The default y-position of the opponent's up arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
+| `defaultOpponentStrumX0` 	| The default x-position of the opponent's <br>left arrow. 	| `92` 	|
+| `defaultOpponentStrumX1` 	| The default x-position of the opponent's <br>down arrow. 	| `204` 	|
+| `defaultOpponentStrumX2` 	| The default x-position of the opponent's <br>up arrow. 	| `316` 	|
+| `defaultOpponentStrumX3` 	| The default x-position of the opponent's <br>right arrow. 	| `428` 	|
+| `defaultOpponentStrumY0` 	| The default y-position of the opponent's <br>left arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
+| `defaultOpponentStrumY1` 	| The default y-position of the opponent's <br>down arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
+| `defaultOpponentStrumY2` 	| The default y-position of the opponent's <br>up arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
 | `defaultOpponentStrumY3` 	| The default y-position of the opponent's right arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
