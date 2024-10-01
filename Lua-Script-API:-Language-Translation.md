@@ -2,7 +2,7 @@
 Languages are a system of communication that consists of speech, manual (signed), or written symbols. In version 1.0 pre-release of Psych Engine, it added the support for languages to make more accessible to people who don't natively speak English. It uses a language localization file or a `lang` file to translate words and phrases to different languages without doing it hard-coded.
 
 ## Setting up
-Initially make a `lang` file that is relative to: `assets/shared/data` or `mods/data`. You can name this file anything you want but I'd recommend using the language code format for organization. For instance: `en-US` for english in USA; `en-CA` for english in Cananda; and `es` for spanish. It's your choice if you want to use this format or not.
+Firstly make a `lang` file that is relative to: `assets/shared/data` or `mods/data`. You can name this file anything you want but I'd recommend using the language code format for organization. For instance: `en-US` for english in USA; `en-CA` for english in Cananda; and `es` for spanish. It's your choice if you want to use this format or not.
 
 
 ## Translating
