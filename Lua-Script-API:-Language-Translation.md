@@ -1,44 +1,54 @@
 # About
-Languages are a system of communication that consists of speech, manual (signed), or written symbols. In version `1.0` pre-release of Psych Engine, it added support for languages to make more accessible to people who don't speak English. It uses a `lang` file or a language localization file to translate words and phrases to different languages without doing it hard-coded.
+Languages are a system of communication that consists of speech, manual (signed), or written symbols. In version 1.0 pre-release of Psych Engine, it added the support for languages to make more accessible to people who don't natively speak English. It uses a language localization file or a `lang` file to translate words and phrases to different languages without doing it hard-coded.
 
 ## Setting up
-Firstly make a `lang` file that is relative to: `assets/shared/data` or `mods/data`. You can name this file anything you want but I'd recommend using the language code format for organization. For instance: `en-US` for english in USA; `en-CA` for english in Cananda; and `es` for spanish. Again it's your choice if you want to use this format or not.
+Initially make a `lang` file that is relative to: `assets/shared/data` or `mods/data`. You can name this file anything you want but I'd recommend using the language code format for organization. For instance: `en-US` for english in USA; `en-CA` for english in Cananda; and `es` for spanish. It's your choice if you want to use this format or not.
+
+
+## Translating
+The first line of the `lang` file is the title of the given language, let's say as an example the language is LOLCAT. So basically the title will be: `LOLCAT (US)`, bear in mind that the parenthesis is the country name abbreviated. If you want to override a pre-existing `lang` file it should have the same title name.
+
+Example:
+```lang
+LOLCAT (US)
+```
+
+Below the title is the main content of the `lang` file, containing a translatable keys which are special keys that translate word or phrases in a given language. The syntax for the translatable key starts with the title for the key to inherit followed by a colon character <kbd>:</kbd>, for example: `title_key:`. With the given word or phrase for the translatable key to inherit to, for example: `"BLASH BLAH BLAJ"`.
+
+Another thing you can do is insert values to the translatable key's content. It uses a translatable key index to insert any values, the index always starts at `1`. It should be always be inclosed with curly-braces <kbd>{}</kbd>. This useful if you want to use constantly updating values that change overtime for some reason. For examples: `"content {1} content {2}"`.
 
 > [!NOTE]
-> _If both or more language localization file has the same file name, for instance: `pt_BR`. The others will override the main language localization file, it doesn't require the entire list of key elements and title._
+> _If both or more `lang` files with the same file name exists currently. It will override it each-others translatable key's content that they contain. Mostly the `lang` files inside the `mods` folder that will override, The overriding depends on what mod priority level is in._
 
-Now that you're done setting up the language localization file. It's time for the next part which is translating every word and phrases. The first line of the file should include the title for the given language, let's say as an example the language is LOLCAT. So basically the title will be: `LOLCAT (US)`, bear in mind that the parenthesis is the country name shorten.
-
-Example:
+Syntaxes: (Reference)
 ```lang
-LOLCAT (US)
+title_key: "content"
 ```
-
-Lastly the content below the title should contain every key elements to translate. Basically they are elements on which text to translate, for instance: Pause Menus, Ratings, Achievements, and etc. There is already pre-existing list containing every key elements it can translate, just download this [`lang` file](https://cdn.discordapp.com/attachments/929801502829215745/1265069886632099972/en-US.lang?ex=66c272a4&is=66c12124&hm=fa2e9507bcc0bbb721fa0cf71aebe0cf93ff5b87200a852731795b479ba4f036&).
-
-So simply copy and paste it, remove the key elements' text content, and replace it with the language you'll translate in. If you'd notice a number index surrounded by curly-braces <kbd>{}</kbd>. This is were missing values will be inserted in each index from the `values` argument derived at the `getPhrase()` in source-code or the `getTranslationPhrase()` function.
-
-You can also add your own custom key elements to translate texts locally in a mod. You can also use indexes for inserting values if you're feeling a bit spicy on it.
+```lang
+title_key: "content {1} content {2}"
+```
 
 Example:
 ```lang
 LOLCAT (US)
 
-// Gameplay
-score_text: "SKOR: {1} | MISEZ: {2} | RATEEZ: {3}"
-score_text_instakill: "SKOR: {1} | RATEEZ: {2}"
-botplay: "CHEATIN MODE"
+// Custom Stuff
+timer_text: "TIM LEFT"
+timer_format_text: "MINIT: {1} - SECOND: {2} - MILLISECONDZ: {3}"
 ```
+
+There are some pre-existing translatable keys are hard-coded in Psych Engine to modify the text and sprite images of the Pause Menus, Ratings, Achievements, and so on. I won't be listing every translatable keys, but there is a `lang` file template you can download, just click [here](https://cdn.discordapp.com/attachments/929801502829215745/1265069886632099972/en-US.lang?ex=66c272a4&is=66c12124&hm=fa2e9507bcc0bbb721fa0cf71aebe0cf93ff5b87200a852731795b479ba4f036&).
+
 
 ***
 
-# Language Functions
+# Language Translation Functions
 ### getFileTranslation(key:String)
-Gets the key element from a language localization file or a `lang` file. If the key element isn't present inside the language localization file. It will return the receive `key` argument it recieves.
+Gets a translatable key's phrase from a language localization file, `lang` file. If the translatable key is isn't present inside the file, it returns the `key` argument given to the function.
 
-- `key` - The key element from the language localization file.
+- `key` - The translatable key to get from the given language localization file.
 
-Example:
+Examples:
 ```lang
 LOLCAT (US)
 
@@ -54,13 +64,13 @@ end
 ```
 
 ### getTranslationPhrase(key:String, ?defaultPhrase:String, ?values:Array<Dynamic> = null)
-Gets the key element from a language localization file or a `lang` file. If the key element isn't present inside the language localization file. It will return from the `defaultPhrase` argument, if the argument is present.
+Gets a translatable key's phrase from a language localization file, `lang` file. It includes a default phrase, if there is non-existing translatable key. Along with a translatable key index for inserting content for updating values.
 
-- `key` - The key element from the language localization file.
-- `defaultPhrase` - An optional parameter, The default word or phrase if the `key` argument value isn't present.
-- `values` - An optional parameter, The amount of values to each insert from a index. This depends if key element's content has an index present or not.
+- `key` - The translatable key to get from the given language localization file.
+- `defaultPhrase` - An optional parameter, The default phrase to inherit if there is non-existing translatable key.
+- `values` - An optional parameter, The values to insert in each translatable key index; follows a numerical order.
 
-Example:
+Examples:
 ```lang
 LOLCAT (US)
 
