@@ -1,43 +1,48 @@
 # About
-Languages are a system of communication that consists of speech, manual (signed), or written symbols. In version 1.0 pre-release of Psych Engine, it added the support for languages to make more accessible to people who don't natively speak English. It uses a language localization file or a `lang` file to translate words and phrases to different languages without doing it hard-coded.
+Languages are a system of communication that consists of speech, manual (signed), or written symbols. In version 1.0 pre-release of Psych Engine, it added the support for languages to make more accessible to people who don't natively speak English. It uses a language localization file or a `lang` file to translate words and phrases to different languages. Like the text's content or the sprite's image, without doing it hard-coded.
 
 ## Setting up
-Firstly make a `lang` file that is relative to: `assets/shared/data` or `mods/data`. You can name this file anything you want but I'd recommend using the language code format for organization. For instance: `en-US` for english in USA; `en-CA` for english in Cananda; and `es` for spanish. It's your choice if you want to use this format or not.
+Firstly make a `lang` file that is relative to: `assets/shared/data` or `mods/data` folders. You can name this file anything you want but I'd recommend using the language code format. For organization and easily use a pre-existing `lang` file. As an example: `en-US` for english in USA; `en-CA` for english in Cananda; and `es` for spanish. You can see the list of language code for each [countries](http://www.lingoes.net/en/translator/langcode.htm).
 
+Path (Reference):
+```txt
+mods
+└─my_mods
+  └─data
+    ├─en-US.lang
+    ├─en-CA.lang
+    └─es.lang
+```
 
 ## Translating
-The first line of the `lang` file is the title of the given language, let's say as an example the language is LOLCAT. So basically the title will be: `LOLCAT (US)`, bear in mind that the parenthesis is the country name abbreviated. If you want to override a pre-existing `lang` file it should have the same title name.
+The contents within a `lang` file should include the given title of the language. And a list of translatable keys for translating specific words or phrases.
+
+### Title
+The first line of the `lang` file is the title of the given language. Which is the name of the language with the specified country to associate with. If the language is used by that country, for instance: `English (US)` and `English (UK)`. 
+
+This is important becuase the title will be displayed on the Language options to be selected. If the titles from different `lang` files are the same, assuming no typos. Both will merged their contents and overrides any translatable keys, if both exist in the content and depending on the mods priority.
 
 Example:
 ```lang
 LOLCAT (US)
 ```
 
-Below the title is the main content of the `lang` file, containing a translatable keys which are special keys that translate word or phrases in a given language. The syntax for the translatable key starts with the title for the key to inherit followed by a colon character <kbd>:</kbd>, for example: `title_key:`. With the given word or phrase for the translatable key to inherit to, for example: `"BLASH BLAH BLAJ"`.
+### Translatable Keys
+Translatable keys are special keys for that translate word or phrases in a given language. Very useful for translating the text's content and the sprite's image path. The syntax for this includes the key, obviously; the name of it can have any characters you want to have; Example: `options:` `stupid_text:`, `images/warning:`, etc. 
 
-Another thing you can do is insert values to the translatable key's content. It uses a translatable key index to insert any values, the index always starts at `1`. It should be always be inclosed with curly-braces <kbd>{}</kbd>. This useful if you want to use constantly updating values that change overtime for some reason. For examples: `"content {1} content {2}"`.
+With the key's content given word or phrase attached to inherit. The contents of it must be always inclosed with double-bracket characters <kbd>""</kbd>; Example: `"Cuadrado"`, `"ボール"`, `"Bobo"`, etc. You can also insert any values to the key's content, for any updating values. It uses a translatable key index to insert any values, the index must be inclosed with curly-braces <kbd>{}</kbd>; Its starting value is always starts at `1`. For example: `Pontos: {1} | Erros: {2} | Avaliação: {3}`.
 
-> [!NOTE]
-> _If both or more `lang` files with the same file name exists currently. It will override it each-others translatable key's content that they contain. Mostly the `lang` files inside the `mods` folder that will override, The overriding depends on what mod priority level is in._
-
-Syntaxes: (Reference)
-```lang
-title_key: "content"
-```
-```lang
-title_key: "content {1} content {2}"
-```
-
-Example:
+Examples:
 ```lang
 LOLCAT (US)
 
 // Custom Stuff
 timer_text: "TIM LEFT"
-timer_format_text: "MINIT: {1} - SECOND: {2} - MILLISECONDZ: {3}"
+timer_format_text: "MINIT: {1} - SECUND: {2} - MILLISECONDZ: {3}"
 ```
 
-There are some pre-existing translatable keys are hard-coded in Psych Engine to modify the text and sprite images of the Pause Menus, Ratings, Achievements, and so on. I won't be listing every translatable keys, but there is a `lang` file template you can download, just click [here](https://cdn.discordapp.com/attachments/929801502829215745/1265069886632099972/en-US.lang?ex=66c272a4&is=66c12124&hm=fa2e9507bcc0bbb721fa0cf71aebe0cf93ff5b87200a852731795b479ba4f036&).
+> [!IMPORTANT]
+> There are pre-existing translatable keys that Psych Engine hard-coded to modify existing text content and sprite image paths. Such as the Main menu buttons, HUD, Ratings, Achievements, and so on, I won't be listing every translatable keys that are presen. But there is a `lang` file template you can download, just click [here](https://cdn.discordapp.com/attachments/929801502829215745/1265069886632099972/en-US.lang?ex=66c272a4&is=66c12124&hm=fa2e9507bcc0bbb721fa0cf71aebe0cf93ff5b87200a852731795b479ba4f036&).
 
 
 ***
