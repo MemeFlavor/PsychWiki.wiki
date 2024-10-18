@@ -1,325 +1,47 @@
-# Start/End Callbacks
-### onCreate()
-Triggered <ins>every time the script is started</ins>, can be used for creating objects, precaching, property setters/getters; <ins>Some variables</ins> aren't created yet depending on when it is started.
+# About
+Before getting into it, a bit of context about this. An event is an action or occurrence that signify either a user events, such as pressing buttons or pausing, or a system events, such as spawning notes or the camera moving. When a specific event occurs the corresponding callback will be executed from that event.
 
-### onCreatePost()
-Triggered at the <ins>post/after start of the script</ins>. The <ins>HUD elements and characters</ins> are created here; Will only be triggered once.
-
-### onDestroy()
-Triggered when the <ins>script has been closed</ins>.
-
-***
-
-# Gameplay Callbacks
-### onStepHit()
-Triggered at default <ins>16 times per section</ins>. I'd recommended to use the `curStep` variable here, since it will be called every beat.
-
-### onBeatHit()
-Triggered at default <ins>4 times per section</ins>. I'd recommended to use the `curBeat` variable here, since it will be called every beat.
-
-### onSectionHit()
-Triggered at max <ins>1 time per section</ins>. I'd recommended to use the `curSection` variable here, since it will be called every beat.
-
-### onRecalculateRating()
-Triggered <ins>before the calculation</ins> of the rating. Recommended to use `setRatingPercent()` function for the accuracy percent on the calculation, and the `setRatingName()` function for your epic rating names.
+Callbacks are special event handler functions that are dealt for specific events design for it. It uses a regular function syntax for its callbacks. Instead of being designed to be stored as data and be execute by another function, from an event listener function. This is were you'll put the designated code for a specific event. Some functions and variables are only have their functionality exclusive to callbacks. For instance updated values for variables and some functions like the `getProperty()` function.
 
 > [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for the rating to be recalculated._
+> _Some event callbacks have different parameters included in HScript compared to Lua. Some parameters are just added to only HScript and some pre-existing parameters have been removed entirely. If you want to check the list, just [click here](https://github.com/Meme1079/PsychWiki/wiki/Sub-Aritcles-Event-Callbacks:-Unique-Haxe-Parameters)._
 
-### onMoveCamera(focus)
-Triggered when the <ins>camera focuses on a character</ins>; Can either be `boyfriend`, `dad` or `gf`.
+Examples:
+```lua
+function onCreate()
+     -- starts on create
+end
 
-- `focus` - The character to check for.
+function onUpdate(elapsed)
+     -- update every frame
+end
+```
+```haxe
+function onCreate() {
+     // starts on create
+}
+
+function onUpdate(elapsed:Float) {
+     // update every frame
+}
+```
+
+## Disabling Callbacks
+> *For more information; Main article:* [Disabling Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Sub-Aritcles-Event-Callbacks:-Disabling-Callbacks)
+
+Callbacks have the ability to be disabled completely, this is done by returning `Function_Stop` variable inside the said callback. This is useful for making your own custom functionality for that callback or disabling the callback altogether. But this is only applied to specific callbacks that have this ability.
 
 Example:
 ```lua
-function onMoveCamera(focus)
-	if focus == 'boyfriend' then
-		-- called when the section has Must Hit Section enabled; Aka when the camera focuses to boyfriend.
-	elseif focus == 'dad' then
-		-- called when the section does not have Must Hit Section enabled; Aka when the camera focuses to dad.
-	elseif focus == 'gf' then
-		-- called when the section has GF Section enabled; Aka when the camera focuses to gf.
-	end
+function onGameOver()
+     return Function_Stop
 end
 ```
 
-## Updates
-### onUpdate(elapsed)
-Triggered <ins>before every frame</ins> in the game.
+## Dynamic Callbacks
+> *For more information; Main article:* [Dynamic Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Sub-Aritcles-Event-Callbacks:-Dynamic-Callbacks)
 
-- `elapsed` - Every frame display in milliseconds; Shortcut to `getPropertyFromClass('flixel.FlxG', 'elapsed')`.
-
-### onUpdatePost(elapsed)
-Triggered <ins>every frame</ins> in the game. The HUD elements are updated here.
-
-- `elapsed` - Every frame display in milliseconds; Shortcut to `getPropertyFromClass('flixel.FlxG', 'elapsed')`.
-
-### onUpdateScore(miss)
-Triggered <ins>after</ins> the `scoreTxt` text updates.
-
-- `miss` - Checks if the player missed a note; Returns a `boolean`.
-
-### preUpdateScore(miss)
-Triggered <ins>before</ins> the `scoreTxt` text updates.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for `scoreTxt` variable to update and for `onUpdateScore()` to be called._
-
-- `miss` - Checks if the player missed a note; Returns a `boolean`.
-
-## Songs
-### onSongStart()
-Triggered at the <ins>beginning of the song</ins> or at the <ins>completion of the countdown</ins>.
-
-### onEndSong()
-Triggered at the <ins>end of the song</ins>, will be <ins>delayed if an achievement is unlocked</ins>; Not to be confused with `onDestroy()`.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for the song to end._
-
-***
-
-# Countdown Callbacks
-### onStartCountdown()
-Triggered at the <ins>start of the countdown</ins>; Not to be confused with `onCountdownStarted()`.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for the countdown to start and for `onCountdownStarted()` to be called._
-
-### onCountdownStarted()
-Triggered at the <ins>post/after start of the countdown</ins>; the <ins>note strums</ins> are created here.
-
-### onCountdownTick(counter)
-Triggered every <ins>countdown tick</ins>.
-
-- `counter` - The current countdown tick; Goes from `0` to `4`.
-
-Example:
-```lua
-function onCountdownTick(counter)
-     local counterArray = {'Three', 'Two', 'One', 'Go!', 'The song starts here'}
-     debugPrint('Counter Num: '..counter..' | '..counterArray[counter + 1]) 
-end
-```
-
-Will print:
-```terminal
-Counter Num: 0 | Three
-Counter Num: 1 | Two
-Counter Num: 2 | One
-Counter Num: 3 | Go!
-Counter Num: 4 | The song starts here
-```
-
-<details><summary><b>Haxe Exclusive:</b></summary>
-<p> 
-
-- `tick` - The current countdown tick in words; Goes from `THREE` to `START`.
-- `counter` - The current countdown tick; Goes from `0` to `4`.
-
-Example:
-```lua
-function onCountdownTick(counter)
-     local counterArray = {'Three', 'Two', 'One', 'Go!', 'The song starts here'}
-     debugPrint('Counter Num: '..counter..' | '..counterArray[counter + 1]) 
-end
-```
-
-Will print:
-```terminal
-Counter Num: 0 | Three
-Counter Num: 1 | Two
-Counter Num: 2 | One
-Counter Num: 3 | Go!
-Counter Num: 4 | The song starts here
-```
-
-</p>
-</details>
-
-***
-
-# Event Hook Callbacks
-### onEvent(eventName, value1, value2, strumTime)
-Triggered if <ins> an event note plays</ins>; Can be used to create an event.
-
-- `eventName` - The name of the event to be used.
-- `value1` - The first value of the event.
-- `value2` - the second value of the event.
-- `strumTime` - The strum time where the event was executed.
-
-### onEventPushed(name, value1, value2, strumTime)
-Triggered for <ins>every event note</ins>, it's recommended to precache assets.
-
-- `eventName` - The name of the event to be used.
-- `value1` - The first value of the event.
-- `value2` - the second value of the event.
-- `strumTime` - The strum time where the event was executed.
-
-### eventEarlyTrigger(eventName, value1, value2, strumTime)
-Makes the <ins>event trigger earlier</ins>. Use the `return` statement with the specified offset <ins>number in milliseconds</ins>.
-
-- `eventName` - The name of the event to be used.
-- `value1` - The first value of the event.
-- `value2` - the second value of the event.
-- `strumTime` - The strum time where the event was executed.
-
-Example:
-```lua
-function eventEarlyTrigger(eventName)
-     if eventName == 'Your event' then
-          return 1000; -- will return 1 second earlier
-     end
-end
-```
-
-***
-
-# Dialogue Callbacks
-### onNextDialogue(dialogueCount)
-Triggered if the player <ins>moves on to the next dialogue line</ins>.
-
-- `dialogueCount` - The next dialogue line to check for; Starts at `0`, but won't actually get called until the next dialogue line.
-
-### onSkipDialogue(dialogueCount)
-Triggered if the <ins>current dialogue line is skipped mid text</ins>.
-
-- `dialogueCount` - The current dialogue line to check for; Starts at `0`.
-
-***
-
-# Substate Callbacks
-### onPause()
-Triggered if the game is <ins>paused from playing</ins>.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for the pause menu to open._
-
-### onResume()
-Triggered if the game is <ins>resumed from pausing</ins>.
-
-### onGameOver()
-Triggered if the <ins>player dies from skill issues</ins>.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for the player to be able to die._
-
-### onGameOverStart()
-Triggered at the <ins>start of the game-over screen</ins>.
-
-### onGameOverConfirm(retry)
-Triggered if the <ins>player confirmed the retry</ins> or go back to the menu.
-
-- `retry` - Checks if the player pressed the retry button; Returns a `boolean`.
-
-***
-
-# Pressing Callbacks
-## Notes
-> [!Warning] 
-> _For Note related callbacks, the parameters on HScript are replaced with just the Note itself; Example: `note.noteType`_.
-
-### goodNoteHit(membersIndex, noteData, noteType, isSustainNote)
-Triggered if the <ins>player hits a note</ins>.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback, but it is currently only used to prevent the HScript version from getting called; Lua version must NOT be returning `Function_Stop` for the HScript version to get called._
-
-- `membersIndex` - The note member id.
-- `noteData` - The direction of the notes; Values: `0,1,2,3`.
-- `noteType` - The note type to check.
-- `isSustainNote` - Checks if the note is a sustain note; Returns a `boolean`.
-
-### goodNoteHitPre(membersIndex, noteData, noteType, isSustainNote)
-Triggered <ins>before the good note hit calculations</ins>; Has the same parameters as `goodNoteHit`.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback, but it is currently only used to prevent the HScript version from getting called; Lua version must NOT be returning `Function_Stop` for the HScript version to get called._
-
-### opponentNoteHit(membersIndex, noteData, noteType, isSustainNote)
-Triggered if the <ins>opponent hits a note</ins>; Has the same parameters as `goodNoteHit`.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback, but it is currently only used to prevent the HScript version from getting called; Lua version must NOT be returning `Function_Stop` for the HScript version to get called._
-
-### opponentNoteHitPre(membersIndex, noteData, noteType, isSustainNote)
-Triggered <ins>before the opponent note hit calculations</ins>; Has the same parameters as `goodNoteHit`. 
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback, but it is currently only used to prevent the HScript version from getting called; Lua version must NOT be returning `Function_Stop` for the HScript version to get called._
-
-### onSpawnNote(membersIndex, noteData, noteType, isSustainNote, strumTime)
-Triggered if a <ins>note is spawned</ins>.
-
-### noteMiss(membersIndex, noteData, noteType, isSustainNote)
-Triggered if the <ins>player misses a note</ins>; Has the same parameters as `goodNoteHit`.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback, but it is currently only used to prevent the HScript version from getting called; Lua version must NOT be returning `Function_Stop` for the HScript version to get called._
-
-### noteMissPress(noteData)
-Triggered if the <ins>player presses while a note isn't present</ins>. This will only activate when <ins>`Ghost Tapping` is disabled</ins>.
-
-- `noteData` - The direction in each strum note; Values: `0,1,2,3` into `left, down, up, right`.
-
-## Keys
-### onKeyPress(key)
-Triggered if the player presses <ins>one of the note control buttons</ins>.
-
-- `key` - The direction in each strum note; Values: `0,1,2,3` into `left, down, up, right`.
-
-### onKeyPressPre(key)
-Triggered <ins>before the key press calculations</ins>.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for the input system to work and for `onKeyPress()` and `onGhostTap()` to be called; Would not recommend using `Function_Stop` on this unless you plan on making your own input system._
-
-- `key` - The direction in each strum note; Values: `0,1,2,3` into `left, down, up, right`.
-
-### onKeyRelease(key)
-Triggered if the player releases <ins>one of the note control buttons</ins>.
-
-- `key` - The note direction in each strum of the note; Values: `0,1,2,3` into `left, down, up, right`.
-
-### onKeyReleasePre(key)
-Triggered <ins>before the key release calculations</ins>.
-
-> [!NOTE]
-> _`Function_Stop` is able to be used on this callback; Must NOT be returning `Function_Stop` for the strum animations to play and for `onKeyRelease()` to be called._
-
-- `key` - The note direction in each strum of the note; Values: `0,1,2,3` into `left, down, up, right`.
-
-### onGhostTap(key)
-Triggered if the note control buttons are <ins>pressed while a note isn't present</ins>; Not to be confused with `noteMissPress()`.
-
-- `key` - The note direction in each strum of the note; Values: `0,1,2,3` into `left, down, up, right`.
-
-***
-
-# Complete Callbacks
-### onTimerCompleted(tag, loops, loopsLeft)
-Triggered when a <ins>timer is finished</ins>; Not to be confused with `onTweenCompleted()` function, just in case to add this lol.
-
-- `tag` - The timer tag to be used.
-- `loops` - Checks how many loops it will have done when it ends completely.
-- `loopsLeft` - Checks how many loops remaining on the timer.
-
-### onTweenCompleted(tag, vars)
-Triggered when a <ins>tween is finished</ins>.
-
-- `tag` - The tween tag to be used.
-- `vars` - The vars that was in the tween to be used; Only gets called on `startTween()` and `doTween()` functions.
-
-### onSoundFinished(tag)
-Triggered when a <ins>sound is finished</ins>.
-
-- `tag` - The sound tag to be used.
-
-***
-
-# Dynamic Functions
-Dynamic functions/callbacks are able to <ins>be overridden</ins> on HScript or `runHaxeCode()`, meaning you can change how the functions work. 
+Dynamic callbacks are only exclusive to HScript or the `runHaxeCode()` function. It has the ability to override the original functionality by reassigning it with new function content and with the given parameters, if included.
 
 Example:
 ```haxe
@@ -327,32 +49,277 @@ function onCreatePost() {
      game.updateIconsPosition = function() {
           game.iconP1.x = 314;
           game.iconP2.x = 114;
-          // Instead of updating the positions depending on the health
-          // The icons will now update on these positions and stay static
-          // You can even make the function empty if you don't want it to do anything
      }
 }
 ```
 
-List of Dynamic functions/callbacks currently available:
-- From `PlayState.hx`:
-     - `updateIconsPosition()`
-     - `updateIconsScale(elapsed)`
-     - `updateScore(miss)`
-     - `fullComboFunction()`
-- From `FPSCounter.hx`:
-     - `updateText()` _(Accessed by using `Main.fpsVar.updateText`)_
-- From `Discord.hx`:
-     - `shutdown()` _(Static function)_
+***
+
+# Event Callbacks
+## Initiate Callbacks
+### onCreate()
+<ins>Triggered when the script has initiated/started</ins>, this is only triggered once. This is only used for c<ins>reating objects, precaching, or setting and getting properties</ins>.
+
+### onCreatePost()
+Triggered <ins>post initiation/start of the script</ins>, this is only triggered once. This is only for manipulating its HUD elements, especially for the <ins>notes or splash properties</ins>.
+
+### onDestroy()
+<ins>Triggered when the script has been destroyed</ins>, in other words the script has stop executing.
+
+### onSongStart()
+Triggered when the <ins>song starts</ins>, after the countdown has ended.
+
+### onEndSong()
+Triggered when the <ins>song ends</ins>, after the song's timer has completed.
+
+## Gameplay Callbacks
+### onStepHit()
+Triggered <ins>every step, `16` beat per section of the song</ins>; this only executes after the countdown. Both the `curStep` and `curDecStep` variables must be recommended to be used here, since they were both specifically designed for this purpose.
+
+### onBeatHit()
+Triggered <ins>every beat, `4` beat per section of the song</ins>; this only executes after the countdown. Both the `curBeat` and `curDecBeat` variables must be recommended to be used here, since they were both specifically designed for this purpose.
+
+### onSectionHit()
+Triggered <ins>every `1` beat per section of the song</ins>; this only executes after the countdown. The `curSection` variable must be recommended to be used here, since it was specifically designed for this purpose.
+
+### onMoveCamera(focus:String)
+Triggered when the <ins>camera moves to focus on a specific character</ins>. It could either focus on the player, opponent, or girlfriend.
+
+Example:
+```lua
+function onMoveCamera(focus)
+     if focus == 'boyfriend' then -- called if the section is a "Must Hit Section"
+          -- insert code
+     elseif focus == 'dad' then   -- called if the section is NOT a "Must Hit Section"
+          -- insert code
+     elseif focus == 'gf' then    -- called if the section is a "GF Section"
+          -- insert her
+     end
+end
+```
+
+## Gameplay & Score Update Callbacks
+### onUpdate(elapsed:Float)
+<ins>Triggered every current frame of the game</ins>, used for updating values from variables.
+
+- `elapsed` - Every current frame display in milliseconds; Shortcut to `getPropertyFromClass('flixel.FlxG', 'elapsed')`.
+
+### onUpdatePost(elapsed:Float)
+Triggered <ins>after every current frame of the game</ins>, used for updating values from variables. This only for manipulating its HUD elements, especially for the notes or splashes properties.
+
+- `elapsed` - Every current frame display in milliseconds; Shortcut to `getPropertyFromClass('flixel.FlxG', 'elapsed')`.
+
+### onUpdateScore(miss:Bool)
+Triggered <ins>before every score update, from hitting or missing notes</ins>. This is only recommended to be used for <ins>manipulating the score's current text content</ins> either by setting or getting.
+
+- `miss` - Whether the player misses or not, returns `true` if missed.
+
+Example:
+> An example of a custom score text.
+```lua
+local function round(num, decimals)
+     return math.floor(num * 10^(decimals or 0)) / 10^(decimals or 0)
+end
+
+function onCreatePost()      -- Initial start
+     setProperty('scoreTxt.text', 'Taxes: 0 • Ratios: 0 • Knuckles: ?')
+end
+
+function onUpdateScore(miss) -- Changes when the score updates
+     local newScore    = 'Taxes: '..score..' • '
+     local newMiss     = 'Ratios: '..misses..' • '
+     local newAccuracy = 'Knuckles: '..ratingName..' ('..round(rating, 2)..'%)'..' - '..ratingFC
+     setProperty('scoreTxt.text', newScore..newMiss..newAccuracy)
+end
+```
+
+### preUpdateScore(miss:Bool)
+Triggered every score update, from hitting or missing notes. This is only recommended to be used for manipulating the score's rating percent, name, and combo names from their derived functions, from: `setRatingPercent()`, `setRatingName()`, `setRatingFC()` functions.
+
+- `miss` - Whether the player misses or not, returns `true` if missed.
+
+Example:
+> Changes the current score's ratings to: `Wario Wah (3.14%) - PP`, statically.
+```lua
+function preUpdateScore(miss)
+     setRatingPercent(math.pi / 100)
+     setRatingName('Wario Wah')
+     setRatingFC('PP')
+end
+```
+
+### onRecalculateRating()
+Triggered <ins>before the calculation of the rating data</ins>.
+
+## Countdown Callbacks
+### onStartCountdown()
+Triggered <ins>before the countdown has even started</ins>, this is only triggered once. This is recommended to be used for <ins>playing dialogues, vidoes, and other cutscene related stuff</ins>.
+
+### onCountdownStarted()
+<ins>Triggered when the countdown has already been started</ins>, this is only triggered once. Some stuff has been updated like the <ins>note's strumlines will update to their new positions</ins>.
+
+Example:
+> Swaps the player and opponent positions opposite to each-other.
+```lua
+local playerStrumLines   = {732, 844, 956, 1068}
+local opponentStrumLines = {92, 204, 316, 428}
+function onCountdownStarted()
+     for ind = 0,3 do            -- stupid for loop
+          local newInd = ind + 1 -- because lua uses 1-index for its table
+          setPropertyFromGroup('playerStrums', ind, 'x', opponentStrumLines[newInd])
+          setPropertyFromGroup('opponentStrums', ind, 'x', playerStrumLines[newInd])
+     end
+end
+```
+
+### onCountdownTick(counter:Int)
+Triggered in <ins>every countdown counter tick until it ended</ins>.
+
+- `counter` - The current countdown counter tick; Goes from `0` to `4`.
+
+Example:
+```lua
+local countdownContent = {'Three', 'Two', 'One', 'Go!', 'The song starts here'}
+function onCountdownStarted(counter)
+     debugPrint('Counter Tick: '..counter..' = '..countdownContent[counter + 1])
+     --> Counter Tick: 0 = Three
+     --> Counter Tick: 1 = Two
+     --> Counter Tick: 2 = One
+     --> Counter Tick: 3 = Go!
+     --> Counter Tick: 4 = The song starts here
+end
+```
+
+## Dialogue Callbacks
+### onNextDialogue(dialogueCount:Int)
+Triggered when the <ins>next dialogue line starts</ins>.
+
+- `dialogueCount` - The current dialogue line; Starts at `1`.
+
+### onSkipDialogue(dialogueCount:Int)
+Triggered when <ins>skipping a dialogue that was still being typed/loaded</ins>.
+
+- `dialogueCount` - The current dialogue line; Starts at `1`.
+
+## Note Callbacks
+> [!NOTE]
+> _The parameters for each callback in this section are listed here. Due to stupid, repetitive copy and paste in each callback description. They all work the same as usual in each callback, If you want to know which parameters are included or not, look at each callbacks title, idiot._
+
+- `membersIndex` - The current note member ID index.
+- `noteData` - The current direction index of the note; Goes from: `0` to `3`, basically left, down, up and right.
+- `noteType` - The current note-type of the note.
+- `isSustainNote` - Whether the notes are sustain (long notes) or not.
+- `strumTime` - The strum time of the notes appearing in game.
+
+### onSpawnNote(membersIndex:Int, noteData:Int, noteType:String, isSustainNote:Float, strumTime:Float)
+Triggered on <ins>every note that has currently spawned</ins>.
+
+### goodNoteHit(membersIndex:Int, noteData:Int, noteType:String, isSustainNote:Float)
+Triggered on <ins>each **note hit** from the **player**</ins>.
+
+### goodNoteHitPre(membersIndex:Int, noteData:Int, noteType:String, isSustainNote:Float)
+Triggered <ins>**before note hit** calculations from the **player**</ins>.
+
+### opponentNoteHit(membersIndex:Int, noteData:Int, noteType:String, isSustainNote:Float)
+Triggered on <ins>each **note hit** from the **opponent**</ins>.
+
+### opponentNoteHitPre(membersIndex:Int, noteData:Int, noteType:String, isSustainNote:Float)
+Triggered <ins>**before note hit** calculations from the **opponent**</ins>.
+
+### noteMiss(membersIndex:Int, noteData:Int, noteType:String, isSustainNote:Float)
+Triggered on <ins>each **note miss** from the **player**</ins>.
+
+### noteMissPress(noteData:Int)
+Triggered on <ins>each **misspress** from the **player**, while no note isn't present</ins>. This will be disabled if the "Ghost Tapping" option is enabled.
+
+## Key Pressing Callbacks
+> [!NOTE]
+> _The parameters for each callback in this section are listed here. Due to stupid, repetitive copy and paste in each callback description. They all work the same as usual in each callback, If you want to know which parameters are included or not, look at each callbacks title, idiot._
+
+- `key` - The key associate for each note direction index; Goes from: `0` to `3`, basically left, down, up and right. 
+
+### onKeyPress(key:Int)
+Triggered if the <ins>player **presses** their own key</ins> associate for each note strum.
+
+### onKeyPressPre(key:Int)
+Triggered <ins>**before any calculation** when the player **presses** their own key</ins> associate for each note strum.
+
+### onKeyRelease(key:Int)
+Triggered if the <ins>player **releases** their own key</ins> associate for each note strum.
+
+### onKeyReleasePre(key:Int)
+Triggered <ins>**before any calculation** when the player **releases** their own key</ins> associate for each note strum.
+
+### onGhostTap(key:Int)
+Triggered if the <ins>player did a ghost tap for each note strum</ins>.
+
+## Event Hook Callbacks
+> [!NOTE]
+> _The parameters for each callback in this section are listed here. Due to stupid, repetitive copy and paste in each callback description. They all work the same as usual in each callback, If you want to know which parameters are included or not, look at each callbacks title, idiot._
+
+- `eventName` - The current event name that was executed currently.
+- `value1` - The current first value inherited by the event.
+- `value2` - The current second value inherited by the event.
+- `strumTime` - The strum time of the notes appearing in game.
+
+### onEvent(eventName:String, value1:String, value2:String, strumTime:Float)
+Triggered on <ins>each event note that is currently executed</ins> or from the `triggerEvent()` function. This is where <ins>you'll put each custom event code functionality</ins>.
+
+### onEventPushed(eventName:String, value1:String, value2:String, strumTime:Float)
+Triggered only once when the game's event note loads; <ins>every event note inside the chart</ins>. This only used for <ins>precaching events that use certain assets like image, sound, etc</ins>.
+
+### eventEarlyTrigger(eventName:String)
+Triggered the <ins>event note much more earlier by offsetting it by milliseconds</ins>. It must be returning the <ins>specified number in milliseconds on each event name</ins>.
+
+Example:
+> The event "Hey!" will be triggered earlier by `1` second.
+```lua
+function eventEarlyTrigger(eventName)
+     if eventName == 'Hey!' then
+          return 1000
+     end
+end
+```
+
+## Substates & Gameover Substate Callbacks
+### onPause()
+Triggered if the <ins>game is currently paused</ins>.
+
+### onResume()
+Triggered if the <ins>game resumed from being paused</ins>.
+
+### onGameOver()
+Triggered <ins>before the game has started a game-over screen</ins>, this is only triggered once. Basically in other words—the health has no health left causing a game-over screen to appear immediately.
+
+### onGameOverStart()
+Triggered <ins>when the game-over screen has been started</ins>, this is only triggered once. Some stuff has been updated, <ins>the game-over character has been loaded and the game-over music is playing</ins>.
+
+### onGameOverConfirm(retry:Bool)
+Triggered when the <ins>player confirmed a retry</ins> or exited to the menu.
+
+- `retry` - Whether the player confirmed a retry in the game-over screen or not.
+
+## Complete Hook Callbacks
+### onTimerCompleted(tag:String, loops:Int, loopsLeft:Int)
+Triggered <ins>when the **timer**</ins> from the `runTimer()` function has completed its timer.
+
+- `tag` - The current timer tag name that has finished executed currently.
+- `loops` - The current loops that the timer inherited.
+- `loopsLeft` - How many number of loops left does the timer has.
+
+### onTweenCompleted(tag:String, vars:String)
+Triggered <ins>when the **tween**</ins> from any tween functions has completed its timer.
+
+- `tag` - The current tween tag name that has finished executed currently.
+- `vars` - The object of the tag that it inherited.
+
+### onSoundFinished(tag:String)
+Triggered <ins>when the **sound**</ins> has completed its timer.
+
+- `tag` - The current sound tag name that has finished executed currently.
 
 ***
 
-# Deprecated Callbacks
-> [!CAUTION]
-> Both of these functions were added in `0.7.2`, but later removed in `0.7.3`.
-
-### goodNoteHitPost(membersIndex, noteData, noteType, isSustainNote)
-In `0.7.2`, this is triggered AFTER `goodNoteHit()` and `goodNoteHit()` gets called before the good note hit calculations; Has the same parameters as `goodNoteHit()` callback.
-
-### opponentNoteHitPost(membersIndex, noteData, noteType, isSustainNote)
-In `0.7.2`, this is triggered AFTER `opponentNoteHit()` and `opponentNoteHit()` gets called before the opponent note hit calculations; Has the same parameters as `opponentNoteHit()` callback.
+# See also
+- [Deprecated Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Sub-Aritcles-Event-Callbacks:-Deprecated-Callbacks)
+- [Unique Haxe Parameter](https://github.com/Meme1079/PsychWiki/wiki/Sub-Aritcles-Event-Callbacks:-Unique-Haxe-Parameters)
