@@ -1,4 +1,3 @@
-
 ## Lua Coding Docs
 - [Basics of Coding](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Basics-of-Coding)
 - [Built‐in Functions & Constants](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Built‐in-Functions-&-Constants)
@@ -11,7 +10,11 @@
 
 ## Lua Script API
 - [Main](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API)
-- [Callback Templates](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Callback-Templates)
+- [Event Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Event-Callbacks)
+     - [Disabling Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Sub-Articles;-Event-Callbacks:-Disabling-Callbacks)
+     - [Dynamic Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Sub-Articles;-Event-Callbacks:-Dynamic-Callbacks)
+     - [Unique Haxe Parameters](https://github.com/Meme1079/PsychWiki/wiki/Sub-Articles;-Event-Callbacks:-Unique-Haxe-Parameters)
+     - [Deprecated Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Sub-Articles;-Event-Callbacks:-Deprecated-Callbacks)
 - [Custom Sprites & Texts Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Sprites-&-Texts-Functions)
 - [General Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-General-Functions)
 - [Object Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Object-Functions)
