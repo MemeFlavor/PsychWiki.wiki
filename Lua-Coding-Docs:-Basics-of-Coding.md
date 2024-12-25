@@ -4,10 +4,10 @@ Lua is a lightweight, high-level, dynamically typed, multi-paradigm scripting la
 ## Scripting Adjustment
 Coding in Psych Engine has some "minor adjustment" compared when coding in vanilla Lua. This is due to HaxeFlixel, the main engine used by Psych Engine. Another reason is due to LuaJIT, a tracing just-in-time compiler for Lua. Anyways uuuuhhhhh here's a list of minor adjustment that you should 100% totally know about:
 
-1. Code should be used inside of Event Callbacks, a special event handler functions for specific game events that occured. For example: `onCreate()` initiated at the start of the game; `onUpdate()` updated in each frame; `onEvent()` used for creating events. Some variables or functions would not work properly if declared outside. But some variables and function, in PsychLua or not can work outside tho. For further information just [click here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Event-Callbacks).
+1. Code should be used inside of Event Callbacks, a special event handler functions for specific game events that occured. For example: `onCreate()` initiated at the start of the game; `onUpdate()` updated in each frame; `onEvent()` used for creating events. Some variables or functions would not work properly if declared outside. But some variables and function, in PsychLua or not can work outside tho. For further information just click here.
 
 > [!TIP]
-> In update <kbd>0.7.1h</kbd> of Psych Engine you can now put code outside of any Callback Templates, which is the best feature to be ever be implemented in years, but this will only execute once tho.
+> In update <kbd>0.7.1h</kbd> of Psych Engine you can now put code outside of any Callback Templates, which is the best feature to be ever be implemeted in years, but this will only execute once tho.
 
 2. Printing is slightly altered, instead of using the `print()` function—it's replaced by the `debugPrint()` function. The arguments passed on the `debugPrint()` function will appear at the top-left of the screen. And will fade out in a couple of second.
 
@@ -26,7 +26,7 @@ If you install Visual Studio Code there are extensions which makes your coding e
 # Comments
 Comments are used to explain the context of code and what its purpose is, or to disable the execution of code. This won't affect anything inside the Lua program because it will be completely ignored.
 
-To define a comment, they start with double hyphen characters <kbd>--</kbd> for singular comments. You can place them at the start or end of any line of code, and Lua will ignored them as usually. For multi-line comments they also start with double hyphen characters <kbd>--</kbd>, dollowed by both a opening and closing square brackets <kbd>[[]]</kbd> with the code in-between them.
+To define a comment, they start with double hyphen characters <kbd>--</kbd> for singular comments. You can place them at the start or end of any line of code, and Lua will ignored them as usually. For multi-line comments they also start with double hyphen characters <kbd>--</kbd>, followed by both a opening and closing square brackets <kbd>[[]]</kbd> with the code in-between them.
 
 Example:
 ```lua
