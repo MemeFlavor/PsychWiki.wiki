@@ -1,377 +1,294 @@
-# Property Functions
-## Property Setters
-### setProperty(variable:String, value:Dynamic, ?allowMaps:Bool = false)
-Sets the <ins>Playstates' instance variables</ins> to a new value. It can also sets the Lua object's properties such as `x`, `y`, `alpha`, and so on. You can check for more properties it can set to, just [click here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#object-attributes).
+> [!NOTE]
+> _When importing said class from the `className` parameter. The said classes that can be imported can be either from Psych Engine's `source` folder or from HaxeFlixel itself. Both each containing their own classes, accompanying its corresponding library package (i.e. the path to the class), for instance: `backend.ClientPrefs`, `objects.CheckboxThingie`, `psychlua.LuaUtils`, etc.</br></br>_
+> _In Psych Engine version <kbd>0.6.3</kbd> and below, the need of including library package when importing classes isn't necessary to add. Because all of Psych Engine's classes doesn't contain a folder to each classes._
 
-- `variable` - The Playstates' instance variable to set the value to.
-- `value` - The said new value to set to.
-- `allowMaps` - An optional parameter, allows you to use haxe maps or dictionaries to set the key-value pairs' value. If the instance variable holds a map type; Default value: `false`.
+# Property Instances
+### createInstance(objectName:String, className:String, ?args:Array\<Dynamic\> = null):Any
+Creates a class instance (object) from the utilize class. Each argument from this function is derived from the classes' constructor method, if the argument(s) exists.
+
+- `objectName` - The name of the class instance to inherit from the specified class.
+- `className` - The specified class to be utilize with.
+- `args` - An optional parameter, the argument(s) to be passed on, if the argument(s) exists.
+
+Example:
+> Creates an extra character using girlfriend, by utilizing the `Character` class derived from the `objects` library package. At the bottom is the Haxe equivalent of the Lua example above as a reference.
+```lua
+createInstance('epicGF', 'objects.Character', {0, 0, 'gf', false})
+```
+```haxe
+var epicGF:Character = new Character(0, 0, 'gf', false);
+```
+
+### addInstance(objectName:String, ?inFront:Bool = false):Void
+Adds the class instance (object) from the utilize class to the game.
+
+- `objectName` - The name of the class instance to add to the game.
+- `inFront` - An optional parameter, whether the class instance will be in-front of all objects or not; Default value: `false`.
+
+Example:
+> Adds the extra character using girlfriend in the game.
+```lua
+createInstance('epicGF', 'objects.Character', {0, 0, 'gf', false})
+addInstance('epicGF', true)
+```
+
+### instanceArg(instanceName:String, ?className:String = null):String
+Utilizes a class instance (object) from the derived class. It encrypts the class instance to prevent the code from thinking it's a string data type, preventing errors and stuff.
+
+> [!IMPORTANT]
+> _When using this function on property setter functions, i.e. `setProperty()` function. The `allowInstances` parameter must be set to `true` to allow the usage of the class instance._
+
+- `instanceName` - The specified class instance name to utilize.
+- `className` - An optional parameter, The specified class to utilize the class instance on. If the argument is left blank, it will default to the `Playstate` class.
 
 Examples:
+> Uses the class instance `epicGF` to set it its visibility to `false`.
 ```lua
-function onCreate()
-     setProperty('health', 2) -- sets it to full health
-end
+createInstance('epicGF', 'objects.Character', {0, 0, 'gf', false})
+setProperty(instanceArg('epicGF.visible'), false, true)
+addInstance('epicGF', true)
 ```
-```lua
-function onCreate()
-     makeLuaText('luaMessage', 'ERROR: nothing', 0, 0, 0)
-     setObjectCamera('luaMessage', 'camHUD')
-     setTextColor('luaMessage', 'ff0000')
-     setProperty('luaMessage.alpha', 0.5) -- changes the opacity of the text
-     addLuaText('luaMessage')
-end
-```
-
-### setPropertyFromClass(classVar:String, variable:String, value:Dynamic, ?allowMaps:Bool = false, ?allowInstances:Bool = false)
-Sets one of the <ins>classes' instance variables</ins> to a new value.
-
-It can also uses haxe libraries to set its own instance variables to set a new value to; Examples: `FlxG`, `FlxMath`, `FlxBasic`. Keep in mind that it should contain the library package; Example: `flixel.FlxG`. You can check each haxe libraries package by [clicking here](https://api.haxeflixel.com/flixel/FlxBasic.html).
-
-> [!WARNING]
-> _If you're using Psych Engine version `0.7` and below. The `classVar` parameter should have the file name in which the class is located, followed by a dot <kbd>.</kbd> character for separation. Followed by the the said class you'd want to use; Example: `backend.ClientPrefs`, `states.PlayState`, etc. You can check where the class files are located, [just click here!!!!](https://github.com/ShadowMario/FNF-PsychEngine/tree/main/source)<br><br>Another thing is that when trying to the `ClientPrefs` instance variables it should have the prefix `data` in the `variables` parameter. For you to get the instance variables; Example: `data.comboStacking`, `data.lowQuality`, etc_
-
-- `classVar` - The specified name of the class; Examples: `ClientPrefs`, `Conductor`, `CoolUtil`, etc.
-- `variable` - The classes' instance variable value to set a new value to.
-- `value` - The new value for the classes' instance variable to have.
-- `allowMaps` - An optional parameter, allows the ability to use haxe maps or dictionaries to set key-value pair values; Default value: `false`.
-- `allowInstances` - An optional parameter, allows the ability to use object instances to set a value; Default value: `false`.
-
-Examples:
-```lua
-function onCreate()
-     setPropertyFromClass('backend.ClientPrefs', 'data.ghostTapping', false) -- disables ghost tapping
-end
-```
-```lua
-function onCreate()
-     setPropertyFromClass('flixel.FlxG', 'fullscreen', true) -- enables fullscreen
-end
-```
-
-### setPropertyFromGroup(obj:String, index:Int, variable:Dynamic, value:Dynamic, ?allowMaps:Bool = false)
-Sets one of the <ins>special group instance variables</ins> to a new value. These group instance variables should contain another instance variable taken from another class to set the `variable` parameter's values to set to. You can check for more of them by [clicking here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#group-instances).
-
-Group Instance Variables (Reference):
-```haxe
-// Both of these instance variables contains another class
-public var unspawnNotes:Array<Note> = [];
-public var strumLineNotes:FlxTypedGroup<StrumNote>;
-```
-
-- `obj` - The specified name of the grouped instance variables; Examples: `opponentStrums`, `playerStrums`, etc.
-- `index` - The index position of the grouped instance variables to use.
-- `variable` - The classes' instance variable from the group to set the value to.
-- `value` - The said new value to set to.
-- `allowMaps` - An optional parameter, allows you to use haxe maps or dictionaries to set the key-value pairs' value. If the instance variable holds a map type; Default value: `false`.
-
-Example:
+> Removes entirely the notes from the game, but you still die lmao.
 ```lua
 function onCreatePost()
-     for i = 0, getProperty('unspawnNotes.length') - 1 do
-          setPropertyFromGroup('unspawnNotes', i, 'hitHealth',  0.1) --> changes the hit health value
-          setPropertyFromGroup('unspawnNotes', i, 'missHealth', 0.1) --> changes the miss health value
-     end
+     callMethod('noteGroup.remove', {instanceArg('notes')})
 end
 ```
-
-## Property Getters
-### getProperty(variable:String, ?allowMaps:Bool = false)
-Gets the <ins>Playstates' instance variables</ins> current value. It can also get the Lua object's properties such as `x`, `y`, `alpha`, and so on. You can check for more properties it can get, just [click here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#object-attributes).
-
-- `variable` - The Playstates' instance variable to get the current value.
-- `allowMaps` - An optional parameter, allows you to use haxe maps or dictionaries to set the key-value pairs' value. If the instance variable holds a map type; Default value: `false`.
-
-Example:
-```lua
-function onCreatePost()
-     if getProperty('cpuControlled') == true then -- checks if botplay is enabled
-          debugPrint('Skill Issue')
-     end
-end
-```
-
-### getPropertyFromClass(classVar:String, variable:String, ?allowMaps:Bool = false, ?allowInstances:Bool = false)
-Gets one of the <ins>classes' instance variables</ins> current value.
-
-It can also uses haxe libraries to set its own instance variables to get the current value; Examples: `FlxG`, `FlxMath`, `FlxBasic`. Keep in mind that it should contain the library package; Example: `flixel.FlxG`. You can check each haxe libraries package by [clicking here](https://api.haxeflixel.com/flixel/FlxBasic.html).
-
-> [!WARNING]
-> _If you're using Psych Engine version `0.7` and below. The `classVar` parameter should have the file name in which the class is located, followed by a dot <kbd>.</kbd> character for separation. Followed by the the said class you'd want to use; Example: `backend.ClientPrefs`, `states.PlayState`, etc. You can check where the class files are located, [just click here!!!!](https://github.com/ShadowMario/FNF-PsychEngine/tree/main/source)<br><br>Another thing is that when trying to the `ClientPrefs` instance variables it should have the prefix `data` in the `variables` parameter. For you to get the instance variables; Example: `data.comboStacking`, `data.lowQuality`, etc_
-
-- `classVar` - The specified name of the class; Examples: `ClientPrefs`, `Conductor`, `CoolUtil`, etc.
-- `variable` - The classes' instance variable value to get the current value.
-- `allowMaps` - An optional parameter, allows the ability to use haxe maps or dictionaries to get key-value pair values; Default value: `false`.
-- `allowInstances` - An optional parameter, allows the ability to use object instances to get a value; Default value: `false`.
-
-Example:
-```lua
-function onCreate()
-     local gameplaySettings = getPropertyFromClass('backend.ClientPrefs', 'data.gameplaySettings', true)
-     -- gets the current gameplay settings
-     
-     if gameplaySettings.instakill == true then -- checks if instakill mode is enabled
-          debugPrint('Skill Peak')
-     end
-end
-```
-
-### getPropertyFromGroup(obj:String, index:Int, variable:Dynamic, ?allowMaps:Bool = false)
-Gets one of the <ins>special group instance variables</ins> to a new value. These group instance variables should contain another instance variable taken from another class to get the `variable` parameter's current values. You can check for more of them by [clicking here](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions#group-instances).
-
-Group Instance Variables (Reference):
-```haxe
-// Both of these instance variables contains another class
-public var unspawnNotes:Array<Note> = [];
-public var strumLineNotes:FlxTypedGroup<StrumNote>;
-```
-
-- `obj` - The specified name of the grouped instance variables; Examples: `opponentStrums`, `playerStrums`, etc.
-- `index` - The index position of the grouped instance variables to use.
-- `variable` - The classes' instance variable from the group to get the current value.
-- `allowMaps` - An optional parameter, allows you to use haxe maps or dictionaries to set the key-value pairs' value. If the instance variable holds a map type; Default value: `false`.
 
 ***
 
-# Property Methods & Instances
-### callMethod(funcToRun:String, ?args:Array\<Dynamic\> = null)
-Calls the <ins>Playstates' instance methods</ins>.
+# Property Functions
+## Setters
+### setProperty(variable:String, value:Dynamic, ?allowMaps:Bool = false, ?allowInstances:Bool = false):Void
+Sets the specified Playstate's instance variable, stored variable, or the object's properties with a new value. The object refers to any sprite, text, and inserted storage variables.
 
-- `funcToRun` - The Playstates' instance method to call to.
-- `args` - An optional parameter, the instance method arguments to place, if it has any arguments.
+- `variable` - The Playstate's instance variable, object, or object properties to set a new value to.
+- `value` - The new value to set to.
+- `allowMaps` - An optional parameter, allows the ability to set the maps key-value pair elements; Default value: `false`.
+- `allowInstances` - An optional parameter, allows the ability to utilize a class instance; Default value: `false`.
+
+Examples:
+> Sets the instance variable health value to $2$, making you having full health.
+```lua
+setProperty('health', 2)
+```
+> Sets the girlfriend character visibility to `false`.
+```lua
+setProperty('gf.visible', false)
+```
+
+### setPropertyFromClass(className:String, variable:String, value:Dynamic, ?allowMaps:Bool = false, ?allowInstances:Bool = false):Void
+Sets the specified instance variable from the given class with a new value.
+
+- `className` - The specified class to utilize the instance variable.
+- `variable` - The classes' instance variable to set a new value to.
+- `value` - The new value to set to.
+- `allowMaps` - An optional parameter, allows the ability to set the maps key-value pair elements; Default value: `false`.
+- `allowInstances` - An optional parameter, allows the ability to utilize a class instance; Default value: `false`.
+
+Examples:
+> Uses the `ClientPrefs` class from the `backend` library package (folder), to disable ghost tapping during gameplay.
+```lua
+setPropertyFromClass('backend.ClientPrefs', 'data.ghostTapping', false)
+```
+> Uses the `FlxG` class from the `flixel` library package (folder), to enable fullscreen.
+```lua
+setPropertyFromClass('flixel.FlxG', 'fullscreen', true)
+```
+
+### setPropertyFromGroup(group:String, index:Int, variable:Dynamic, value:Dynamic, ?allowMaps:Bool = false, ?allowInstances:Bool = false):Void
+Sets the specified [group instance variable](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions-%2D-Group-Instances) by each of its members with a new value. The group instance variable utilizes classes from the `flixel.group` library package. Particularly both the `FlxTypedGroup` and `FlxSpriteGroup` classes. It also includes special array variables that contain classes, particularly both the `Note` & `EventNote` classes.
+
+- `group` - The group instance variable to set its members a new value to.
+- `index` - The specified index position of the member to set a new value to.
+- `variable` - The classes' instance variable to set a new value to.
+- `value` - The new value to set to.
+- `allowMaps` - An optional parameter, allows the ability to set the maps key-value pair elements; Default value: `false`.
+- `allowInstances` - An optional parameter, allows the ability to use the classes' instance variable; Default value: `false`.
 
 Example:
+> Iterates a `for` loop at the `unspawnNotes` instance group variable, so each unspawned note will have a low health (`0.1`) when hitting and missing notes.
 ```lua
-function onCreate()
-     callMethod('set_playbackRate', {1.5}) -- sets the playback rate
+function onCreatePost()
+     for members = 0, getProperty('unspawnNotes.length') - 1 do
+          setPropertyFromGroup('unspawnNotes', members, 'hitHealth',  0.1)
+          setPropertyFromGroup('unspawnNotes', members, 'missHealth', 0.1)
+     end
 end
 ```
 
-### callMethodFromClass(className:String, funcToRun:String, ?args:Array\<Dynamic\> = null)
-Calls one of the <ins>classes' instance methods</ins>.
+## Getters
+### getProperty(variable:String, ?allowMaps:Bool = false):Any
+Gets the specified Playstate's instance variable, stored variable, or the object's properties current value. The object refers to any sprite, text, and inserted storage variables.
 
-It can also uses haxe libraries to call its own instance methods; Examples: `FlxG`, `FlxMath`, `FlxBasic`. Keep in mind that it should contain the library package; Example: `flixel.FlxG`. You can check each haxe libraries package by [clicking here](https://api.haxeflixel.com/flixel/FlxBasic.html).
-
-- `className` - The specified name of the class; Examples: `ClientPrefs`, `Conductor`, `CoolUtil`, etc.
-- `funcToRun` - The classes' instance method to call to.
-- `args` - An optional parameter, the instance method arguments to place, if it has any arguments.
+- `variable` - The Playstate's instance variable, object, or object properties to get the current value from.
+- `allowMaps` - An optional parameter, allows the ability to get the maps key-value pair elements; Default value: `false`.
 
 Examples:
+> Checks if it's using botplay, if `true` it will print this amazing text.
+```lua
+if getProperty('cpuControlled') == true then
+     debugPrint('Skill Issue!!!', 'ff0000')
+end
+```
+> Sets the boyfriend character's angle value by getting its current angle value and adds it by $\pi$, don't ask why.
+```lua
+function onUpdate(elapsed)
+     setProperty('boyfriend.angle', getProperty('boyfriend.angle') + math.pi)
+end
+```
+
+### getPropertyFromClass(classVar:String, variable:String, ?allowMaps:Bool = false):Any
+Gets the specified instance variable from the given class current value.
+
+- `className` - The specified class to utilize the instance variable.
+- `variable` - The classes' instance variable to get the current value from.
+- `allowMaps` - An optional parameter, allows the ability to set the maps key-value pair elements; Default value: `false`.
+
+Example:
+> Uses the `ClientPrefs` class from the `backend` library package (folder), to check if the gameplay setting enables instakill when missing a note. Thus causing this stupid message.
+```lua
+if getPropertyFromClass('backend.ClientPrefs', 'data.gameplaySettings').instakill == true then
+     debugPrint('Gaming 100%', '00ff00')
+end
+```
+
+### getPropertyFromGroup(group:String, index:Int, variable:Dynamic, ?allowMaps:Bool = false):Any
+Gets the specified [group instance variable](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Reflection-Functions-%2D-Group-Instances) by each of its members current value. The group instance variable utilizes classes from the `flixel.group` library package. Particularly both the `FlxTypedGroup` and `FlxSpriteGroup` classes. It also includes special array variables that contain classes, particularly both the `Note` & `EventNote` classes.
+
+- `group` - The group instance variable to set its members to get the current value from.
+- `index` - The specified index position of the member to get the current value from.
+- `variable` - The classes' instance variable to get the current value from.
+- `allowMaps` - An optional parameter, allows the ability to set the maps key-value pair elements; Default value: `false`.
+
+Example:
+> Iterates a `for` loop at the `unspawnNotes` instance group variable (again), to change both the player and opponent note skins. By checking if the instance variable `mustPress` is `true` or not.
+```lua
+local playerSkin   = 'noteSkins/NOTE_assets-INSERT_SKIN_HERE'
+local playerSplash = 'noteSplashes/noteSplashes-INSERT_SKIN_HERE'
+local opponentSkin = 'noteSkins/NOTE_assets-INSERT_SKIN_HERE'
+function onCreatePost()
+     for members = 0, getProperty('unspawnNotes.length') - 1 do
+          if getPropertyFromGroup('unspawnNotes', members, 'mustPress') == true then
+               setPropertyFromGroup('unspawnNotes', members, 'texture', playerSkin)
+               setPropertyFromGroup('unspawnNotes', members, 'noteSplashData.texture', playerSplash)
+          else
+               setPropertyFromGroup('unspawnNotes', members, 'texture', opponentSkin)
+          end
+     end
+end
+```
+
+## Calling Methods
+### callMethod(method:String, ?args:Array\<Dynamic\> = null):Any
+Calls an instance method from the Playstate class.
+
+- `method` - The Playstate's instance method to call from.
+- `args` - An optional parameter, The arguments from the Playstate's instance method, if the argument(s) exists.
+
+Examples:
+> Calls the Playstates instance method `openPauseMenu()`, when the song starts after the countdown.
+```lua
+function onSongStart()
+     callMethod('openPauseMenu')
+end
+```
+> Switches the health bar placements from both the player and the opponent. By switching the health bar directions, changing their icons from their respective places, and changing the health bar color to match their respective places.
+
+> The instance variables mentioned here are attached to their corresponding classes. Allowing them to call instance methods from that class. For example, the `healthBar` instance variable holds the `Bar` class from the `objects` library class.
+```lua
+function onCreatePost()
+     callMethod('healthBar.set_leftToRight', {true})
+     callMethod('iconP1.changeIcon', {'dad'})
+     callMethod('iconP2.changeIcon', {'bf'})
+     setHealthBarColors('31b1d1', 'af66ce')
+end
+```
+
+### callMethodFromClass(className:String, method:String, ?args:Array\<Dynamic\> = null):Any
+Calls an instance method from the given class.
+
+- `className` - The specified class to utilize the instance method.
+- `method` - The Playstate's instance method to call from.
+- `args` - An optional parameter, The arguments from the Playstate's instance method, if the argument(s) exists.
+
+Examples:
+> Recreates the rating percent by calling the `floorDecimal()` instance method. From the `CoolUtil` class through the `backend` library package, it uses two arguments. The first argument rounds down the value, while the second argument specifies how many fractions of the number to display.
 ```lua
 function onUpdatePost(elapsed)
      local ratingPercent = getProperty('ratingPercent') * 100
-     local floorDecimal  = callMethodFromClass('backend.CoolUtil', 'floorDecimal', {gratingPercent, 2})
-     debugPrint(floorDecimal)
+     local rating = callMethodFromClass('backend.CoolUtil', 'floorDecimal', {ratingPercent, 2})
+     debugPrint(rating)
 end
 ```
-
+> Parses the JSON, converting it to a table. It calls the `parse()` instance method from the `TJSON` class using the `tjson` library package. Very useful if you want to do JSON stuff.
 ```lua
-local explodeData = [[ {"explode": true, "destroy": false } ]]
-function onCreate()
-     local parseExplode = callMethodFromClass('tjson.TJSON', 'parse', {explodeData})
-     debugPrint(parseExplode) --> [explode => true, destroy => false]
-end
-```
+local iconGetJSON = [[{
+     "icons": {
+          "bf":  { "image": "bf",  "color": [49, 177, 209]  },
+          "dad": { "image": "dad", "color": [175, 102, 206] },
+          "gf":  { "image": "gf",  "color": [165, 0, 77]    }
+     }
+}]]
 
-### createInstance(variableToSave:String, className:String, ?args:Array\<Dynamic\> = null)
-Creates one of the classes' object instance and calls the class constructor method.
-
-- `variableToSave` - The variable for the object instance to inherit.
-- `className` - The specified name of the class; Examples: `Characters`, `CheckboxThingie`, `Alphabet`, etc.
-- `args` - An optional parameter, the instance method arguments to place, if it has any arguments.
-
-Object instance: (Reference)
-```haxe
-new Character(x, y, json, isPlayer);
-```
-
-Example:
-```lua
-createInstance('characterTag', 'objects.Character', {0, 0, 'gf', false})
-```
-
-### addInstance(objectName:String, ?inFront:Bool = false)
-Adds the said object instance from the class to the game.
-
-- `objectName` - The variable of the object instance to add.
-- `inFront` - An optional parameter, If set to `true`, it will always be in front of every object in the game, regardless of any overlaps; Default value: `false`.
-
-Example:
-```lua
-addInstance('characterTag', true)
-```
-
-### instanceArg(instanceName:String, ?className:String = null)
-Gets the variable from the object instance or the instance variable from a class.
-
-- `objectName` - The variable of the object instance to get.
-- `className` - An optional parameter, The specified name of the class to get its instance variables.
-
-Examples:
-```lua
-function onCreatePost()
-     createInstance('characterTag', 'objects.Character', {0, 0, 'gf', false})
-     addInstance('characterTag', true)
-
-     callMethod('remove', {instanceArg('characterTag')}) -- removes the 'characterTag' object
-end
-```
-```lua
-function onCreate()
-     callMethod('remove', {instanceArg('iconP1')}) -- removes iconP1 from the HUD
-     callMethod('remove', {instanceArg('iconP2')}) -- removes iconP2 from the HUD
-end
+local iconJSON = callMethodFromClass('tjson.TJSON', 'parse', {iconGetJSON})
+debugPrint(iconJSON.bf)          --> [image => bf, color => [49, 177, 209]]
+debugPrint(iconJSON.bf.image)    --> bf
+debugPrint(iconJSON.gf.color[1]) --> 165
 ```
 
 ***
 
 # Group Properties
-### addToGroup(group:String, tag:String, ?index:Int = -1)
-<ins>Adds and inserts an object</ins> from the group instance variables.
+> [!NOTE]
+> _If each `index` parameter from these functions are left blank (no value). It will default to adding the inserted object to the current index position order of the group._
 
-- `group` - The specified name of the grouped instance variables; Examples: `opponentStrums`, `playerStrums`, etc.
-- `tag` - The specified object tag to be inserted to the grouped instance variables.
-- `index` - The index position of the grouped instance variables to be inserted to; Default value: `-1`.
+### addToGroup(group:String, tag:String, ?index:Int = -1):Void
+Adds a new object to the specified group instance variable.
 
-### removeFromGroup(group:String, ?index:Int = -1, ?tag:String = null, ?destroy:Bool = true)
-<ins>Removes an object</ins> from the group instance variables.
+- `group` - The group instance variable to add a new object.
+- `tag` - The object's tag to add to the group instance variable.
+- `index` - An optional parameter, the specified index position order for the added to object; Default value: `-1`.
 
-- `group` - The specified name of the grouped instance variables; Examples: `opponentStrums`, `playerStrums`, etc.
-- `index` - The index position of the grouped instance variables to be removed from; Default value: `-1`.
-- `tag` - The specified object tag to be removed from the grouped instance variables.
-- `destroy` - Whether the object will be permanently removed from the game, making it unable to be re-added; Default value: `true`.
+### removeFromGroup(group:String, ?index:Int = -1, ?tag:String = null, ?destroy:Bool = true):Void
+Removes the current object to the specified group instance variable.
+
+- `group` - The group instance variable to remove the current object.
+- `index` - An optional parameter, the specified index position order for the added to object; Default value: `-1`.
+- `tag` - An optional parameter, the object's tag to remove from the group instance variable.
+- `destroy` - An optional parameter, whether the object from the group instance variable will be destroyed permanently or not; Default value: `true`.
 
 ***
 
-# Property Attributes & Instances
-## Object Attributes
-| Suffix Attributes 	| Description 	| Type 	|
-|---	|---	|---	|
-| `.x` 	| The x position value of the object. 	| `Float` 	|
-| `.y` 	| The y position value of the object. 	| `Float` 	|
-| `.width` 	| The width value of the object. 	| `Float` 	|
-| `.height` 	| The height value of the object. 	| `Float` 	|
-| `.flipX` 	| Whether the object will flip its x-axis. 	| `Boolean` 	|
-| `.flipY` 	| Whether the object will flip its y-axis. 	| `Boolean` 	|
-| `.scale.x` 	| The scale by x value of the object. 	| `Float` 	|
-| `.scale.y` 	| The scale by y value of the object. 	| `Float` 	|
-| `.offset.x` 	| The offset by x position value of the object. 	| `Float` 	|
-| `.offset.y` 	| The offset by y position value of the object. 	| `Float` 	|
-| `.scrollFactor.x` 	| The scroll factor by x value of the object. 	| `Float` 	|
-| `.scrollFactor.y` 	| The scroll factor by y value of the object. 	| `Float` 	|
-| `.angle` 	| The angle position value of the object. 	| `Float` 	|
-| `.alpha` 	| The alpha/opacity value of the object; Goes from `0` to `1`. 	| `Float` 	|
-| `.color` 	| The hex color value of the object. 	| `Int` 	|
-| `.visible` 	| Whether the object will be visible or not. 	| `Boolean` 	|
-| `.antialiasing` 	| Whether the object will use anti-aliasing. 	| `Boolean` 	|
+# Property Object Attributes
+Here listed are the most common property attributes for objects to utilize in property functions like `setProperty()` function. This list doesn't contain the full list of attributes, if you want to the full list. Just go to the [FlxObject](https://api.haxeflixel.com/flixel/FlxObject.html) for object attributes, [FlxGraphic](https://api.haxeflixel.com/flixel/graphics/FlxGraphic.html) for graphic attributes, and [FlxBasic](https://api.haxeflixel.com/flixel/IFlxBasic.html) for any basic attributes.
 
-## Group Instances
-| Instances 	| Description 	| Class 	|
-|---	|---	|---	|
-| `notes` 	| The notes that are currently spawning. 	| `Note` 	|
-| `unspawnNotes` 	| The notes that aren't spawning yet. 	| `Note` 	|
-| `eventNotes` 	| The event notes. 	| `EventNote` 	|
-| `grpNoteSplashes` 	| The note splash group. 	| `NoteSplash` 	|
-| `playerStrums` 	| The player strum group; Goes from `0` to `3`. 	| `StrumNote` 	|
-| `opponentStrums` 	| The opponent strum group; Goes from `0` to `3`. 	| `StrumNote` 	|
-| `strumLineNotes` 	| Both the player and opponent strum group; Goes from `0` to `7`; <br>opponent strums: `0,1,2,3`; player strums: `4,5,6,7`. 	| `StrumNote` 	|
-
-## Note Instances
-| Variables 	| Description 	| Type 	| Default Value 	|
+| Attributes 	| Description 	| Type 	| Settable 	|
 |---	|---	|---	|---	|
-| `noteData` 	| The corresponding note strum data; Goes from: `0` to `3`,<br>basically left, down, up and right. 	| `Int` 	| `0` 	|
-| `strumTime` 	| The current strum time for the note to appear in milliseconds. 	| `Int` 	| `0` 	|
-| `sustainLength` 	| The sustain length of the note's tail. 	| `Int` 	| `0` 	|
-| `spawned` 	| Whether the notes are spawned or not. 	| `Boolean` 	| `false` 	|
-| `gfNote` 	| Whether the notes are using girlfriends note or not. 	| `Boolean` 	| `false` 	|
-| `isSustainNote` 	| Whether the notes are sustain (long notes) or not. 	| `Boolean` 	| `false` 	|
-| `noteType` 	| The current type of the note. 	| `String` 	| `null` 	|
-| `texture` 	| The current texture of the note. 	| `String` 	| `null` 	|
+| `x` 	| The x position value of an object. 	| `Float` 	| _Yes_ 	|
+| `y` 	| The y position value of an object. 	| `Float` 	| _Yes_ 	|
+| `width` 	| The width value of an object. 	| `Float` 	| _Yes_ 	|
+| `height` 	| The height value of an object. 	| `Float` 	| _Yes_ 	|
+| `angle` 	| The angle position value of an object. 	| `Float` 	| _Yes_ 	|
+| `alpha` 	| The alpha (opacity) value of an object. 	| `Float` 	| _Yes_ 	|
+| `color` 	| The hexadecimal color value of an object. 	| `Int` 	| _Yes_ 	|
+| `camera` 	| The game camera of an object to display at. 	| `String` 	| _Yes_ 	|
+| `visible` 	| The visibility of an object to display. 	| `Boolean` 	| _Yes_ 	|
+| `antialiasing` 	| The anti-aliasing of an object to display. 	| `Boolean` 	| _Yes_ 	|
+| `flipX` 	| Whether the object is flipped by the x-axis. 	| `Boolean` 	| _Yes_ 	|
+| `flipY` 	| Whether the object is flipped by the y-axis. 	| `Boolean` 	| _Yes_ 	|
+| `scale.x` 	| The graphic size by pixels in x value of the object. 	| `Float` 	| _Yes_ 	|
+| `scale.y` 	| The graphic size by pixels in y value of the object. 	| `Float` 	| _Yes_ 	|
+| `offset.x` 	| The offsets in x value of the object. 	| `Float` 	| _Yes_ 	|
+| `offset.y` 	| The offsets in y value of the object. 	| `Float` 	| _Yes_ 	|
+| `velocity.x` 	| The speed in pixels per second in x value of the object. 	| `Float` 	| _Yes_ 	|
+| `velocity.y` 	| The speed in pixels per second in y value of the object. 	| `Float` 	| _Yes_ 	|
+| `scrollFactor.x` 	| The camera strolling in the x-axis affecting the object. 	| `Float` 	| _Yes_ 	|
+| `scrollFactor.y` 	| The camera strolling in the y-axis affecting the object. 	| `Float` 	| _Yes_ 	|
+| `graphics.key` 	| The image inherit from the object. 	| `String` 	| _No_ 	|
+| `graphics.useCount` 	| The amount of usage of the same multiple image from other objects. 	| `Int` 	| _No_ 	|
 
-### Hits
-| Variables 	| Description 	| Type 	| Default Value 	|
-|---	|---	|---	|---	|
-| `hitCausesMiss` 	| Whether hitting a note will cause a miss or not. 	| `Boolean` 	| `false` 	|
-| `missed` 	| Whether the note was missed or not. 	| `Boolean` 	| `false` 	|
-| `mustPress` 	| Whether the section is must press for notes or not. 	| `Boolean` 	| `false` 	|
-| `canBeHit` 	| Whether the note can be hit by the player or not. 	| `Boolean` 	| `false` 	|
-| `hitByOpponent` 	| Whether the note can be hit by the opponent or not. 	| `Boolean` 	| `false` 	|
-| `ignoreNote` 	| Whether the note should have a penalty for missing or not. 	| `Boolean` 	| `false` 	|
-| `wasGoodHit` 	| Checks if this note was hit by the player. 	| `Boolean` 	| `false` 	|
-| `tooLate` 	| Checks if this note is no longer in range and cannot be hit. 	| `Boolean` 	| `false` 	|
-| `blockHit` 	| Blocks the player from hitting any notes. 	| `Boolean` 	| `false` 	|
-| `noAnimation` 	| Whether the note should play an animation when hit. 	| `Boolean` 	| `false` 	|
-| `noMissAnimation` 	| Whether the note should play an animation when missed. 	| `Boolean` 	| `false` 	|
-| `hitsoundForce` 	| Whether the hitsounds will be force to play, even if it's disabled. 	| `Boolean` 	| `false` 	|
-| `hitsoundDisabled` 	| Whether the hitsounds will be disabled, even if it's enabled. 	| `Boolean` 	| `false` 	|
-| `hitsoundVolume` 	| The current hitsound volume; Goes from `0` to `3`. 	| `Float` 	| `1.0` 	|
-| `earlyHitMult` 	| The early hit multiplier value of the note. 	| `Float` 	| `1` 	|
-| `lateHitMult` 	| The late hit multiplier value of the note. 	| `Float` 	| `1` 	|
-| `distance` 	| The notes distance position between it and the strums. 	| `Float` 	| `2000` 	|
+***
 
-### Offsets
-| Variables 	| Description 	| Type 	| Default Value 	|
-|---	|---	|---	|---	|
-| `offsetX` 	| The note's offset x position. 	| `Float` 	| `0` 	|
-| `offsetY` 	| The note's offset y position. 	| `Float` 	| `0` 	|
-| `offsetAngle` 	| The note's offset angle position. 	| `Float` 	| `0` 	|
-| `multAlpha` 	| The note's alpha/opacity multiplier value. 	| `Float` 	| `1` 	|
-| `multSpeed` 	| The note's speed multiplier value. 	| `Float` 	| `1` 	|
-| `copyX` 	| Whether the notes will follow the strums x position value. 	| `Boolean` 	| `true` 	|
-| `copyY` 	| Whether the notes will follow the strums y position value. 	| `Boolean` 	| `true` 	|
-| `copyAngle` 	| Whether the notes will follow the strums angle position value. 	| `Boolean` 	| `true` 	|
-| `copyAlpha` 	| Whether the notes will follow the strums alpha/opacity value. 	| `Boolean` 	| `true` 	|
-
-### Ratings
-| Variables 	| Description 	| Type 	| Default Value 	|
-|---	|---	|---	|---	|
-| `hitHealth` 	| The amount of health gained when hitting a note. 	| `Float` 	| `0.023` 	|
-| `missHealth` 	| The amount of health lost when missing a note. 	| `Float` 	| `0.0475` 	|
-| `rating` 	| The current rating score name when hitting a note. 	| `String` 	| `unknown` 	|
-| `ratingMod` 	| The current rating score value when hitting a note; Goes from: <br>`0` = unknown or shit, `0.34` = bad, `0.67` = good, and `1` = sick. 	| `Float` 	| `0` 	|
-| `ratingDisabled` 	| Whether the rating score will be disabled or not. 	| `Boolean` 	| `false` 	|
-
-### Events
-> [!NOTE]
-> _This only applies to the `eventNotes` group instance, meaning it only work for that group instance only._
-
-| Variables 	| Description 	| Type 	| Default Value 	|
-|---	|---	|---	|---	|
-| `strumTime` 	| The current strum time for the event note to appear in milliseconds. 	| `Float` 	| `0` 	|
-| `event` 	| The event note's current name. 	| `String` 	| `''` 	|
-| `value1` 	| The event note's primary value. 	| `String` 	| `''` 	|
-| `value2` 	| the event note's secondary value. 	| `String` 	| `''` 	|
-
-### Splash Data
-> [!WARNING]
-> _All three of the `noteSplashData` elements: `r`, `g`, and `b` do not currently exist in version `1.0` (Pre-Release), for some reason. I don't if they'll come back or not._
-
-| Variables 	| Description 	| Type 	| Default Value 	|
-|---	|---	|---	|---	|
-| `noteSplashData.texture` 	| The note splashes' current texture. 	| `String` 	| `null` 	|
-| `noteSplashData.disabled` 	| Whether the note splashes is disabled or not. 	| `Boolean` 	| `false` 	|
-| `noteSplashData.antialiasing` 	| Whether the note splashes will use anti-aliasing or not. 	| `Boolean` 	| Depends[^1] 	|
-| `noteSplashData.useGlobalShader` 	| Whether the note splashes will use the note's default RGB colors or not. 	| `Boolean` 	| `false` 	|
-| `noteSplashData.useRGBShader` 	| Whether the note splashes uses the RGB Shader or not. 	| `Boolean` 	| Depends[^2] 	|
-| `noteSplashData.r` 	| The note splashes' amount of redness value. 	| `Float` 	| `-1` 	|
-| `noteSplashData.g` 	| The note splashes' amount of greeness value. 	| `Float` 	| `-1` 	|
-| `noteSplashData.b` 	| The note splashes' amount of blueness value. 	| `Float` 	| `-1` 	|
-| `noteSplashData.a` 	| The note splashes current alpha/opacity value. 	| `Float` 	| Depends[^3] 	|
-
-<details><summary><b>Deprecated Splash Data:</b></summary>
-<p>
-
-| Variables 	| Description 	| Type 	| Default Value 	|
-|---	|---	|---	|---	|
-| `noteSplashTexture` 	| The note splashes' current texture. 	| `String` 	| `null` 	|
-| `noteSplashDisabled` 	| Whether the note splashes is disabled or not. 	| `Boolean` 	| `false` 	|
-| `noteSplashHue` 	| The note splashes' amount of hue value; Goes from `-180` to `180`. 	| `Int` 	| `0` 	|
-| `noteSplashBrt` 	| The note splashes' amount of brightness value; Goes from `-100` to `100`. 	| `Int` 	| `0` 	|
-| `noteSplashSat` 	| The note splashes' amount of saturation value; Goes from `-100` to `100`. 	| `Int` 	| `0` 	|
-
-</p>
-</details>
-
-[^1]: [Depends if the stage is in pixel or not.](https://github.com/ShadowMario/FNF-PsychEngine/blob/0.7.3/source/objects/Note.hx#L98)
-[^2]: [Depends if the song disables the RGB Shader.](https://github.com/ShadowMario/FNF-PsychEngine/blob/0.7.3/source/objects/Note.hx#L94)
-[^3]: [Depends from the selected value from the settings.](https://github.com/ShadowMario/FNF-PsychEngine/blob/0.7.3/source/objects/Note.hx#L98)
+# See Also
+- [Deprecated & Removed Functions](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Deprecated-&-Removed-Functions)
