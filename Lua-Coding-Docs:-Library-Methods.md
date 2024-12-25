@@ -28,19 +28,19 @@ debugPrint(math.round(2.71828, 2))
 
 # Lua Libraries
 ## String Methods
-> *For more information; Main article:* String Methods
+> *For more information; Main article:* [String Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods-%E2%80%90-String-Methods)
 
 The string library provide manipulation methods for strings, such as finding, subtringing, matching, conversion, and etc. 
 
 Additionally Lua sets a metatable to any string, this is extremely useful because you can use the methods in a "object-oriented style". Basically instead of using `string.upper('hi')`, you can instead use this `('hi'):upper()`. It makes reading much more easier and less confusing, it can also stack with other methods: `('234284'):gsub('2', ''):gsub('4', ''):lower()`.
 
 ## Table Methods
-> *For more information; Main article:* Table Methods
+> *For more information; Main article:* [Table Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods-%E2%80%90-Table-Methods)
 
 The table library provide manipulation methods for tables, such as inserting, removing, sorting, and etc. Some methods only work in array-like tables not dictionary-like tables.
 
 ## Mathematical Methods
-> *For more information; Main article:* Mathematical Methods
+> *For more information; Main article:* [Mathematical Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods-%E2%80%90-Mathematical-Methods)
 
 The math library provide manipulation methods for numbers, such as rounding, square roots, logarithm, and etc. It also has trigonometric based methods for sine, cosine, and tangent it even includes an inverse and hyperbolic version of them.
 
