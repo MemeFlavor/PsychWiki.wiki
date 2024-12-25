@@ -1,54 +1,69 @@
-# Lua Variables
-> [!NOTE]
-> _These are the only unique variables that can be re-assign new values manually, for instance: `luaDebugMode = true`. For now you'll have to use the `setProperty()` or `setPropertyFromClass()` functions, if you want to change the rest of the variables._
-
-| Variables 	| Description 	|
-|---	|---	|
-| `Function_Continue` 	| Resumes the termination of the callbacks functionality; Must be use in a `return` statement. 	|
-| `Function_Stop` 	| Terminates the callback functionality; Must be use in a `return` statement. 	|
-| `Function_StopLua` 	| Terminates the currently running Lua file; Must be use in a `return` statement. 	|
-| `Function_StopHScript` 	| Terminates the currently running HScript file; Must be use in a `return` statement. 	|
-| `luaDebugMode` 	| Enables debug mode; basically throwing error messages for any Lua functions. 	|
-| `luaDeprecatedWarnings` 	| Enables deprecated warnings for outdated Lua functions. 	|
-| `inChartEditor` 	| Checks if it's running in chart editor or not. 	|
-
-***
-
-# Song & Week Variables
-| Variables 	| Description 	|
-|---	|---	|
-| `bpm` 	| The starting bpm value of the song. 	|
-| `curBpm` 	| The current bpm value of the song. 	|
-| `scrollSpeed` 	| The current scroll speed of the song. 	|
-| `crochet` 	| The intervals between the `curBeat` variable. 	|
-| `stepChrochet` 	| The intervals between the `curStep` variable. 	|
-| `songName` 	| The current song's name. 	|
-| `songPath` 	| The current song's path folder. 	|
-| `songLength` 	| The song's maximum length by seconds. 	|
-| `loadedSongName` 	| The loaded song's name. 	|
-| `loadedSongPath` 	| The loaded song's path folder. 	|
-| `difficulty` 	| The song's current difficulty ID number. 	|
-| `difficultyName` 	| The song's current difficulty name. 	|
-| `difficultyNameTranslation` 	| The song's current translated difficulty name. 	|
-| `difficultyPath` 	| The song's current difficulty path folder. 	|
-| `weekRaw` 	| The week's current name. 	|
-| `week` 	| The week's current name from the `json` file. 	|
-| `isStoryMode` 	| Whether is it in story mode or not. 	|
-| `startedCountdown` 	| Whether if the countdown begun or not. 	|
-| `seenCutscene` 	| Whether if the cutscene has been already seen or not. 	|
-| `curStage` 	| The current stage of the song. 	|
-| `hasVocals` 	| Whether if the song has vocals or not. 	|
+# Stage
+## Charting
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `curStage` 	| The current stage within the song.  	| `String` 	|
+| `hasVocals` 	| Whether the song has vocals enabled to be played or not. 	| `Boolean` 	|
+| `scrollSpeed` 	| The starting scroll speed of the song. 	| `Float` 	|
+| `bpm` 	| The starting BPM (Beats Per Minute) of the song. 	| `Float` 	|
+| `curBpm` 	| The current BPM (Beats Per Minute) of the song. May change from different parts of the song. 	| `Float` 	|
+| `crochet` 	| The amount of time intervals between beats in a section. 	| `Float` 	|
+| `stepChrochet` 	| The amount of time intervals between steps in a section. 	| `Float` 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
 
-| Variables 	| Property Shortcuts 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
+| `curStage` 	| `getPropertyFromClass('states.PlayState', 'curStage')` 	|
+| `hasVocals` 	| `getPropertyFromClass('states.PlayState', 'SONG.needsVoices')` 	|
+| `scrollSpeed` 	| `getPropertyFromClass('states.PlayState', 'SONG.speed')` 	|
 | `bpm` 	| `getPropertyFromClass('states.PlayState', 'SONG.bpm')` 	|
 | `curBpm` 	| `getPropertyFromClass('backend.Conductor', 'bpm')` 	|
-| `scrollSpeed` 	| `getPropertyFromClass('states.PlayState', 'SONG.speed')` 	|
 | `crochet` 	| `getPropertyFromClass('backend.Conductor', 'crochet')` 	|
 | `stepChrochet` 	| `getPropertyFromClass('backend.Conductor', 'stepCrochet')` 	|
+
+</p>
+</details>
+
+<details><summary><b>All Shortcut to (Deprecated; Pre-Source Code Overhual):</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
+|---	|---	|
+| `curStage` 	| `getPropertyFromClass('PlayState', 'curStage')` 	|
+| `hasVocals` 	| `getPropertyFromClass('PlayState', 'SONG.needsVoices')` 	|
+| `scrollSpeed` 	| `getPropertyFromClass('PlayState', 'SONG.speed')` 	|
+| `bpm` 	| `getPropertyFromClass('PlayState', 'SONG.bpm')` 	|
+| `curBpm` 	| `getPropertyFromClass('Conductor', 'bpm')` 	|
+| `crochet` 	| `getPropertyFromClass('Conductor', 'crochet')` 	|
+| `stepChrochet` 	| `getPropertyFromClass('Conductor', 'stepCrochet')` 	|
+
+</p>
+</details>
+
+## Data
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `week` 	| The stage's week name. 	| `String` 	|
+| `weekRaw` 	| The stage's week ID number, based on the order of the weeks. 	| `String` 	|
+| `songName` 	| The stage's song name. 	| `String` 	|
+| `songPath` 	| The stage's song path folder. 	| `String` 	|
+| `songLength` 	| The stage's song length in milliseconds.  	| `String` 	|
+| `loadedSongName` 	| The freeplay name of the song. 	| `String` 	|
+| `loadedSongPath` 	| The freeplay path folder of the song. 	| `String` 	|
+| `difficulty` 	| The stage's difficulty ID number, based on the order of its difficulties. 	| `String` 	|
+| `difficultyName` 	| The stage's difficulty name, always in english. 	| `String` 	|
+| `difficultyNameTranslation` 	| The stage's translated difficulty name, based on its current language set to. 	| `String` 	|
+| `difficultyPath` 	| The stage's difficulty path folder. 	| `String` 	|
+
+<details><summary><b>All Shortcut to:</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
+|---	|---	|
+| `week` 	| `getPropertyFromClass('backend.WeekData', 'weeksList', true)[weekRaw]` 	|
+| `weekRaw` 	| `getPropertyFromClass('states.PlayState', 'storyWeek')` 	|
 | `songName` 	| `getPropertyFromClass('states.PlayState', 'SONG.song')` 	|
 | `songPath` 	| `callMethodFromClass('backend.Paths', 'formatToSongPath', {songName})` 	|
 | `songLength` 	| `getPropertyFromClass('flixel.FlxG', 'sound.music.length')` 	|
@@ -58,134 +73,158 @@
 | `difficultyName` 	| `callMethodFromClass('backend.Difficulty', 'getString', {difficulty, false})` 	|
 | `difficultyNameTranslation` 	| `callMethodFromClass('backend.Difficulty', 'getString', {difficulty, true})` 	|
 | `difficultyPath` 	| `callMethodFromClass('backend.Paths', 'formatToSongPath', {difficultyName})` 	|
-| `weekRaw` 	| `getPropertyFromClass('states.PlayState', 'storyWeek')` 	|
-| `week` 	| `getPropertyFromClass('backend.WeekData', 'weeksList, true)[weekRaw]` 	|
-| `isStoryMode` 	| `getPropertyFromClass('states.PlayState', 'isStoryMode')` 	|
-| `startedCountdown` 	| `getProperty('startedCountdown')` 	|
-| `seenCutscene` 	| `getPropertyFromClass('states.PlayState', 'seenCutscene')` 	|
-| `curStage` 	| `getPropertyFromClass('states.PlayState', 'curStage')` 	|
-| `hasVocals` 	| `getPropertyFromClass('states.PlayState', 'SONG.needsVoices')` 	|
 
 </p>
 </details>
 
-<details><summary><b>All Shortcut to (Deprecated):</b></summary>
+<details><summary><b>All Shortcut to (Deprecated; Pre-Source Code Overhual):</b></summary>
 <p>
 
-| Variables 	| Property Shortcuts 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
-| `bpm` 	| `getPropertyFromClass('PlayState', 'SONG.bpm')` 	|
-| `curBpm` 	| `getPropertyFromClass('Conductor', 'bpm')` 	|
-| `scrollSpeed` 	| `getPropertyFromClass('PlayState', 'SONG.speed')` 	|
-| `crochet` 	| `getPropertyFromClass('Conductor', 'crochet')` 	|
-| `stepChrochet` 	| `getPropertyFromClass('Conductor', 'stepCrochet')` 	|
+| `week` 	| `getPropertyFromClass('WeekData', 'weeksList['..weekRaw..']')` 	|
+| `weekRaw` 	| `getPropertyFromClass('PlayState', 'storyWeek')` 	|
 | `songName` 	| `getPropertyFromClass('PlayState', 'SONG.song')` 	|
 | `songPath` 	| `runHaxeCode('Paths.formatToSongPath('..songName..');')` 	|
 | `songLength` 	| `getPropertyFromClass('flixel.FlxG', 'sound.music.length')` 	|
-| `loadedSongName` 	| None-Existent; Only in `1.0` Pre-Release version. 	|
-| `loadedSongPath` 	| None-Existent; Only in `1.0` Pre-Release version. 	|
+| `loadedSongName` 	| _Not Available; Only at `1.0` Pre-Release version._ 	|
+| `loadedSongPath` 	| _Not Available; Only at `1.0` Pre-Release version._ 	|
 | `difficulty` 	| `getPropertyFromClass('PlayState', 'storyDifficulty')` 	|
 | `difficultyName` 	| `getPropertyFromClass('CoolUtil', 'difficulties['..difficulty..']')` 	|
-| `difficultyNameTranslation` 	| None-Existent; Only in `1.0` Pre-Release version. 	|
+| `difficultyNameTranslation` 	| _Not Available; Only at `1.0` Pre-Release version._ 	|
 | `difficultyPath` 	| `runHaxeCode('Paths.formatToSongPath(Difficulty.getString());')` 	|
-| `weekRaw` 	| `getPropertyFromClass('PlayState', 'storyWeek')` 	|
-| `week` 	| `getPropertyFromClass('WeekData', 'weeksList['..weekRaw..']')` 	|
-| `isStoryMode` 	| `getPropertyFromClass('PlayState', 'isStoryMode')` 	|
+
+</p>
+</details>
+
+## In-Game
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `startedCountdown` 	| Whether the countdown has been started or not.  	| `Boolean` 	|
+| `seenCutscene` 	| Whether the cutscene has been already seen or not. This will set to `true`, if the song<br>has been restarted or you've died _(skill issue)_. Useful for not seeing the cutscene<br>multiple times. 	| `Boolean` 	|
+| `isStoryMode` 	| Whether is it in story mode or not. 	| `Boolean` 	|
+| `inGameOver` 	| Whether the player died from skill issue or not. 	| `Boolean` 	|
+
+<details><summary><b>All Shortcut to:</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
+|---	|---	|
 | `startedCountdown` 	| `getProperty('startedCountdown')` 	|
+| `seenCutscene` 	| `getPropertyFromClass('states.PlayState', 'seenCutscene')` 	|
+| `isStoryMode` 	| `getPropertyFromClass('states.PlayState', 'isStoryMode')` 	|
+| `inGameOver` 	| _None_ 	|
+
+</p>
+</details>
+
+<details><summary><b>All Shortcut to (Deprecated; Pre-Source Code Overhual):</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
+|---	|---	|
+| `startedCountdown` 	| _No Changes_ 	|
 | `seenCutscene` 	| `getPropertyFromClass('PlayState', 'seenCutscene')` 	|
-| `curStage` 	| `getPropertyFromClass('PlayState', 'curStage')` 	|
-| `hasVocals` 	| `getPropertyFromClass('PlayState', 'SONG.needsVoices')` 	|
+| `isStoryMode` 	| `getPropertyFromClass('PlayState', 'isStoryMode')` 	|
+| `inGameOver` 	| _None_ 	|
 
 </p>
 </details>
 
 ***
 
-# PlayState Variables
-| Variables 	| Description 	|
-|---	|---	|
-| `curStep` 	| The current step per number; Recommended to use in `onStepHit()` callback. 	|
-| `curBeat` 	| The current beat per number; Recommended to use in `onBeatHit()` callback. 	|
-| `curDecStep` 	| The current step per number in decimals; Recommended to use in `onStepHit()` callback. 	|
-| `curDecBeat` 	| The current beat per number in decimals; Recommended to use in `onBeatHit()` callback. 	|
-| `curSection` 	| The current section per number; Recommended to use in `onSectionHit()` callback. 	|
-| `score` 	| The current score you gained. 	|
-| `misses` 	| The current misses you gained. 	|
-| `hits` 	| The current note hits you gained. 	|
-| `combo` 	| The current combo you gained. 	|
-| `rating` 	| The current rating percent; Goes from `0` to `1`. 	|
-| `ratingName` 	| The current rating name. 	|
-| `ratingFC` 	| The current rating combo. 	|
-| `mustHitSection` 	| Whether the section is intended for the player or not, from the chart editor. 	|
-| `gfSection` 	| Whether the section is intended for girlfriend or not, from the chart editor. 	|
-| `altAnim` 	| Whether the section is in alt-animation, from the chart editor. 	|
-| `inGameOver` 	| Whether if the player is in the game-over screen or not. 	|
-| `version` 	| The current version of Psych Engine. 	|
-| `builTarget` 	| The current build target of Psych Engine.  	|
+# Gameplay
+## Charting
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `curStep` 	| The current steps per-chart section; recommended to use in `onStepHit()` event callback. 	| `Int` 	|
+| `curBeat` 	| The current beats per-chart section; recommended to use in `onBeatHit()` event callback. 	| `Int` 	|
+| `curSection` 	| The current sections per-chart section; recommended to use in `onSectionHit()` event callback. 	| `Int` 	|
+| `curDecStep` 	| The current steps in decimals (floating-point) per-char section; recommended to use <br>in `onStepHit()` event callback. 	| `Float` 	|
+| `curDecBeat` 	| The current beats in decimals (floating-point) per-char section; recommended to use <br>in `onBeatHit()` event callback. 	| `Float` 	|
+| `mustHitSection` 	| Whether the section is intended for the player or opponent, from the chart editor. 	| `Boolean` 	|
+| `altAnim` 	| Whether the section is intended for to play alternate animation characters, from the chart editor. 	| `Boolean` 	|
+| `gfSection` 	| Whether the section is intended for the girlfriend, from the chart editor. 	| `Boolean` 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
 
-| Variables 	| Description 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
 | `curStep` 	| `getProperty('curStep')` 	|
 | `curBeat` 	| `getProperty('curBeat')` 	|
+| `curSection` 	| `getProperty('curSection')` 	|
 | `curDecStep` 	| `getProperty('curDecStep')` 	|
 | `curDecBeat` 	| `getProperty('curDecBeat')` 	|
-| `curSection` 	| `getProperty('curSection')` 	|
-| `score` 	| `getProperty('songScore')` 	|
-| `misses` 	| `getProperty('songMisses')` 	|
-| `hits` 	| `getProperty('songHits')` 	|
-| `combo` 	| `getProperty('combo')` 	|
-| `rating` 	| `getProperty('ratingPercent')` 	|
-| `ratingName` 	| `getProperty('ratingName')` 	|
-| `ratingFC` 	| `getProperty('ratingFC')` 	|
 | `mustHitSection` 	| `getPropertyFromClass('states.PlayState', 'SONG.notes', true)[curSection]['mustHitSection']` 	|
-| `gfSection` 	| `getPropertyFromClass('states.PlayState', 'SONG.notes', true)[curSection]['gfSection']` 	|
 | `altAnim` 	| `getPropertyFromClass('states.PlayState', 'SONG.notes', true)[curSection]['altAnim']` 	|
-| `inGameOver` 	| Non-Existent 	|
-| `version` 	| `getPropertyFromClass('states.MainMenuState', 'psychEngineVersion')` 	|
-| `builTarget` 	| `callMethodFromClass('psychlua.LuaUtils', 'getBuildTarget')` 	|
+| `gfSection` 	| `getPropertyFromClass('states.PlayState', 'SONG.notes', true)[curSection]['gfSection']` 	|
 
 </p>
 </details>
 
-<details><summary><b>All Shortcut to (Deprecated):</b></summary>
+<details><summary><b>All Shortcut to (Deprecated; Pre-Source Code Overhual):</b></summary>
 <p>
 
-| Variables 	| Description 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
+| `curStep` 	| _No Changes_ 	|
+| `curBeat` 	| _No Changes_ 	|
+| `curSection` 	| _No Changes_ 	|
+| `curDecStep` 	| _No Changes_ 	|
+| `curDecBeat` 	| _No Changes_ 	|
 | `mustHitSection` 	| `getPropertyFromClass('PlayState', 'SONG.notes['..curSection..'].mustHitSection')` 	|
-| `gfSection` 	| `getPropertyFromClass('PlayState', 'SONG.notes['..curSection..'].gfSection')` 	|
-| `altAnim` 	| `getPropertyFromClass('PlayState', 'SONG.notes['..curSection..'].altAnim')` 	|
-| `version` 	| `getPropertyFromClass('MainMenuState', 'psychEngineVersion')` 	|
+| `altAnim` 	| `getPropertyFromClass('PlayState', 'SONG.notes['..curSection..'].gfSection')` 	|
+| `gfSection` 	| `getPropertyFromClass('PlayState', 'SONG.notes['..curSection..'].altAnim')` 	|
 
 </p>
 </details>
 
-***
-
-# Gameplay Setting Variables
-
-| Variables 	| Description 	|
-|---	|---	|
-| `healthGainMult` 	| The amount of health gain when hitting a note. 	|
-| `healthLossMult` 	| The amount of health loss when missing/missinputting a note. 	|
-| `playbackRate` 	| The amount of play-back rate multiplier. 	|
-| `guitarHeroSustains` 	| Whether the sustain notes (long notes) can be pressed again when missed. 	|
-| `instakillOnMiss` 	| Whether if any miss will intakill you immediately. 	|
-| `botPlay` 	| Whether if botplay is enable in gameplay or not. 	|
-| `practice` 	| Whether if practice mode is enable in gameplay or not. 	|
+## Ratings
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `score` 	| The current score you've gained when playing. 	| `Int` 	|
+| `misses` 	| The current misses you've gained when playing. 	| `Int` 	|
+| `combo` 	| The current combo you've gained when playing. 	| `Int` 	|
+| `hits` 	| The current note hits you've gained when playing. 	| `Int` 	|
+| `rating` 	| The current rating accuracy percent; Goes from `0` to `1`. 	| `Int` 	|
+| `ratingName` 	| The current rating name. 	| `String` 	|
+| `ratingFC` 	| The current rating combo name. 	| `String` 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
 
-| Variables 	| Shortcuts 	|
+| Variables 	| Shortcut 	|
+|---	|---	|
+| `score` 	| `getProperty('songScore')` 	|
+| `misses` 	| `getProperty('songMisses')` 	|
+| `combo` 	| `getProperty('combo')` 	|
+| `hits` 	| `getProperty('songHits')` 	|
+| `rating` 	| `getProperty('ratingPercent')` 	|
+| `ratingName` 	| `getProperty('ratingName')` 	|
+| `ratingFC` 	| `getProperty('ratingFC')` 	|
+
+</p>
+</details>
+
+## Option Settings
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `healthGainMult` 	| The amount of health gain multiplier when hittin notes. 	| `Float` 	|
+| `healthLossMult` 	| The amount of health loss multiplier when missing notes. 	| `Float` 	|
+| `playbackRate` 	| The amount playback rate (speed) when playing a song. 	| `Float` 	|
+| `instakillOnMiss` 	| Whether missing a note grants a insta-kill or not. 	| `Boolean` 	|
+| `botPlay` 	| Whether botplay will be enabled in gameplay or not. 	| `Boolean` 	|
+| `practice` 	| Whether practice mode will be enabled in gameplay or not. _(Holy fuck, Geometry Dash reference)_ 	| `Boolean` 	|
+
+<details><summary><b>All Shortcut to:</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
 |---	|---	|
 | `healthGainMult` 	| `getProperty('healthGain')` 	|
 | `healthLossMult` 	| `getProperty('healthLoss')` 	|
 | `playbackRate` 	| `getProperty('playbackRate')` 	|
-| `guitarHeroSustains` 	| `getProperty('guitarHeroSustains')` 	|
 | `instakillOnMiss` 	| `getProperty('instakillOnMiss')` 	|
 | `botPlay` 	| `getProperty('cpuControlled')` 	|
 | `practice` 	| `getProperty('practiceMode')` 	|
@@ -195,35 +234,34 @@
 
 ***
 
-# Client Preferences Variables
-| Variables 	| Description 	|
-|---	|---	|
-| `downscroll` 	| Whether if downscroll is enable in gameplay or not. 	|
-| `middlescroll` 	| Whether if middlescroll is enable in gameplay or not. 	|
-| `ghostTapping` 	| Whether if ghost-tapping is enable in gameplay or not. 	|
-| `hideHud` 	| Whether if the HUD elements are hidden in gameplay or not. 	|
-| `scoreZoom` 	| Whether if the score text will zoom when hitting a note. 	|
-| `cameraZoomOnBeat` 	| Whether the camera should zoom on every beat or not. If enabled<br>the "Add Camera Zoom" event will be disable. 	|
-| `flashingLights` 	| Whether if flashing lights are enable or not. This is recommended<br>if you're suffering from epilepsy. 	|
-| `lowQuality` 	| Whether if low quality is enabled or not. This will remove <br>any objects that might cause significant lag. 	|
-| `shadersEnabled` 	| Whether if shaders will be displayed or not. This is recommended<br>if the shaders are causing lag. 	|
-| `noResetButton` 	| Whether if the reset button is enabled or not. 	|
-| `timeBarType` 	| The current display of the time bar format. 	|
-| `noteOffset` 	| The current note offsets, displayed in milliseconds; Goes from `0` to `500`. 	|
-| `healthBarAlpha` 	| The current alpha/opacity of the healthbar. 	|
-| `scriptName` 	| The current script name that is running. 	|
-| `currentModDirectory` 	| The current mod folder directory that it's in. 	|
-| `framerate` 	| The framerate capped value. 	|
-| `noteSkin` 	| The current note skin you've selected. 	|
-| `noteSkinPostfix` 	| The note skin's suffix name; Example: `-future`. 	|
-| `splashSkin` 	| The current splash skin you've selected. 	|
-| `splashSkinPostfix` 	| The splash skin's suffix name; Example: `-future`. 	|
-| `splashAlpha` 	| The current alpha/opacity of the splash skin. 	|
+# Client Preferences
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `downscroll` 	| Whether if downscroll is enabled in gameplay or not. 	| `Boolean` 	|
+| `middlescroll` 	| Whether if middlescroll is enabled in gameplay or not. 	| `Boolean` 	|
+| `ghostTapping` 	| Whether if ghost tapping is enabled in gameplay or not. 	| `Boolean` 	|
+| `hideHud` 	| Whether if the HUD elements are hidden in gameplay or not. 	| `Boolean` 	|
+| `scoreZoom` 	| Whether the score will zoom when hitting notes or not. 	| `Boolean` 	|
+| `cameraZoomOnBeat` 	| Whether the camera will zoom on each beat of the song. 	| `Boolean` 	|
+| `guitarHeroSustains` 	| Whether the sustain notes (long notes) can be pressed again when missed. 	| `Boolean` 	|
+| `noResetButton` 	| Whether the reset button is enabled or not. 	| `Boolean` 	|
+| `flashingLights` 	| Whether flashing lights are enabled or not. This is recommended to use when flashing <br>lights are present on the song. To prevent seizures who are suffering from<br>Photosensitive epilepsy. 	| `Boolean` 	|
+| `lowQuality` 	| Whether low quality is enabled or not. This is recommended to use for objects that<br>might cause lag on lower-end devices. 	| `Boolean` 	|
+| `shadersEnabled` 	| Whether shaders being displayed is enabled or not. This is recommended for preventing<br>lag on lower-end devices and prevent simulation sickness. 	| `Boolean` 	|
+| `timeBarType` 	| The current time bar text display format. 	| `String` 	|
+| `noteOffset` 	| The current note offset when hitting notes, displayed in milliseconds; Goes from `0` to `500`. 	| `Float` 	|
+| `healthBarAlpha` 	| The current alpha/opacity of the health bar, useful if you're having trouble on seeing <br>incoming notes. 	| `Float` 	|
+| `framerate` 	| The current frame rate for the game to display on screen. Recommended to capped at a certain value to match your computer's frame rate. 	| `Int` 	|
+| `noteSkin` 	| The current selected note skin name you've selected. 	| `String` 	|
+| `noteSkinPostfix` 	| The current selected note skin suffix name you've selected. 	| `String` 	|
+| `splashSkin` 	| The current selected splash skin name you've selected. 	| `String` 	|
+| `splashSkinPostfix` 	| The current selected splash skin suffix name you've selected. 	| `String` 	|
+| `splashAlpha` 	| The current alpha/opacity of the splash skin. 	| `Float` 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
 
-| Variables 	| Shortcuts 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
 | `downscroll` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.downScroll')` 	|
 | `middlescroll` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.middleScroll')` 	|
@@ -231,15 +269,14 @@
 | `hideHud` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.hideHud')` 	|
 | `scoreZoom` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.scoreZoom')` 	|
 | `cameraZoomOnBeat` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.camZooms')` 	|
+| `guitarHeroSustains` 	| `getProperty('guitarHeroSustains')` 	|
+| `noResetButton` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.noReset')` 	|
 | `flashingLights` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.flashing')` 	|
 | `lowQuality` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.lowQuality')` 	|
 | `shadersEnabled` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.shaders')` 	|
-| `noResetButton` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.noReset')` 	|
 | `timeBarType` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.timeBarType')` 	|
 | `noteOffset` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.noteOffset')` 	|
 | `healthBarAlpha` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.healthBarAlpha')` 	|
-| `scriptName` 	| Non-Existent 	|
-| `currentModDirectory` 	| `getPropertyFromClass('backend.Mods', 'currentModDirectory')` 	|
 | `framerate` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.framerate')` 	|
 | `noteSkin` 	| `getPropertyFromClass('backend.ClientPrefs', 'data.noteSkin')` 	|
 | `noteSkinPostfix` 	| `callMethodFromClass('objects.Note', 'getNoteSkinPostfix', {''})` 	|
@@ -250,10 +287,10 @@
 </p>
 </details>
 
-<details><summary><b>All Shortcut to (Deprecated):</b></summary>
+<details><summary><b>All Shortcut to (Deprecated; Pre-Source Code Overhual):</b></summary>
 <p>
 
-| Variables 	| Shortcuts 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
 | `downscroll` 	| `getPropertyFromClass('ClientPrefs', 'downScroll')` 	|
 | `middlescroll` 	| `getPropertyFromClass('ClientPrefs', 'middleScroll')` 	|
@@ -261,20 +298,19 @@
 | `hideHud` 	| `getPropertyFromClass('ClientPrefs', 'hideHud')` 	|
 | `scoreZoom` 	| `getPropertyFromClass('ClientPrefs', 'scoreZoom')` 	|
 | `cameraZoomOnBeat` 	| `getPropertyFromClass('ClientPrefs', 'camZooms')` 	|
+| `guitarHeroSustains` 	| _No Changes_ 	|
+| `noResetButton` 	| `getPropertyFromClass('ClientPrefs', 'noReset')` 	|
 | `flashingLights` 	| `getPropertyFromClass('ClientPrefs', 'flashing')` 	|
 | `lowQuality` 	| `getPropertyFromClass('ClientPrefs', 'lowQuality')` 	|
 | `shadersEnabled` 	| `getPropertyFromClass('ClientPrefs', 'shaders')` 	|
-| `noResetButton` 	| `getPropertyFromClass('ClientPrefs', 'noReset')` 	|
 | `timeBarType` 	| `getPropertyFromClass('ClientPrefs', 'timeBarType')` 	|
 | `noteOffset` 	| `getPropertyFromClass('ClientPrefs', 'noteOffset')` 	|
 | `healthBarAlpha` 	| `getPropertyFromClass('ClientPrefs', 'healthBarAlpha')` 	|
-| `scriptName` 	| Non-Existent 	|
-| `currentModDirectory` 	| `getPropertyFromClass('Mods', 'currentModDirectory')` 	|
 | `framerate` 	| `getPropertyFromClass('ClientPrefs', 'framerate')` 	|
 | `noteSkin` 	| `getPropertyFromClass('ClientPrefs', 'noteSkin')` 	|
-| `noteSkinPostfix` 	| Non-Existent; Only in `0.7.0` version. 	|
+| `noteSkinPostfix` 	| _Not Available; Only at `0.7.0` Release version._ 	|
 | `splashSkin` 	| `getPropertyFromClass('ClientPrefs', 'splashSkin')` 	|
-| `splashSkinPostfix` 	| Non-Existent; Only in `0.7.0` version. 	|
+| `splashSkinPostfix` 	| _Not Available; Only at `0.7.0` Release version._ 	|
 | `splashAlpha` 	| `getPropertyFromClass('ClientPrefs', 'splashAlpha')` 	|
 
 </p>
@@ -282,69 +318,41 @@
 
 ***
 
-# Miscellaneous Variables
-| Variables 	| Description 	|
-|---	|---	|
-| `screenWidth` 	| The current width value of the game window; Default value: `1280` 	|
-| `screenHeight` 	| The current height value of the game window; Default value: `720` 	|
-
-
-<details><summary><b>All Shortcut to:</b></summary>
-<p>
-
-| Variables 	| Shortcuts 	|
-|---	|---	|
-| `screenWidth` 	| `getPropertyFromClass('flixel.FlxG', 'width')` 	|
-| `screenHeight` 	| `getPropertyFromClass('flixel.FlxG', 'height')` 	|
-
-</p>
-</details>
-
-<details><summary><b>Removed Variables:</b></summary>
-<p>
-
-| Variables 	| Description 	|
-|---	|---	|
-| `cameraX` 	| The current x-position of the camera. 	|
-| `cameraY` 	| The current y-position of the camera. 	|
+# Characters
+## Names
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `boyfriendName` 	| The current boyfriend (player) character name. 	| `String` 	|
+| `dadName` 	| The current dad (opponent) character name. 	| `String` 	|
+| `gfName` 	| The current girlfriend (supporting) character name. 	| `String` 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
 
-| Variables 	| Shortcuts 	|
-|---	|---	|
-| `cameraX` 	| `getProperty('camFollow.x')` 	|
-| `cameraY` 	| `getProperty('camFollow.y')` 	|
-
-</p>
-</details>
-
-</p>
-</details>
-
-***
-
-# Character Variables
-| Variables 	| Description 	|
-|---	|---	|
-| `boyfriendName` 	| The current boyfriend (player) character name. 	|
-| `dadName` 	| The current dad (opponent) character name. 	|
-| `gfName` 	| The current girlfriend character name. 	|
-| `defaultBoyfriendX` 	| The default x-position of the boyfriend (player) character. 	|
-| `defaultBoyfriendY` 	| The default y-position of the boyfriend (player) character. 	|
-| `defaultOpponentX` 	| The default x-position of the dad (opponent) character. 	|
-| `defaultOpponentY` 	| The default y-position of the dad (opponent) character. 	|
-| `defaultGirlfriendX` 	| The default x-position of the girfriend character. 	|
-| `defaultGirlfriendY` 	| The default y-position of the girfriend character. 	|
-
-<details><summary><b>All Shortcut to:</b></summary>
-<p>
-
-| Variables 	| Shortcuts 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
 | `boyfriendName` 	| `getProperty('boyfriend.curCharacter')` 	|
 | `dadName` 	| `getProperty('dad.curCharacter')` 	|
 | `gfName` 	| `getProperty('gf.curCharacter')` 	|
+
+</p>
+</details>
+
+## Positions
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `defaultBoyfriendX` 	| The default boyfriend (player) character x-position of the stage. 	| `Float` 	|
+| `defaultBoyfriendY` 	| The default boyfriend (player) character y-position of the stage. 	| `Float` 	|
+| `defaultOpponentX` 	| The default dad (opponent) character x-position of the stage. 	| `Float` 	|
+| `defaultOpponentY` 	| The default dad (opponent) character y-position of the stage. 	| `Float` 	|
+| `defaultGirlfriendX` 	| The default girlfriend (supporting) character x-position of the stage. 	| `Float` 	|
+| `defaultGirlfriendY` 	| The default girlfriend (supporting) character x-position of the stage. 	| `Float` 	|
+
+<details><summary><b>All Shortcut to:</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
+|---	|---	|
 | `defaultBoyfriendX` 	| `getProperty('BF_X')` 	|
 | `defaultBoyfriendY` 	| `getProperty('BF_Y')` 	|
 | `defaultOpponentX` 	| `getProperty('DAD_X')` 	|
@@ -357,23 +365,23 @@
 
 ***
 
-# Strum Receptor Variables
-## Player Strum Receptors
-| Variables 	| Description 	| Default Value 	|
-|---	|---	|---	|
-| `defaultPlayerStrumX0` 	| The default x-position of the player's left arrow. 	| `732` 	|
-| `defaultPlayerStrumX1` 	| The default x-position of the player's down arrow. 	| `844` 	|
-| `defaultPlayerStrumX2` 	| The default x-position of the player's up arrow. 	| `956` 	|
-| `defaultPlayerStrumX3` 	| The default x-position of the player's right arrow. 	| `1068` 	|
-| `defaultPlayerStrumY0` 	| The default y-position of the player's left arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultPlayerStrumY1` 	| The default y-position of the player's down arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultPlayerStrumY2` 	| The default y-position of the player's up arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultPlayerStrumY3` 	| The default y-position of the opponent's right arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
+# Strum Receptor
+## Player Strums
+| Variables 	| Description 	| Type 	| Default Value 	|
+|---	|---	|---	|---	|
+| `defaultPlayerStrumX0` 	| The default x-position of the player's left strum arrow. 	| `Float` 	| `732` 	|
+| `defaultPlayerStrumX1` 	| The default x-position of the player's down strum arrow. 	| `Float` 	| `844` 	|
+| `defaultPlayerStrumX2` 	| The default x-position of the player's up strum arrow. 	| `Float` 	| `956` 	|
+| `defaultPlayerStrumX3` 	| The default x-position of the player's right strum arrow. 	| `Float` 	| `1068` 	|
+| `defaultPlayerStrumY0` 	| The default y-position of the player's left strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
+| `defaultPlayerStrumY1` 	| The default y-position of the player's down strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
+| `defaultPlayerStrumY2` 	| The default y-position of the player's up strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
+| `defaultPlayerStrumY3` 	| The default y-position of the player's right strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
 
-| Variables 	| Description 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
 | `defaultPlayerStrumX0` 	| `getPropertyFromGroup('playerStrums', 0, 'x')` 	|
 | `defaultPlayerStrumX1` 	| `getPropertyFromGroup('playerStrums', 1, 'x')` 	|
@@ -387,22 +395,22 @@
 </p>
 </details>
 
-## Opponent Strum Receptors
-| Variables 	| Description 	| Default Value 	|
-|---	|---	|---	|
-| `defaultOpponentStrumX0` 	| The default x-position of the <br>opponent's left arrow. 	| `92` 	|
-| `defaultOpponentStrumX1` 	| The default x-position of the <br>opponent's down arrow. 	| `204` 	|
-| `defaultOpponentStrumX2` 	| The default x-position of the <br>opponent's up arrow. 	| `316` 	|
-| `defaultOpponentStrumX3` 	| The default x-position of the <br>opponent's right arrow. 	| `428` 	|
-| `defaultOpponentStrumY0` 	| The default y-position of the <br>opponent's left arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultOpponentStrumY1` 	| The default y-position of the <br>opponent's down arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultOpponentStrumY2` 	| The default y-position of the <br>opponent's up arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
-| `defaultOpponentStrumY3` 	| The default y-position of the <br>opponent's right arrow. 	| `50` (Upscroll); `570` (Downscroll) 	|
+## Opponent Strums
+| Variables 	| Description 	| Type 	| Default Value 	|
+|---	|---	|---	|---	|
+| `defaultOpponentStrumX0` 	| The default x-position of the opponent's <br>left strum arrow. 	| `Float` 	| `92` 	|
+| `defaultOpponentStrumX1` 	| The default x-position of the opponent's <br>down strum arrow. 	| `Float` 	| `204` 	|
+| `defaultOpponentStrumX2` 	| The default x-position of the opponent's <br>up strum arrow. 	| `Float` 	| `316` 	|
+| `defaultOpponentStrumX3` 	| The default x-position of the opponent's <br>right strum arrow. 	| `Float` 	| `428` 	|
+| `defaultOpponentStrumY0` 	| The default y-position of the opponent's <br>left strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
+| `defaultOpponentStrumY1` 	| The default y-position of the opponent's <br>down strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
+| `defaultOpponentStrumY2` 	| The default y-position of the opponent's <br>up strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
+| `defaultOpponentStrumY3` 	| The default y-position of the opponent's <br>right strum arrow. 	| `Float` 	| **Upscroll**: `50` **DownScroll**: `570` 	|
 
 <details><summary><b>All Shortcut to:</b></summary>
 <p>
 
-| Variables 	| Descriptions 	|
+| Variables 	| Shortcut 	|
 |---	|---	|
 | `defaultOpponentStrumX0` 	| `getPropertyFromGroup('opponentStrums', 0, 'x')` 	|
 | `defaultOpponentStrumX1` 	| `getPropertyFromGroup('opponentStrums', 1, 'x')` 	|
@@ -415,3 +423,61 @@
 
 </p>
 </details>
+
+***
+
+# Application
+| Variables 	| Description 	| Type 	|
+|---	|---	|---	|
+| `screenWidth` 	| The current width of the screen in game pixels. 	| `Float` 	|
+| `screenHeight` 	| The current height of the screen in game pixels. 	| `Float` 	|
+| `version` 	| The current version of Psych Engine. 	| `String` 	|
+| `buildTarget` 	| The current build target (device) of Psych Engine. 	| `String` 	|
+| `scriptName` 	| The current script name that's running from. 	| `String` 	|
+| `currentModDirectory` 	| The current mod folder that's running in. 	| `String` 	|
+
+<details><summary><b>All Shortcut to:</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
+|---	|---	|
+| `screenWidth` 	| `getPropertyFromClass('flixel.FlxG', 'width')` 	|
+| `screenHeight` 	| `getPropertyFromClass('flixel.FlxG', 'height')` 	|
+| `version` 	| `getPropertyFromClass('MainMenuState', 'psychEngineVersion')` 	|
+| `buildTarget` 	| `callMethodFromClass('psychlua.LuaUtils', 'getBuildTarget')` 	|
+| `scriptName` 	| _None_ 	|
+| `currentModDirectory` 	| `getPropertyFromClass('backend.Mods', 'currentModDirectory')` 	|
+
+</p>
+</details>
+
+<details><summary><b>All Shortcut to (Deprecated; Pre-Source Code Overhual):</b></summary>
+<p>
+
+| Variables 	| Shortcut 	|
+|---	|---	|
+| `screenWidth` 	| _No Changes_ 	|
+| `screenHeight` 	| _No Changes_ 	|
+| `version` 	| _No Changes_ 	|
+| `buildTarget` 	| _None_ 	|
+| `scriptName` 	| _None_ 	|
+| `currentModDirectory` 	| `getPropertyFromClass('Mods', 'currentModDirectory')` 	|
+
+</p>
+</details>
+
+***
+
+# Debugging
+> [!NOTE]
+> _For special variables that are "settable", meaning you can re-assign new values manually, for instance: `luaDebugMode = true`._
+
+| Variables 	| Description 	| Type 	| Settable 	|
+|---	|---	|---	|---	|
+| `luaDebugMode` 	| Enables the ability to see hidden error messages, recommended if you're<br>coding. 	| `Boolean` 	| `true` 	|
+| `luaDeprecatedWarnings` 	| Enables the ability to show deprecated warnings for deprecated functions.<br>Recommended to disable if you're using some deprecated functions. 	| `Boolean` 	| `true` 	|
+| `Function_Continue` 	| Enables the event callbacks functionality. 	| `String` 	| `false` 	|
+| `Function_Stop` 	| Disables the event callbacks functionality. 	| `String` 	| `false` 	|
+| `Function_StopLua` 	| Disables the event callbacks functionality, only in Lua. 	| `String` 	| `false` 	|
+| `Function_StopHScript` 	| Disables the event callbacks functionality, only in HScript. 	| `String` 	| `false` 	|
+| `Function_StopAll` 	| Disables the event callbacks functionality, only both in Lua and HScript. 	| `String` 	| `false` 	|
