@@ -20,12 +20,12 @@ function onCreate() {
 Furthermore functions and variables from Psych Engine can only have their functionality working exclusively to that event callback. If called outside or in different event callbacks, it will either only have nothing, un-updated, or a constant value. A great example of this is the `curBeat` variable, it will change on every beat of the section. When called from outside, it will remain constant, whereas when called from separate event callbacks, it will either remain constant or updated.
 
 ## Toggleability
-> *For more information; Main article:* [Toggleability]()
+> *For more information; Main article:* [Toggleability](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Event-Callbacks-%E2%80%90-Toggleability)
 
 Event callbacks have a special ability to completely disable their functionality together. This special functionality can be used for creating custom functionality for that callback or just completely disabling it. To disable the callback's functionality completely, just return the `Function_Stop` variable within the said callback to disable.
 
 ## Dynamic Callbacks
-> *For more information; Main article:* [Dynamic Callbacks]()
+> *For more information; Main article:* [Dynamic Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Haxe-Script-API:-Event-Callbacks-%E2%80%90-Dynamic-Callbacks)
 
 Dynamic callbacks are a special unqiue callbacks that are only exclusive to HScripts entirely. They have the ability to override the original functionality of the callback. 
 
