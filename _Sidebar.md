@@ -14,7 +14,7 @@
 ## Lua Script API
 - [Event Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Event-Callbacks)
      - [Toggleability](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Event-Callbacks-%E2%80%90-Toggleability)
-     - [Dynamic Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Event-Callbacks-%E2%80%90-Dynamic-Callbacks)
+     - [Dynamic Callbacks](https://github.com/Meme1079/PsychWiki/wiki/Haxe-Script-API:-Event-Callbacks-%E2%80%90-Dynamic-Callbacks)
 - [Custom Sprite](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Sprite)
      - [FlxAnimate](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Sprite-%E2%80%90-FlxAnimate)
 - [Custom Text](https://github.com/Meme1079/PsychWiki/wiki/Lua-Script-API:-Custom-Text)
