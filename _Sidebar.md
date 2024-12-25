@@ -4,7 +4,7 @@
      - [String Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods-%2D-String-Methods)
      - [Table Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods-%2D-Table-Methods)
      - [Mathematical Methods](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Library-Methods-%2D-Mathematical-Methods)
-- [Built-in Functions & Constants](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Built-in-Functions-&-Constants)
+- [Built-in Functions & Constants](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-Built%E2%80%90in-Functions-&-Constants)
 - [String Patterns](https://github.com/Meme1079/PsychWiki/wiki/Lua-Coding-Docs:-String-Patterns)
 
 ### Advanced
