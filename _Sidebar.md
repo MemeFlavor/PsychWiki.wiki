@@ -43,4 +43,4 @@
 - [Variables](https://github.com/Meme1079/PsychWiki/wiki/Haxe-Script-API:-Variables)
 
 ## Psych Engine API
-- [Source Code Overhual Transition](https://github.com/Meme1079/PsychWiki/wiki/Psych-Engine-API:-Source-Code-Overhual-Transition)
+- [Source Code Overhaul Transition](https://github.com/Meme1079/PsychWiki/wiki/Psych-Engine-API:-Source-Code-Overhaul-Transition)
