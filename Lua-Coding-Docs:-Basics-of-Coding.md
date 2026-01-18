@@ -19,7 +19,7 @@ You don't know they're basically a text editor program designed specifically for
 If you install Visual Studio Code there are extensions which makes your coding experience even more better. Like supporting a new programming language, adding custom snippets, etc.
 
 - [Lua Snippets](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) - Adds snippets when coding in Lua.
-- [Funkin Script AutoCompleter](http://127.0.0.1:5501/source/html/lua_coding_docs/basics_of_coding.html#:~:text=Funkin%20Script%20AutoCompleter) - Adds variables, functions, and callback templates from Psych Engine when coding in Lua.
+- [Funkin Script AutoCompleter](https://marketplace.visualstudio.com/items?itemName=Snirozu.funkin-script-autocompleter) - Adds variables, functions, and callback templates from Psych Engine when coding in Lua.
 
 ***
 
